@@ -7,9 +7,9 @@
 export const CATEGORY_PAGES = [
   {
     slug: 'qolbaqlar',
-    title: 'Lazer Yazılı Qolbaqlar — Fərdi Hədiyyə | Ravio',
-    desc: 'Fərdi lazer yazılı qolbaqlar — ad, tarix, mesaj, koordinat. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günündə hazır.',
-    h1: 'Lazer Yazılı Qolbaqlar',
+    title: 'Ad Yazılı Qolbaq — Lazer Yazılı Fərdi Qolbaqlar | Ravio',
+    desc: 'Ad yazılı qolbaq sifarişi: ad, tarix, mesaj və ya koordinat lazerlə yazılır. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günündə hazır.',
+    h1: 'Ad Yazılı Qolbaqlar — Lazer Yazılı',
   },
   {
     slug: 'boyunbagilar',
