@@ -11,6 +11,271 @@
       "source": "/en/:path*",
       "destination": "/:path*",
       "permanent": true
+    },
+    {
+      "source": "/mehsullar/italyan-qolbaq-46",
+      "destination": "/mehsullar/italyan-qolbaq-zerif-polad",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/lipa-nomre-hediyye",
+      "destination": "/mehsullar/sexsi-yazili-lipa-nomre-avtomobil-aksesuari",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/mezun-lentleri-48",
+      "destination": "/mehsullar/mezun-lentleri-ferdi-reng-secimi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qelem-20",
+      "destination": "/mehsullar/qelem-desti-qara-premium-qutu",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/kitab-boyunbagi-33",
+      "destination": "/mehsullar/kitab-formali-boyunbagi-minimalist-dizayn-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qolu-qisa-koynek-2",
+      "destination": "/mehsullar/spotify-kodlu-qisa-qol-koynek-only-you",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qara-sekil-ramka-a5---h%C9%99diyy%C9%99lik-divar-%C3%A7%C9%99r%C3%A7iv%C9%99si-%7C-ravio",
+      "destination": "/mehsullar/qara-sekil-ramka-a5-hediyyelik-divar-cercivesi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/c%C3%BCtl%C3%BCkl%C9%99r%C9%99-%C3%B6z%C9%99l-g%C3%BCm%C3%BC%C5%9F%C3%BC-qolbaq-%E2%80%93-sevgiliy%C9%99-h%C9%99diyy%C9%99-%7C-ravio-r3",
+      "destination": "/mehsullar/cutluklere-ozel-gumusu-qolbaq-sevgiliye-hediyye",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qara-foto-%C3%A7%C9%99r%C3%A7iv%C9%99-a4---h%C9%99diyy%C9%99lik-divar-%C3%A7%C9%99r%C3%A7iv%C9%99si-%7C-ravio-r4",
+      "destination": "/mehsullar/qara-foto-cercive-a4-hediyyelik-divar-cercivesi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/brelok-alisqan-11",
+      "destination": "/mehsullar/mini-brelok-alisqan-qizili-zencirli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/teyyare-boyunbagi-29",
+      "destination": "/mehsullar/teyyare-boyunbagi-nazik-zencirli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/duyun-qolbaq-1",
+      "destination": "/mehsullar/duyun-qolbaq-polad-cutluk-bilerziyi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/usb-alisqan-35",
+      "destination": "/mehsullar/usb-elektrik-alisqan-plazma-texnologiyali-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/hoodie-3",
+      "destination": "/mehsullar/ag-hoodie-sexsi-yazili-kapsonlu-sviter",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/swan-model-boyunba%C4%9F%C4%B1---lazer-yaz%C4%B1l%C4%B1-%7C-ravio",
+      "destination": "/mehsullar/swan-model-boyunbagi-lazer-yazili",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/lazer-yaz%C4%B1l%C4%B1-g%C3%BCzg%C3%BC---sevgi-mesajl%C4%B1-%7C-ravio",
+      "destination": "/mehsullar/lazer-yazili-guzgu-sevgi-mesajli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/a%C4%9F-foto-ramka-a6---hediyyelik-divar-%C3%A7ercive-%7C-ravio",
+      "destination": "/mehsullar/ag-foto-ramka-a6-hediyyelik-divar-cercive",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/sac-ile-tesbeh-8",
+      "destination": "/mehsullar/sac-teli-ile-xatire-tesbeh-sexsi-hediyye",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/stitch-dest-25",
+      "destination": "/mehsullar/stitch-hediyye-desti-fincan-guzgu",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/sekilli-asilqan-5",
+      "destination": "/mehsullar/lazer-yazili-asilqan-avtomobil-aksesuari",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qelem-qutulu-22",
+      "destination": "/mehsullar/qutulu-qelem-hediyyelik-metal-qelem-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/lipa-brelok-36",
+      "destination": "/mehsullar/lipa-brelok-minimalist-metal",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/aslangoz-dasli-tesbeh-14",
+      "destination": "/mehsullar/aslangoz-dasli-qoruyucu-tesbeh",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qepik-qolbaq-38",
+      "destination": "/mehsullar/qepik-qolbaq-polad-qizili",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/tebii-eqiq-dasli-tesbeh-13",
+      "destination": "/mehsullar/tebii-eqiq-dasli-tesbeh-qoruyucu-enerji-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/hematit-dasli-tesbeh-16",
+      "destination": "/mehsullar/hematit-dasli-tesbeh-qara-metalik",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/masin-ucun-etir-19",
+      "destination": "/mehsullar/masin-ucun-etir-qizili-qartal-fiqurlu",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/lotus-boyunbagi-26",
+      "destination": "/mehsullar/lotus-boyunbagi-gumus-rengli-dasli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/polad-goz-qolbaq-41",
+      "destination": "/mehsullar/goz-qolbaq-polad-qalin-zencirli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/pulqabi-42",
+      "destination": "/mehsullar/pulqabi-kompakt-cuzdan-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/casio-saat-24",
+      "destination": "/mehsullar/casio-saat-gumus-rengli-klassik-model-ravio",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/melek-boyunbagi-28",
+      "destination": "/mehsullar/melek-boyunbagi-nazik-zencirli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/dalmatian-dasli-tesbeh-17",
+      "destination": "/mehsullar/dalmatian-dasli-tesbeh-sari-yasil",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/acilan-boyunbagi-23",
+      "destination": "/mehsullar/acilan-polad-boyunbagi-fotolu-madalyon",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/acilan-qanad-46",
+      "destination": "/mehsullar/acilan-qanad-boyunbagi-melek-qanadli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/pulqabi-ve-saat-desti-18",
+      "destination": "/mehsullar/kisi-ucun-saat-pulqabi-desti-gravurlu",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/riyolit-dasli-tesbeh-15",
+      "destination": "/mehsullar/riyolit-dasli-tebii-tesbeh",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/breloklar-37",
+      "destination": "/mehsullar/breloklar",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/premium-alisqan-12",
+      "destination": "/mehsullar/premium-alisqan-qizili-cercive-elektrik-qaz",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/zippo-34",
+      "destination": "/mehsullar/zippo-alisqan-lazer-yazili-ferdi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/tisbaga-boyunbagi-27",
+      "destination": "/mehsullar/tisbaga-boyunbagi-qizili-dasli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/sade-alisqan-10",
+      "destination": "/mehsullar/sade-alisqan-minimalist-saatli",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/premium-qelem-21",
+      "destination": "/mehsullar/premium-qelem-desti-qara-qutu",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/herfli-qolbaq-4",
+      "destination": "/mehsullar/herfli-qolbaq-zencirli-polad-bilerzik",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/kisi-ucun-dest-7",
+      "destination": "/mehsullar/dest-hediyyeler",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/fincan-31",
+      "destination": "/mehsullar/fotolu-fincan-sexsi-sekil-ad",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/polad-boyunbagi-39",
+      "destination": "/mehsullar/boyunbagilar",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/qa%C5%9Fl%C4%B1-g%C3%BCm%C3%BC%C5%9F%C3%BC-polad-qolbaq-xan%C4%B1mlar-%C3%BC%C3%A7%C3%BCn-%7C-ravio-r2",
+      "destination": "/mehsullar/qasli-gumusu-polad-qolbaq-xanimlar-ucun",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/ejdaha-formali-alisqan-9",
+      "destination": "/mehsullar/ejdaha-formali-alisqan-saatli-luks",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/rolex-qolbaq-47",
+      "destination": "/mehsullar/rolex-model-qolbaq-premium-polad",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/nomi-qolbaq-30",
+      "destination": "/mehsullar/nomi-qolbaq-cutler-ucun-yazili",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/polad-qolbaq-40",
+      "destination": "/mehsullar/polad-qolbaq-lazer-yazili-rezin-bilerzik",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/hediyelik_qutular",
+      "destination": "/mehsullar/dest-hediyyeler",
+      "permanent": true
     }
   ],
   "rewrites": [
