@@ -20,7 +20,6 @@ function loadGAScript() {
   // səhifədə ilk hadisə, məsələn view_item, GA4-ə HEÇ vaxt çatmırdı.)
   gtag('js', new Date());
   gtag('config', 'G-VKNTQ97S5P', {
-    page_title: 'Ravio',
     send_page_view: true,
     transport_type: 'beacon',
   });

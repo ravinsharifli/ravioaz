@@ -276,6 +276,16 @@
       "source": "/mehsullar/hediyelik_qutular",
       "destination": "/mehsullar/dest-hediyyeler",
       "permanent": true
+    },
+    {
+      "source": "/mehsullar/domino-43",
+      "destination": "/mehsullar/domino-desti-klassik-oyun-hediyyesi",
+      "permanent": true
+    },
+    {
+      "source": "/mehsullar/lipa-nomre-32",
+      "destination": "/mehsullar/sexsi-yazili-lipa-nomre-avtomobil-aksesuari",
+      "permanent": true
     }
   ],
   "rewrites": [
