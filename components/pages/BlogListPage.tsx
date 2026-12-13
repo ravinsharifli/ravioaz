@@ -14,10 +14,15 @@ export default function BlogListPage() {
   const { t } = useTranslation();
   const location = useLocation();
   const lang = getLangFromPath(location.pathname);
-  const [posts, setPosts] = useState<BlogPostSummary[]>([]);
-  const [loading, setLoading] = useState(true);
+  const initialBlogData = (window as any).__RAVIO_BLOG_LIST__;
+  const hasInitialPosts = Array.isArray(initialBlogData);
+  const [posts, setPosts] = useState<BlogPostSummary[]>(() =>
+    hasInitialPosts ? initialBlogData.map(mapBlogSummary) : [],
+  );
+  const [loading, setLoading] = useState(!hasInitialPosts);
 
   useEffect(() => {
+    if (hasInitialPosts) return;
     let cancelled = false;
     client
       .fetch<any[]>(BLOG_LIST_QUERY)
@@ -60,7 +65,7 @@ export default function BlogListPage() {
               gap: 24,
             }}
           >
-            {posts.map((post) => {
+            {posts.map((post, index) => {
               const title = lang === 'en' && post.titleEn ? post.titleEn : post.title;
               const excerpt = lang === 'en' && post.excerptEn ? post.excerptEn : post.excerpt;
               const dateStr = post.publishedAt
@@ -76,7 +81,7 @@ export default function BlogListPage() {
                   to={withLangPrefix(`/blog/${post.slug}`, lang)}
                   style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                 >
-                  <BlogCard imageUrl={post.coverImageUrl} title={title} excerpt={excerpt} date={dateStr} readMoreText={t('blogListPage.readMore')} />
+                  <BlogCard imageUrl={post.coverImageUrl} title={title} excerpt={excerpt} date={dateStr} readMoreText={t('blogListPage.readMore')} priority={index === 0} />
                 </Link>
               );
             })}
@@ -93,12 +98,14 @@ function BlogCard({
   excerpt,
   date,
   readMoreText,
+  priority,
 }: {
   imageUrl: string;
   title: string;
   excerpt: string;
   date: string;
   readMoreText: string;
+  priority: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
   return (
@@ -123,6 +130,10 @@ function BlogCard({
           <img
             src={toWebP(imageUrl, 560, 72)}
             alt={title}
+            width={560}
+            height={350}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         )}
