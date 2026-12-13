@@ -104,7 +104,7 @@ export default function BlogPostPage() {
   }, [slug]);
 
   if (loading) {
-    return <div style={{ padding: '64px 24px', textAlign: 'center' as const, color: C.textSec }}>{t('blogListPage.loading')}</div>;
+    return <div style={{ padding: '64px 24px', textAlign: 'center' as const, color: C.textSec, minHeight: '100vh' }}>{t('blogListPage.loading')}</div>;
   }
 
   if (!post) {
