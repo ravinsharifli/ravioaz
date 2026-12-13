@@ -10,11 +10,22 @@ import { toWebP } from '../../lib/image';
 import { getLangFromPath, withLangPrefix } from '../../i18n/useLocalizedNav';
 import { SITE_URL } from '../../constants/seo';
 
+function readInitialBlogData(): any[] | null {
+  const element = document.getElementById('ravio-blog-list-data');
+  if (!element?.textContent) return null;
+  try {
+    const parsed = JSON.parse(element.textContent);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function BlogListPage() {
   const { t } = useTranslation();
   const location = useLocation();
   const lang = getLangFromPath(location.pathname);
-  const initialBlogData = (window as any).__RAVIO_BLOG_LIST__;
+  const initialBlogData = readInitialBlogData();
   const hasInitialPosts = Array.isArray(initialBlogData);
   const [posts, setPosts] = useState<BlogPostSummary[]>(() =>
     hasInitialPosts ? initialBlogData.map(mapBlogSummary) : [],
