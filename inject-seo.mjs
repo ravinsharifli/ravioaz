@@ -56,6 +56,13 @@ function portableTextFlowHtml(blocks = []) {
     inList = false;
   };
   for (const block of blocks || []) {
+    // Body HTML-i React PortableText-dəki şəkilləri yüklənənə qədər yerində saxlayır.
+    // Əks halda statik qabıq qısa qalır və footer sonradan aşağı sürüşür (CLS).
+    if (block?._type === 'image') {
+      closeList();
+      html += '<div aria-hidden="true" style="width:100%;aspect-ratio:3/2;margin:24px 0"></div>';
+      continue;
+    }
     if (block?._type !== 'block') continue;
     const text = (block.children || []).map((child) => child.text || '').join('');
     if (!text.trim()) continue;
