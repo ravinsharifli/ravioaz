@@ -26,7 +26,7 @@ function inlineWindowData(name, value) {
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
-  return `<script>window.${name}=${json};</script>`;
+  return `<script type="application/json" id="${name}">${json}</script>`;
 }
 
 // ── Sanity client ─────────────────────────────────────────────
@@ -917,7 +917,7 @@ async function run() {
           const initialBlogList = blogPosts.map(({ _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt }) => ({
             _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt,
           }));
-          html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_LIST__', initialBlogList)}\n</head>`);
+          html = html.replace('</head>', `${inlineWindowData('ravio-blog-list-data', initialBlogList)}\n</head>`);
           const firstBlogImage = blogPosts.find((post) => post.coverImageUrl)?.coverImageUrl;
           if (firstBlogImage) {
             const preload = `<link rel="preload" as="image" href="${esc(sanityWebP(firstBlogImage, 560, 72))}" fetchpriority="high" />`;
@@ -955,7 +955,7 @@ async function run() {
         image: post.coverImageUrl || 'https://ravio.az/og-ravio.png',
       });
       html = injectStaticRoot(html, simpleSeoContent({ h1: post.title, desc: postDesc }));
-      html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_POST__', post)}\n</head>`);
+      html = html.replace('</head>', `${inlineWindowData('ravio-blog-post-data', post)}\n</head>`);
       if (post.coverImageUrl) {
         const preload = `<link rel="preload" as="image" href="${esc(sanityWebP(post.coverImageUrl, 1000, 78))}" fetchpriority="high" />`;
         html = html.replace('</head>', `${preload}\n</head>`);
