@@ -20,6 +20,86 @@ import { homeShellAz, blogListHtml, blogIntroAz, visibleTextLength } from './lib
 import { faqPageSchema } from './lib/faqSchema.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
 
+function blogDateLabel(value, lang) {
+  return value
+    ? new Date(value).toLocaleDateString(lang === 'en' ? 'en-GB' : 'az-AZ', { year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
+}
+
+function blogListFlowShellHtml(posts, lang) {
+  const cards = posts.map((post) => {
+    const title = lang === 'en' && post.titleEn ? post.titleEn : post.title;
+    const excerpt = lang === 'en' && post.excerptEn ? post.excerptEn : post.excerpt;
+    const date = blogDateLabel(post.publishedAt, lang);
+    const href = pathFor(`/blog/${post.slug}`, lang);
+    return `<article style="border:1px solid #EDEBE7;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column">
+      <div aria-hidden="true" style="aspect-ratio:16/10;background:#F5F2EC"></div>
+      <div style="padding:18px;display:flex;flex-direction:column;flex:1">
+        ${date ? `<span style="font-size:11px;font-weight:600;color:#777;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">${esc(date)}</span>` : ''}
+        <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;line-height:1.35"><a href="${esc(href)}" style="color:inherit;text-decoration:none">${esc(title)}</a></h2>
+        <p style="font-size:13px;color:#555;line-height:1.5;margin:0 0 14px;flex:1">${esc(excerpt)}</p>
+        <span style="font-size:13px;font-weight:700;color:#E75F00">${lang === 'en' ? 'Read →' : 'Oxu →'}</span>
+      </div>
+    </article>`;
+  }).join('');
+  return `<main style="padding:32px 24px 56px;max-width:1120px;margin:0 auto;font-family:Inter,Arial,sans-serif">
+    <h1 style="font-size:30px;font-weight:800;margin:0;letter-spacing:-.3px">Blog</h1>
+    <div style="padding-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">${cards}</div>
+  </main>`;
+}
+
+function portableTextFlowHtml(blocks = []) {
+  let html = '';
+  let inList = false;
+  const closeList = () => {
+    if (inList) html += '</ul>';
+    inList = false;
+  };
+  for (const block of blocks || []) {
+    if (block?._type !== 'block') continue;
+    const text = (block.children || []).map((child) => child.text || '').join('');
+    if (!text.trim()) continue;
+    if (block.listItem) {
+      if (!inList) {
+        html += '<ul style="margin:0 0 18px;padding-left:22px;color:#333;font-size:16px;line-height:1.8">';
+        inList = true;
+      }
+      html += `<li>${esc(text)}</li>`;
+      continue;
+    }
+    closeList();
+    if (block.style === 'h2') html += `<h2 style="font-size:22px;font-weight:800;margin:32px 0 12px">${esc(text)}</h2>`;
+    else if (block.style === 'h3') html += `<h3 style="font-size:18px;font-weight:700;margin:26px 0 10px">${esc(text)}</h3>`;
+    else html += `<p style="font-size:16px;line-height:1.8;color:#333;margin:0 0 18px">${esc(text)}</p>`;
+  }
+  closeList();
+  return html;
+}
+
+function blogPostFlowShellHtml(post) {
+  const date = blogDateLabel(post.publishedAt, 'az');
+  return `<main style="max-width:760px;margin:0 auto;padding:32px 24px 64px;font-family:Inter,Arial,sans-serif">
+    <article>
+      <a href="/blog" style="font-size:13px;font-weight:600;color:#777;text-decoration:none;display:inline-block;margin-bottom:20px">← Bloga qayıt</a>
+      ${date ? `<span style="display:block;font-size:12px;font-weight:600;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">${esc(date)}</span>` : ''}
+      <h1 style="font-size:clamp(24px,4vw,36px);font-weight:800;margin:0 0 24px;line-height:1.25">${esc(post.title)}</h1>
+      ${post.coverImageUrl ? '<div aria-hidden="true" style="width:100%;aspect-ratio:3/2;background:#F5F2EC;border-radius:14px;margin-bottom:28px"></div>' : ''}
+      <div>${portableTextFlowHtml(post.body)}</div>
+    </article>
+  </main>`;
+}
+
+function reserveHiddenShellFlow(html) {
+  const style = `<style>
+    #root[data-seo-shell] > main {
+      position:relative!important;width:auto!important;height:auto!important;margin:0 auto!important;
+      overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;
+      visibility:hidden!important;
+    }
+  </style>`;
+  return html.replace('</head>', `${style}\\n</head>`);
+}
+
 // Inline JSON is escaped so Sanity text cannot close the script element.
 function inlineWindowData(name, value) {
   const json = JSON.stringify(value)
@@ -910,8 +990,11 @@ async function run() {
       try {
         const title = tr(lang, sp.titleKey);
         const desc = tr(lang, sp.descKey);
-        let html = injectStaticRoot(template, simpleSeoContent({ h1: sp.h1[lang], desc, lang, paragraphs: (sp.paragraphKeys || []).map((k) => tr(lang, k)),
-          extraHtml: sp.pathAz === '/blog' ? (lang === 'az' ? blogIntroAz() : '') + blogListHtml(blogPosts, (p) => pathFor(p, lang)) : '' }));
+        const staticContent = sp.pathAz === '/blog'
+          ? blogListFlowShellHtml(blogPosts, lang)
+          : simpleSeoContent({ h1: sp.h1[lang], desc, lang, paragraphs: (sp.paragraphKeys || []).map((k) => tr(lang, k)) });
+        let html = injectStaticRoot(template, staticContent);
+        if (sp.pathAz === '/blog') html = reserveHiddenShellFlow(html);
         html = finalizePage(html, { lang, pathAz: sp.pathAz, title, desc });
         if (sp.pathAz === '/blog') {
           const initialBlogList = blogPosts.map(({ _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt }) => ({
@@ -954,7 +1037,8 @@ async function run() {
         url: postUrl,
         image: post.coverImageUrl || 'https://ravio.az/og-ravio.png',
       });
-      html = injectStaticRoot(html, simpleSeoContent({ h1: post.title, desc: postDesc }));
+      html = injectStaticRoot(html, blogPostFlowShellHtml(post));
+      html = reserveHiddenShellFlow(html);
       html = html.replace('</head>', `${inlineWindowData('ravio-blog-post-data', post)}\n</head>`);
       if (post.coverImageUrl) {
         const preload = `<link rel="preload" as="image" href="${esc(sanityWebP(post.coverImageUrl, 1000, 78))}" fetchpriority="high" />`;
