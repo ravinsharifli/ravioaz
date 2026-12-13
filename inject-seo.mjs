@@ -18,6 +18,7 @@ import { toCategorySlug } from './lib/slug.mjs';
 import { ENGLISH_ENABLED } from './lib/features.mjs';
 import { homeShellAz, blogListHtml, blogIntroAz, visibleTextLength } from './lib/shellContent.mjs';
 import { faqPageSchema } from './lib/faqSchema.mjs';
+import { withPrice } from './lib/priceMeta.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
 
 function blogDateLabel(value, lang) {
@@ -275,7 +276,7 @@ function homeSeoContent(lang = 'az', data = {}) {
 }
 
 /** Məhsul səhifəsinin Google bot üçün ilkin məzmunu */
-function productSeoContent({ name, h1 = name, desc, image, price, slug, lang = 'az' }) {
+function productSeoContent({ name, h1 = name, desc, image, price, slug, category, lang = 'az' }) {
   const T = SHELL_TEXT[lang];
   const imageHtml = image
     ? `
@@ -296,6 +297,7 @@ function productSeoContent({ name, h1 = name, desc, image, price, slug, lang = '
       <nav aria-label="Breadcrumb">
         <a href="${pathFor('/', lang)}">${T.home}</a> /
         <a href="${pathFor('/mehsullar', lang)}">${T.products}</a> /
+        ${category ? `<a href="${pathFor(`/mehsullar/${toCategorySlug(category)}`, lang)}">${esc(category)}</a> /` : ''}
         <span>${esc(name)}</span>
       </nav>
 
@@ -597,6 +599,20 @@ function collectionPageSchema({ name, description, url, crumbs }) {
   };
 }
 
+function productBreadcrumbSchema({ name, category, url, lang }) {
+  const crumbs = [
+    { name: SHELL_TEXT[lang].home, item: homeUrl(lang) },
+    { name: SHELL_TEXT[lang].products, item: urlFor('/mehsullar', lang) },
+    ...(category ? [{ name: category, item: urlFor(`/mehsullar/${toCategorySlug(category)}`, lang) }] : []),
+    { name, item: url },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+  };
+}
+
 // ── Əsas funksiya ─────────────────────────────────────────────
 async function run() {
   console.log('\n🚀 inject-seo: başladı...\n');
@@ -667,6 +683,11 @@ async function run() {
     }
   `);
 
+  const homeAudiences = await client.fetch(`
+    *[_type == "audienceCategory" && isActive != false && defined(slug.current)
+      && count(*[_type == "product" && references(^._id)]) > 0] | order(order asc, name asc) { name, "slug": slug.current }
+  `);
+
   // 2. dist/index.html-i template kimi oxu
   let template = readFileSync('dist/index.html', 'utf-8');
 
@@ -707,7 +728,7 @@ async function run() {
       .sort((a, b) => String(a.name).localeCompare(String(b.name), 'az'))
       .slice(0, 12)
       .map((p) => toListItem(p, homeLang));
-    let homeHtml = injectStaticRoot(template, homeSeoContent(homeLang, { categories: activeCategories, items: homeItems }));
+    let homeHtml = injectStaticRoot(template, homeSeoContent(homeLang, { categories: activeCategories, audiences: homeAudiences, items: homeItems }));
 
     if (preloadTags.length) {
       homeHtml = homeHtml.replace('</head>', `${preloadTags.join('\n')}\n</head>`);
@@ -807,14 +828,16 @@ async function run() {
           productSeoContent({
             name: cleanName,
             h1,
-            desc: rawDesc,
+            desc: (rawSource || '').trim() || rawDesc,
+            category: p.categoryName,
             image: p.firstImageUrl,
             price: p.price,
             slug: p.slug,
             lang,
           }),
         );
-        html = finalizePage(html, { lang, pathAz, title, desc: rawDesc, image });
+        const metaDesc = lang === 'az' ? withPrice(rawDesc, p.variantPrices) : rawDesc;
+        html = finalizePage(html, { lang, pathAz, title, desc: metaDesc, image });
 
         // Məhsul səhifəsinin LCP şəkli — məhsulun öz şəklidir.
         // Sizes: mobil 90vw, tablet/desktop 50vw | max 640px (widths: [240, 480, 720])
@@ -835,6 +858,8 @@ async function run() {
           price: p.price,
           variantPrices: p.variantPrices,
         });
+
+        html = html.replace('</head>', `${jsonLdTag(productBreadcrumbSchema({ name: cleanName, category: p.categoryName, url: pageUrl, lang }))}\n</head>`);
 
         writePage(distFile(lang, 'mehsullar', p.slug), html);
         ok++;
