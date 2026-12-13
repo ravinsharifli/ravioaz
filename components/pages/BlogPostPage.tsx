@@ -68,12 +68,22 @@ const portableTextComponents: PortableTextComponents = {
   },
 };
 
+function readInitialBlogPost(): any | null {
+  const element = document.getElementById('ravio-blog-post-data');
+  if (!element?.textContent) return null;
+  try {
+    return JSON.parse(element.textContent);
+  } catch {
+    return null;
+  }
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const { t } = useTranslation();
   const lang = getLangFromPath(location.pathname);
-  const initialPostData = (window as any).__RAVIO_BLOG_POST__;
+  const initialPostData = readInitialBlogPost();
   const initialPost = initialPostData?.slug === slug ? mapBlogDetail(initialPostData) : null;
 
   const [post, setPost] = useState<BlogPostDetail | null>(() => initialPost);
