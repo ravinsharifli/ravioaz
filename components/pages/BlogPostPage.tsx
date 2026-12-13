@@ -190,6 +190,7 @@ export default function BlogPostPage() {
             width={1000}
             height={667}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 14, marginBottom: 28, display: 'block' }}
           />
