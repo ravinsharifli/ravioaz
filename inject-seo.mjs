@@ -918,6 +918,11 @@ async function run() {
             _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt,
           }));
           html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_LIST__', initialBlogList)}\n</head>`);
+          const firstBlogImage = blogPosts.find((post) => post.coverImageUrl)?.coverImageUrl;
+          if (firstBlogImage) {
+            const preload = `<link rel="preload" as="image" href="${esc(sanityWebP(firstBlogImage, 560, 72))}" fetchpriority="high" />`;
+            html = html.replace('</head>', `${preload}\n</head>`);
+          }
         }
         // FAQPage sxemi: suallar səhifədə GÖRÜNƏN suallarla (DeliveryInfo.tsx) eynidir — Google yalnız görünən məzmunu qəbul edir
         if (sp.faqKeys) {
@@ -951,6 +956,10 @@ async function run() {
       });
       html = injectStaticRoot(html, simpleSeoContent({ h1: post.title, desc: postDesc }));
       html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_POST__', post)}\n</head>`);
+      if (post.coverImageUrl) {
+        const preload = `<link rel="preload" as="image" href="${esc(sanityWebP(post.coverImageUrl, 1000, 78))}" fetchpriority="high" />`;
+        html = html.replace('</head>', `${preload}\n</head>`);
+      }
 
       const schema = {
         '@context': 'https://schema.org',
