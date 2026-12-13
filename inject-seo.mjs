@@ -20,6 +20,15 @@ import { homeShellAz, blogListHtml, blogIntroAz, visibleTextLength } from './lib
 import { faqPageSchema } from './lib/faqSchema.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
 
+// Inline JSON is escaped so Sanity text cannot close the script element.
+function inlineWindowData(name, value) {
+  const json = JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+  return `<script>window.${name}=${json};</script>`;
+}
+
 // ── Sanity client ─────────────────────────────────────────────
 const client = createClient({
   projectId: 'w7scii42',
@@ -876,8 +885,9 @@ async function run() {
   // Blog yazıları: həm /blog siyahı səhifəsində (JS olmadan görünən siyahı), həm də yazı səhifələrində istifadə olunur
   const blogPosts = await client.fetch(`
     *[_type == "blogPost" && defined(slug.current)] | order(publishedAt desc) {
-      title, "slug": slug.current, excerpt, seoTitle, seoDescription,
-      "coverImageUrl": coverImage.asset->url, publishedAt
+      _id, title, titleEn, "slug": slug.current, excerpt, excerptEn,
+      "coverImageUrl": coverImage.asset->url, publishedAt,
+      body, bodyEn, seoTitle, seoDescription
     }
   `);
 
@@ -903,6 +913,12 @@ async function run() {
         let html = injectStaticRoot(template, simpleSeoContent({ h1: sp.h1[lang], desc, lang, paragraphs: (sp.paragraphKeys || []).map((k) => tr(lang, k)),
           extraHtml: sp.pathAz === '/blog' ? (lang === 'az' ? blogIntroAz() : '') + blogListHtml(blogPosts, (p) => pathFor(p, lang)) : '' }));
         html = finalizePage(html, { lang, pathAz: sp.pathAz, title, desc });
+        if (sp.pathAz === '/blog') {
+          const initialBlogList = blogPosts.map(({ _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt }) => ({
+            _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt,
+          }));
+          html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_LIST__', initialBlogList)}\\n</head>`);
+        }
         // FAQPage sxemi: suallar səhifədə GÖRÜNƏN suallarla (DeliveryInfo.tsx) eynidir — Google yalnız görünən məzmunu qəbul edir
         if (sp.faqKeys) {
           const faq = faqPageSchema(sp.faqKeys.map((f) => ({ q: tr(lang, `delivery.faqs.${f}.q`), a: tr(lang, `delivery.faqs.${f}.a`) })));
@@ -934,6 +950,7 @@ async function run() {
         image: post.coverImageUrl || 'https://ravio.az/og-ravio.png',
       });
       html = injectStaticRoot(html, simpleSeoContent({ h1: post.title, desc: postDesc }));
+      html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_POST__', post)}\\n</head>`);
 
       const schema = {
         '@context': 'https://schema.org',
