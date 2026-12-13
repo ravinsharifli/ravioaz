@@ -57,7 +57,11 @@ const portableTextComponents: PortableTextComponents = {
         <img
           src={toWebP(url, 900, 78)}
           alt={value?.alt || ''}
-          style={{ width: '100%', borderRadius: 12, margin: '24px 0', display: 'block' }}
+          width={900}
+          height={600}
+          loading="lazy"
+          decoding="async"
+          style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 12, margin: '24px 0', display: 'block' }}
         />
       );
     },
@@ -69,12 +73,19 @@ export default function BlogPostPage() {
   const location = useLocation();
   const { t } = useTranslation();
   const lang = getLangFromPath(location.pathname);
+  const initialPostData = (window as any).__RAVIO_BLOG_POST__;
+  const initialPost = initialPostData?.slug === slug ? mapBlogDetail(initialPostData) : null;
 
-  const [post, setPost] = useState<BlogPostDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState<BlogPostDetail | null>(() => initialPost);
+  const [loading, setLoading] = useState(() => !initialPost);
 
   useEffect(() => {
     if (!slug) return;
+    if (initialPostData?.slug === slug) {
+      setPost(mapBlogDetail(initialPostData));
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setPost(null);
     let cancelled = false;
@@ -176,7 +187,11 @@ export default function BlogPostPage() {
           <img
             src={toWebP(post.coverImageUrl, 1000, 78)}
             alt={title}
-            style={{ width: '100%', borderRadius: 14, marginBottom: 28, display: 'block' }}
+            width={1000}
+            height={667}
+            loading="eager"
+            decoding="async"
+            style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 14, marginBottom: 28, display: 'block' }}
           />
         )}
 
