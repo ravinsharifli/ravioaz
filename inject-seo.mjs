@@ -917,7 +917,7 @@ async function run() {
           const initialBlogList = blogPosts.map(({ _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt }) => ({
             _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt,
           }));
-          html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_LIST__', initialBlogList)}\\n</head>`);
+          html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_LIST__', initialBlogList)}\n</head>`);
         }
         // FAQPage sxemi: suallar səhifədə GÖRÜNƏN suallarla (DeliveryInfo.tsx) eynidir — Google yalnız görünən məzmunu qəbul edir
         if (sp.faqKeys) {
@@ -950,7 +950,7 @@ async function run() {
         image: post.coverImageUrl || 'https://ravio.az/og-ravio.png',
       });
       html = injectStaticRoot(html, simpleSeoContent({ h1: post.title, desc: postDesc }));
-      html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_POST__', post)}\\n</head>`);
+      html = html.replace('</head>', `${inlineWindowData('__RAVIO_BLOG_POST__', post)}\n</head>`);
 
       const schema = {
         '@context': 'https://schema.org',
