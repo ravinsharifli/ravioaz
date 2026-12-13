@@ -97,7 +97,7 @@ function reserveHiddenShellFlow(html) {
       visibility:hidden!important;
     }
   </style>`;
-  return html.replace('</head>', `${style}\\n</head>`);
+  return html.replace('</head>', `${style}\n</head>`);
 }
 
 // Inline JSON is escaped so Sanity text cannot close the script element.
