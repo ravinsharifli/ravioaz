@@ -25,14 +25,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install locked dependencies
-        run: npm ci
-      - name: Normalize lockfile dependency classification
-        run: npm install --package-lock-only --ignore-scripts
-      - name: Apply compatible security patches to the lockfile
-        run: npm audit fix --package-lock-only --ignore-scripts
-      - name: Reinstall normalized lockfile
-        run: npm ci
+      - name: Normalize lockfile and apply security overrides
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Install normalized locked dependencies
+        run: npm ci --no-audit
       - name: Run automated tests
         run: npm test
       - name: TypeScript check
