@@ -8,7 +8,7 @@
 // Sənədi siz yalnız 2 sahədə dəyişirsiniz: "Status" və "Daxili qeyd". Qalanı avtomatikdir.
 
 const STATUSES = [
-  { title: '🆕 Yeni (WhatsApp-a göndərildi, hələ təsdiqlənməyib)', value: 'new' },
+  { title: '🆕 Yeni müraciət (WhatsApp açıldı; mesajın göndərilməsi təsdiqlənməyib)', value: 'new' },
   { title: '💳 Beh ödənildi', value: 'deposit_paid' },
   { title: '🛠 İstehsalda', value: 'in_production' },
   { title: '🚚 Çatdırılmada', value: 'shipped' },
@@ -29,7 +29,7 @@ export default {
       type: 'string',
       options: { list: STATUSES, layout: 'dropdown' },
       initialValue: 'new',
-      description: 'Sifarişin vəziyyətini siz yeniləyirsiniz. "Yeni" sifarişlər hələ təsdiqlənməyib — saxta/boş sorğu ola bilər.',
+      description: 'Bu qeyd WhatsApp sifariş pəncərəsi açıldıqda avtomatik yaranır. Müştərinin mesajı göndərdiyi, beh ödədiyi və ya sifarişi təsdiqlədiyi demək deyil. Beh daxil olduqdan sonra statusu "Beh ödənildi" edin.',
     },
     { name: 'internalNote', title: '📝 Daxili qeyd', type: 'text', rows: 3, description: 'Yalnız sizin üçün (saytda görünmür).' },
 
