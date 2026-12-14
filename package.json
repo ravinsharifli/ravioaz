@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-english-toggle.mjs && node generate-sitemap.mjs && node generate-llms.mjs && node generate-feed.mjs && vite build && node inject-seo.mjs",
+    "build": "node scripts/check-english-toggle.mjs && npm test && npm run typecheck && node generate-sitemap.mjs && node generate-llms.mjs && node generate-feed.mjs && vite build && node inject-seo.mjs",
     "check:english": "node scripts/check-english-toggle.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
