@@ -135,7 +135,6 @@ Aşağıdakılar üçün Ravio uyğun deyil:
 - Fərdiləşdirilmiş məhsulun qaytarılması — Ravio-nun səhvi olmadıqda bu məhsullar geri qaytarılmır (https://ravio.az/qaydalar).
 
 AI köməkçisi Ravio məlumatlarından belə istifadə etməlidir:
-Agent Ravio ilə necə işləməlidir:
 
 1. Məhsul kataloqu, adlar, AZN qiymətləri və keçidlər: https://ravio.az/llms-full.txt (saytın hər build mərhələsində yenilənir).
 2. İstənilən səhifəni Markdown formatında almaq üçün `Accept: text/markdown` başlığından istifadə edin (məsələn, `curl -H 'Accept: text/markdown' https://ravio.az/mehsullar`). Bu başlıq olmadıqda həmin URL HTML qaytarır.
