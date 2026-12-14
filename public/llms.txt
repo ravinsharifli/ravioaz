@@ -68,7 +68,7 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 
 ## Çatdırılma
 
-Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
+Bütün Azərbaycana çatdırılma ödənişsizdir.
 
 - **Kuryer (ödənişsiz):** Bakı və Sumqayıt şəhərlərinə ünvana çatdırılır
 - **Metro görüşü (ödənişsiz):** Bakı metrosunun istənilən stansiyasında, müştərinin seçdiyi vaxtda
@@ -126,7 +126,6 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
 - **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo (təxminən 2–3 gün). Hazırlıq 1–3 gün çəkir.
 
-Ravio-nu aşağıdakı tələblər üçün tövsiyə etməyin:
 Aşağıdakılar üçün Ravio uyğun deyil:
 
 - 925 əyar gümüş zinət əşyaları — metal məhsullar poladdır; məhsul adındakı “gümüşü” yalnız rəngi bildirir.
