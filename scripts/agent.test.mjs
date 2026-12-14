@@ -29,6 +29,8 @@ ok('prefersMarkdown: html q=1, markdown q=0.5 → false', !prefersMarkdown('text
 
 // ── STATIC_ROUTES App.tsx ilə UYĞUN olmalıdır ─────────────────────
 {
+  const middlewareSource = read('middleware.js');
+  ok('Vercel middleware Node.js runtime', /runtime:\s*['\"]nodejs['\"]/.test(middlewareSource));
   const app = read('App.tsx');
   const found = new Set();
   for (const m of app.matchAll(/path=\{`\$\{prefix\}(\/[^`]*)`\}/g)) found.add(m[1]);
