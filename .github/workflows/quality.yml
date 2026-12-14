@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -27,6 +29,8 @@ jobs:
         run: npm ci
       - name: Normalize lockfile dependency classification
         run: npm install --package-lock-only --ignore-scripts
+      - name: Reinstall normalized lockfile
+        run: npm ci
       - name: Run automated tests
         run: npm test
       - name: TypeScript check
