@@ -16,7 +16,7 @@ import { join, dirname } from 'path';
 import { CATEGORY_PAGES } from './seo-categories.mjs';
 import { toCategorySlug } from './lib/slug.mjs';
 import { ENGLISH_ENABLED } from './lib/features.mjs';
-import { homeShellAz, blogListHtml, blogIntroAz, visibleTextLength } from './lib/shellContent.mjs';
+import { homeShellAz, visibleTextLength } from './lib/shellContent.mjs';
 import { faqPageSchema } from './lib/faqSchema.mjs';
 import { withPrice } from './lib/priceMeta.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
