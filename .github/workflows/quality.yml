@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Normalize lockfile dependency classification
         run: npm install --package-lock-only --ignore-scripts
+      - name: Apply compatible security patches to the lockfile
+        run: npm audit fix --package-lock-only --ignore-scripts
       - name: Reinstall normalized lockfile
         run: npm ci
       - name: Run automated tests
