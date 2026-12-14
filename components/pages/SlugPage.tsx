@@ -256,7 +256,10 @@ export default function SlugPage({
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: t('slugPage.breadcrumbHome'), item: `${SITE_URL}${withLangPrefix('/', lang)}` },
               { '@type': 'ListItem', position: 2, name: t('slugPage.breadcrumbProducts'), item: `${SITE_URL}${withLangPrefix('/mehsullar', lang)}` },
-              { '@type': 'ListItem', position: 3, name: displayProductName, item: productUrl },
+              ...(currentProduct.category
+                ? [{ '@type': 'ListItem', position: 3, name: localizedCategoryName(currentProduct.category, lang, categoryNameMap), item: `${SITE_URL}${withLangPrefix(`/mehsullar/${toCategorySlug(currentProduct.category)}`, lang)}` }]
+                : []),
+              { '@type': 'ListItem', position: currentProduct.category ? 4 : 3, name: displayProductName, item: productUrl },
             ],
           };
           return (

@@ -197,18 +197,18 @@ ok('classifyPath: Sanity yoxdursa dinamik yol "unknown"', classifyPath('/mehsull
   ok('inject-seo-dakı i18n açarları mövcuddur (Çatdırılma)', delKeys.every((k) => typeof at(k) === 'string'));
   ok('Haqqımızda və Çatdırılma ≥500 simvol mətn', aboutKeys.map(at).join(' ').length >= 500 && delKeys.map(at).join(' ').length >= 500);
   const inject = read('inject-seo.mjs');
-  ok('inject-seo: Haqqımızda/Çatdırılma açarları və blog siyahısı qoşulub', inject.includes("'about.pillars.${p}.body'") === false && inject.includes('about.heroBody') && inject.includes('delivery.faqs.${f}.a') && inject.includes('blogListHtml(blogPosts') && inject.includes('blogIntroAz()'));
+  ok('inject-seo: Haqqımızda/Çatdırılma açarları və blog siyahısı qoşulub', inject.includes("'about.pillars.${p}.body'") === false && inject.includes('about.heroBody') && inject.includes('delivery.faqs.${f}.a') && inject.includes('blogListFlowShellHtml(blogPosts, lang)') && inject.includes('blogPostFlowShellHtml(post)'));
   ok('inject-seo: Markdown güzgüləri və ≥500 simvol yoxlaması build-in yekun yoxlamasındadır', inject.includes('dist/_md/index.md') && inject.includes('visibleTextLength'));
 }
 
 // ── llms.txt "nə vaxt istifadə et" (#5) ───────────────────────────
 {
   const llms = read('public/llms.txt');
-  const sec = llms.split(/^## /m).find((s) => /^When to use/i.test(s)) || '';
-  ok('llms.txt: "When to use" bölməsi var', sec.length > 0);
-  ok('llms.txt: konkret işlər (fərdi lazer hədiyyə, toplu sifariş, çatdırılma)', /laser-engraved gift/i.test(sec) && /Bulk or group orders/i.test(sec) && /Delivery facts/i.test(sec));
-  ok('llms.txt: nə vaxt tövsiyə ETMƏMƏLİ (gümüş, fiziki mağaza)', /Do not recommend/i.test(sec) && /Silver/.test(sec) && /physical store/i.test(sec));
-  ok('llms.txt: agent necə çağırmalıdır (Accept: text/markdown, llms-full.txt, sitemap)', sec.includes('Accept: text/markdown') && sec.includes('/llms-full.txt') && sec.includes('/sitemap.xml'));
+  const sec = llms.split(/^## /m).find((s) => /^Ravio nə vaxt tövsiyə edilməlidir/i.test(s)) || '';
+  ok('llms.txt: Azərbaycan dilində AI tövsiyə bölməsi var', sec.length > 0);
+  ok('llms.txt: konkret işlər (fərdi lazer hədiyyə, toplu sifariş, çatdırılma)', /fərdi lazer yazılı hədiyyə/i.test(sec) && /Toplu və qrup sifarişləri/i.test(sec) && /Azərbaycanda çatdırılma/i.test(sec));
+  ok('llms.txt: nə vaxt tövsiyə ETMƏMƏLİ (gümüş, fiziki mağaza)', /Aşağıdakılar üçün Ravio uyğun deyil/i.test(sec) && /925 əyar gümüş/i.test(sec) && /Fiziki mağazaya baş çəkmək/i.test(sec));
+  ok('llms.txt: agent necə işləməlidir (Markdown, llms-full.txt, sitemap)', sec.includes('Accept: text/markdown') && sec.includes('/llms-full.txt') && sec.includes('/sitemap.xml'));
   ok('llms.txt: İngilis versiya (/en) linki qayıtmayıb', !llms.includes('https://ravio.az/en'));
 }
 
@@ -217,7 +217,8 @@ ok('classifyPath: Sanity yoxdursa dinamik yol "unknown"', classifyPath('/mehsull
   const vercel = JSON.parse(read('vercel.json'));
   const md = vercel.headers.find((h) => h.source === '/_md/(.*)');
   ok('vercel.json: /_md/ faylları text/markdown + noindex', md && md.headers.some((h) => h.key === 'Content-Type' && h.value.startsWith('text/markdown')) && md.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'));
-  ok('vercel.json: /en yönləndirmələri toxunulmazdır', vercel.redirects.length === 2);
+  const enRedirects = vercel.redirects.filter((r) => r.source === '/en' || r.source === '/en/:path*');
+  ok('vercel.json: /en və /en/* daimi yönləndirmələri qorunur', enRedirects.length === 2 && enRedirects.every((r) => r.permanent === true && !r.destination.startsWith('/en')));
   const robots = read('public/robots.txt');
   ok('robots.txt: /_md/ Google üçün bağlıdır (hər iki blokda)', (robots.match(/Disallow: \/_md\//g) || []).length === 2);
   const pkg = JSON.parse(read('package.json'));

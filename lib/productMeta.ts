@@ -1,10 +1,17 @@
 import { Product } from '../types';
 import { localizedProductName, localizedProductDescription } from './productLocale';
 
+import { withPrice } from './priceMeta.mjs';
+
 const META_MAX = 160;
 
 /** Google / OG üçün məhsul description mətni (dilə görə) */
 export function getProductMetaDescription(product: Product, lang: 'az' | 'en' = 'az'): string {
+  const base = baseMetaDescription(product, lang);
+  return lang === 'az' ? withPrice(base, product.variants) : base;
+}
+
+function baseMetaDescription(product: Product, lang: 'az' | 'en'): string {
   // Sanity-də 🔍 Qısa təsvir doldurulubsa, əvvəlcə o işlənir
   if (lang === 'az' && product.seoDescription && product.seoDescription.trim().length >= 20) {
     const seo = product.seoDescription.trim();
