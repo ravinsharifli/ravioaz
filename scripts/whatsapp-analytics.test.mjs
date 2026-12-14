@@ -22,11 +22,11 @@ assert.match(flow, /lead_stage:\s*'whatsapp_opened'/, 'event describes the actua
 assert.match(flow, /value:\s*grandTotal/, 'lead value uses checkout total');
 assert.match(flow, /order_number:\s*orderNumber/, 'event has a non-PII order reference');
 assert.doesNotMatch(flow, /trackEvent\('purchase'/i, 'WhatsApp click is never reported as a purchase');
-assert.match(flow, /message göndərildiyi\s*\n\s*\/\/ və ya behin ödənildiyi təsdiqlənmir/i, 'comment does not claim the WhatsApp message was sent');
+assert.match(flow, /mesajın göndərildiyi\s*\n\s*\/\/ və ya behin ödənildiyi təsdiqlənmir/i, 'comment does not claim the WhatsApp message was sent');
 
 const config = ga.indexOf("gtag('config'");
 const script = ga.indexOf("s.src = 'https://www.googletagmanager.com/gtag/js");
 const event = ga.indexOf("gtag('event', eventName");
 assert.ok(config >= 0 && script > config && event > script, 'GA4 config is queued before event dispatch and external script loading');
 
-console.log('PASS  WhatsApp → GA4 generate_lead: 10 yoxlama keçdi');
+console.log('PASS  WhatsApp → GA4 generate_lead: 11 yoxlama keçdi');
