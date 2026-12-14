@@ -5,6 +5,7 @@ import { next } from '@vercel/functions';
 import { handleAgentRequest } from './lib/agentRoutes.mjs';
 
 export const config = {
+  runtime: 'nodejs',
   // Asset-lər, fayllar (nöqtəli yollar), /api, şriftlər və /_md middleware-dən keçmir
   matcher: ['/((?!api/|assets/|fonts/|_md/|_vercel/|\\.well-known/|.*\\..*).*)'],
 };
