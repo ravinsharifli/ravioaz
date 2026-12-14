@@ -197,18 +197,18 @@ ok('classifyPath: Sanity yoxdursa dinamik yol "unknown"', classifyPath('/mehsull
   ok('inject-seo-dakı i18n açarları mövcuddur (Çatdırılma)', delKeys.every((k) => typeof at(k) === 'string'));
   ok('Haqqımızda və Çatdırılma ≥500 simvol mətn', aboutKeys.map(at).join(' ').length >= 500 && delKeys.map(at).join(' ').length >= 500);
   const inject = read('inject-seo.mjs');
-  ok('inject-seo: Haqqımızda/Çatdırılma açarları və blog siyahısı qoşulub', inject.includes("'about.pillars.${p}.body'") === false && inject.includes('about.heroBody') && inject.includes('delivery.faqs.${f}.a') && inject.includes('blogListHtml(blogPosts') && inject.includes('blogIntroAz()'));
+  ok('inject-seo: Haqqımızda/Çatdırılma açarları və blog siyahısı qoşulub', inject.includes("'about.pillars.${p}.body'") === false && inject.includes('about.heroBody') && inject.includes('delivery.faqs.${f}.a') && inject.includes('blogListFlowShellHtml(blogPosts, lang)') && inject.includes('blogPostFlowShellHtml(post)'));
   ok('inject-seo: Markdown güzgüləri və ≥500 simvol yoxlaması build-in yekun yoxlamasındadır', inject.includes('dist/_md/index.md') && inject.includes('visibleTextLength'));
 }
 
 // ── llms.txt "nə vaxt istifadə et" (#5) ───────────────────────────
 {
   const llms = read('public/llms.txt');
-  const sec = llms.split(/^## /m).find((s) => /^When to use/i.test(s)) || '';
-  ok('llms.txt: "When to use" bölməsi var', sec.length > 0);
-  ok('llms.txt: konkret işlər (fərdi lazer hədiyyə, toplu sifariş, çatdırılma)', /laser-engraved gift/i.test(sec) && /Bulk or group orders/i.test(sec) && /Delivery facts/i.test(sec));
-  ok('llms.txt: nə vaxt tövsiyə ETMƏMƏLİ (gümüş, fiziki mağaza)', /Do not recommend/i.test(sec) && /Silver/.test(sec) && /physical store/i.test(sec));
-  ok('llms.txt: agent necə çağırmalıdır (Accept: text/markdown, llms-full.txt, sitemap)', sec.includes('Accept: text/markdown') && sec.includes('/llms-full.txt') && sec.includes('/sitemap.xml'));
+  const sec = llms.split(/^## /m).find((s) => /^Ravio nə vaxt tövsiyə edilməlidir/i.test(s)) || '';
+  ok('llms.txt: Azərbaycan dilində AI tövsiyə bölməsi var', sec.length > 0);
+  ok('llms.txt: konkret işlər (fərdi lazer hədiyyə, toplu sifariş, çatdırılma)', /fərdi lazer yazılı hədiyyə/i.test(sec) && /Toplu və qrup sifarişləri/i.test(sec) && /Azərbaycanda çatdırılma/i.test(sec));
+  ok('llms.txt: nə vaxt tövsiyə ETMƏMƏLİ (gümüş, fiziki mağaza)', /Aşağıdakılar üçün Ravio uyğun deyil/i.test(sec) && /925 əyar gümüş/i.test(sec) && /Fiziki mağazaya baş çəkmək/i.test(sec));
+  ok('llms.txt: agent necə işləməlidir (Markdown, llms-full.txt, sitemap)', sec.includes('Accept: text/markdown') && sec.includes('/llms-full.txt') && sec.includes('/sitemap.xml'));
   ok('llms.txt: İngilis versiya (/en) linki qayıtmayıb', !llms.includes('https://ravio.az/en'));
 }
 
