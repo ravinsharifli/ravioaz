@@ -455,16 +455,17 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     // istəyir. Məhz müştərinin "3 dəfə təsdiq etmək" problemi buradan yaranırdı.
     openWhatsAppMessage(message);
 
-    // ── Reklam siqnalı: "Lead" — sifariş mesajı WhatsApp-a göndərildi. HƏLƏ SATIŞ DEYİL
-    // (beh təsdiqlənməyib). Əvvəl burada "Purchase" göndərilirdi: müştəri mesajı göndərməsə də,
-    // beh ödəməsə də "satış" sayılırdı, Meta/GA rəqəmləri şişirdilirdi və reklam alqoritmi
-    // yanlış siqnaldan öyrənirdi. Real "Purchase" yalnız beh təsdiqləndikdən sonra, SERVER
-    // tərəfindən göndərilməlidir (api/track-purchase.js — gizli açarla qorunur).
+    // ── GA4 "generate_lead": WhatsApp sifariş pəncərəsi açıldı (mesajın göndərildiyi
+    // və ya behin ödənildiyi təsdiqlənmir). Bu, satış deyil, sifariş niyyətidir.
+    // Real "Purchase" yalnız beh təsdiqləndikdən sonra SERVER tərəfindən göndərilməlidir
+    // (api/track-purchase.js — gizli açarla qorunur).
     if (typeof (window as any).trackEvent !== 'undefined') {
       (window as any).trackEvent('generate_lead', {
         value: grandTotal,
         currency: 'AZN',
+        method: 'whatsapp',
         lead_source: 'whatsapp_order',
+        lead_stage: 'whatsapp_opened',
         order_number: orderNumber,
       });
     }
