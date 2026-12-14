@@ -217,7 +217,8 @@ ok('classifyPath: Sanity yoxdursa dinamik yol "unknown"', classifyPath('/mehsull
   const vercel = JSON.parse(read('vercel.json'));
   const md = vercel.headers.find((h) => h.source === '/_md/(.*)');
   ok('vercel.json: /_md/ faylları text/markdown + noindex', md && md.headers.some((h) => h.key === 'Content-Type' && h.value.startsWith('text/markdown')) && md.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'));
-  ok('vercel.json: /en yönləndirmələri toxunulmazdır', vercel.redirects.length === 2);
+  const enRedirects = vercel.redirects.filter((r) => r.source === '/en' || r.source === '/en/:path*');
+  ok('vercel.json: /en və /en/* daimi yönləndirmələri qorunur', enRedirects.length === 2 && enRedirects.every((r) => r.permanent === true && !r.destination.startsWith('/en')));
   const robots = read('public/robots.txt');
   ok('robots.txt: /_md/ Google üçün bağlıdır (hər iki blokda)', (robots.match(/Disallow: \/_md\//g) || []).length === 2);
   const pkg = JSON.parse(read('package.json'));
