@@ -3,6 +3,7 @@ name: Ravio quality gate
 on:
   push:
     branches:
+      - main
       - seo-fix-2026-12-13
   pull_request:
     branches:
