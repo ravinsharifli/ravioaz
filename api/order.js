@@ -32,6 +32,7 @@ const BULK_QUERY = `*[_type == "siteSettings"][0].bulkDiscountPerUnit`;
 const CUSTOMER_TYPES = new Set(['new', 'loyal']);
 const DELIVERY_TYPES = new Set(['kuryer', 'metro', 'post']);
 const UTM_KEYS = ['source', 'medium', 'campaign', 'content', 'term'];
+const POLICY_VERSION = '2026-12-15';
 
 const clip = (v, n) => String(v ?? '').slice(0, n);
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -40,6 +41,7 @@ const round2 = (n) => Math.round(n * 100) / 100;
 export function normalizeOrder(body) {
   if (!body) return { error: 'bad body' };
   if (!ORDER_NUMBER_RE.test(String(body.orderNumber || ''))) return { error: 'bad orderNumber' };
+  if (body.policyAccepted !== true || body.policyVersion !== POLICY_VERSION) return { error: 'policy-acceptance-required' };
 
   const clientTotal = Number(body.clientTotal);
   if (!Number.isFinite(clientTotal) || clientTotal < 0 || clientTotal > 20000) return { error: 'bad clientTotal' };
@@ -76,6 +78,8 @@ export function normalizeOrder(body) {
   return {
     order: {
       orderNumber: String(body.orderNumber),
+      policyAccepted: true,
+      policyVersion: POLICY_VERSION,
       clientTotal,
       items,
       delivery: DELIVERY_TYPES.has(body.delivery) ? body.delivery : null,
@@ -209,6 +213,9 @@ export default async function handler(req, res) {
       orderNumber: order.orderNumber,
       createdAt: new Date().toISOString(),
       status: 'new',
+      policyAccepted: order.policyAccepted,
+      policyVersion: order.policyVersion,
+      policyAcceptedAt: new Date().toISOString(),
       lang: order.lang,
       deliveryMethod: order.delivery,
       deliveryDate: order.deliveryDate || null,
