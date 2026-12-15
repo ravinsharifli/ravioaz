@@ -279,7 +279,7 @@ function homeSeoContent(lang = 'az', data = {}) {
 }
 
 /** Məhsul səhifəsinin Google bot üçün ilkin məzmunu */
-function productSeoContent({ name, h1 = name, desc, image, price, slug, category, material, giftOccasion = [], lang = 'az' }) {
+function productSeoContent({ name, h1 = name, desc, image, price, slug, category, categoryDescription, material, giftOccasion = [], audienceNames = [], variantDetails = [], lang = 'az' }) {
   const T = SHELL_TEXT[lang];
   const imageHtml = image
     ? `
@@ -308,11 +308,15 @@ function productSeoContent({ name, h1 = name, desc, image, price, slug, category
         <h1>${esc(h1)}</h1>
         ${imageHtml}
         <p>${esc(desc)}</p>
+        ${categoryDescription ? `<p><strong>${esc(category || 'Kateqoriya')}:</strong> ${esc(categoryDescription)}</p>` : ''}
         ${material ? `<p><strong>Material:</strong> ${esc(material)}.</p>` : ''}
         ${giftOccasion.length ? `<p><strong>Uyğun hədiyyə günləri:</strong> ${giftOccasion.map(esc).join(', ')}.</p>` : ''}
+        ${audienceNames.length ? `<p><strong>Uyğun seçim bölmələri:</strong> ${audienceNames.map(esc).join(', ')}.</p>` : ''}
+        ${variantDetails.length ? `<p><strong>Məhsul variantları:</strong> ${variantDetails.map((v) => [v.modelName, v.colorName].filter(Boolean).map(esc).join(' — ')).filter(Boolean).join(', ')}.</p>` : ''}
         ${priceHtml}
         <h2>Fərdi yazı ilə necə sifariş etmək olar?</h2>
         <p>Məhsulun variantını seçin, fərdiləşdirmə bölməsində yazı əlavə edin və uyğun şrifti seçin. Məhsulda foto yükləmə seçimi varsa, şəkil də əlavə edə bilərsiniz. Ad, tarix və ya qısa şəxsi mesajı sifarişə uyğun daxil edin, sonra məhsulu səbətə əlavə edin.</p>
+        <p>Sifarişdən əvvəl seçdiyiniz rəng və ya modeli, yazılacaq mətnin düzgünlüyünü və məhsul səhifəsində göstərilən variant məlumatlarını bir daha yoxlayın. Beləliklə, fərdi hədiyyənin istədiyiniz formada hazırlanması üçün sifariş məlumatları aydın olur.</p>
         <p>${T.madeToOrder}</p>
         <a href="${pathFor(`/mehsullar/${slug}`, lang)}">${T.orderCta}</a>
       </article>
@@ -570,7 +574,10 @@ async function run() {
       "price": coalesce(variants[0].discountPrice, variants[0].price),
       "variantPrices": variants[]{ price, discountPrice, inStock },
       "categoryName": category->name,
-      "audienceSlugs": audienceCategories[]->slug.current
+      "categoryDescription": category->description,
+      "audienceNames": audienceCategories[]->name,
+      "audienceSlugs": audienceCategories[]->slug.current,
+      "variantDetails": variants[]{ modelName, colorName, inStock }
     }
   `);
 
@@ -772,6 +779,9 @@ async function run() {
             price: p.price,
             material: p.material,
             giftOccasion: p.giftOccasion || [],
+            categoryDescription: p.categoryDescription,
+            audienceNames: p.audienceNames || [],
+            variantDetails: (p.variantDetails || []).filter((v) => v.inStock !== false),
             slug: p.slug,
             lang,
           }),
