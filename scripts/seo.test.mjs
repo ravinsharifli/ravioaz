@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { faqPageSchema } from '../lib/faqSchema.mjs';
 import { buildMerchantFeed, RISKY_BRANDS } from '../lib/merchantFeed.mjs';
+import { buildProductSchema } from '../lib/productSchema.mjs';
 
 let pass = 0;
 const ok = (name, cond, extra = '') => { if (!cond) { console.error(`FAIL  ${name}  ← ${extra}`); process.exitCode = 1; throw new Error(name); } pass++; console.log(`PASS  ${name}`); };
@@ -29,6 +30,32 @@ ok('FAQ: inject-seo /catdirilma-ya sxemi əlavə edir', inject.includes('faqPage
   ok('Sxem: fiziki məkan xassələri yoxdur (geo, iş saatları, priceRange)', !('geo' in org) && !('openingHours' in org) && !('openingHoursSpecification' in org) && !('priceRange' in org));
   ok('Sxem: Review/AggregateRating YOXDUR (Google öz-rəy qaydası)', !/AggregateRating|"@type":\s*"Review"/.test(html));
   ok('Sxem: gümüş iddiası yoxdur', !/gümüş|silver|925/i.test(JSON.stringify(org)));
+}
+
+// ── Product JSON-LD ───────────────────────────────────────────────
+{
+  const single = buildProductSchema({
+    name: 'Lazer yazılı qolbaq | Ravio', desc: 'Fərdi polad qolbaq', image: 'https://cdn.sanity.io/qolbaq.jpg',
+    url: 'https://ravio.az/mehsullar/polad-qolbaq', variantPrices: [{ price: 24.9, discountPrice: 19.9, inStock: true }],
+  });
+  ok('Product schema: məhsul adı, şəkil, URL, brend və real endirimli Offer', single['@type'] === 'Product' && single.name === 'Lazer yazılı qolbaq' && single.image.endsWith('qolbaq.jpg') && single.offers.price === '19.9' && single.offers.priceCurrency === 'AZN');
+  ok('Product schema: Offer-də stok, yeni məhsul, satıcı və pulsuz AZ çatdırılma var', single.offers.availability === 'https://schema.org/InStock' && single.offers.itemCondition === 'https://schema.org/NewCondition' && single.offers.seller.name === 'Ravio' && single.offers.shippingDetails.shippingRate.value === '0' && single.offers.shippingDetails.shippingDestination.addressCountry === 'AZ');
+  const range = buildProductSchema({ name: 'Dəst', desc: 'Hədiyyə dəsti', url: 'https://ravio.az/mehsullar/dest', variantPrices: [{ price: 20, inStock: true }, { price: 35, inStock: false }] });
+  ok('Product schema: fərqli variant qiymətləri AggregateOffer olur', range.offers['@type'] === 'AggregateOffer' && range.offers.lowPrice === '20' && range.offers.highPrice === '35' && range.offers.offerCount === 2);
+  ok('Product schema: bütün variantlar bitibsə OutOfStock göstərilir', range.offers.availability === 'https://schema.org/InStock' && buildProductSchema({ name: 'Bitib', url: 'https://ravio.az/x', variantPrices: [{ price: 20, inStock: false }] }).offers.availability === 'https://schema.org/OutOfStock');
+  const noPrice = buildProductSchema({ name: 'Qiymətsiz', url: 'https://ravio.az/x', variantPrices: [{ price: 0 }, {}] });
+  ok('Product schema: qiymət yoxdursa saxta 0 AZN Offer yaradılmır', !('offers' in noPrice));
+  ok('Product schema: ehtiyat qiymət yalnız müsbət və rəqəmdirsə işləyir', buildProductSchema({ name: 'Fallback', url: 'https://ravio.az/x', price: 12 }).offers.price === '12' && !('offers' in buildProductSchema({ name: 'No fallback', url: 'https://ravio.az/x', price: 0 })));
+}
+
+// ── OAI-SearchBot robots.txt ──────────────────────────────────────
+{
+  const robots = read('public/robots.txt');
+  const oai = robots.match(/User-agent: OAI-SearchBot\\n([\\s\\S]*?)(?=\\n\\s*\\n|$)/)?.[1] || '';
+  ok('Robots: OAI-SearchBot ayrıca və açıq Allow: / qrupundadır', !!oai && /^Allow: \\/$/m.test(oai));
+  ok('Robots: OAI-SearchBot üçün daxili Studio/API yolları bağlı qalır', /Disallow: \\/studio/.test(oai) && /Disallow: \\/api\\//.test(oai));
+  ok('Robots: OAI-SearchBot GPTBot təlim qrupundan ayrıdır', !/User-agent: OAI-SearchBot\\n[\\s\\S]*?User-agent: GPTBot/.test(robots));
+  ok('Robots: sitemap ünvanı göstərilib', /Sitemap: https:\\/\\/ravio\\.az\\/sitemap\\.xml/.test(robots));
 }
 
 // ── Merchant feed ─────────────────────────────────────────────────
