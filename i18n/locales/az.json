@@ -482,7 +482,7 @@
       },
       "s3": {
         "title": "Qaytarılma və pulun geri ödənilməsi",
-        "body": "Beh ödənişi edildikdən, çap üçün təsdiqiniz alındıqdan və məhsul hazırlandıqdan sonra sifariş ləğv edilmir, geri ödəniş və qaytarılma mümkün deyil."
+        "body": "Beh ödənişi edildikdən və çap üçün təsdiqiniz alındıqdan sonra məhsul hazırlanır. Çap tamamlandıqdan sonra geri ödəniş və qaytarılma mümkün deyil."
       },
       "s4": {
         "title": "Bizim səhvimiz olduqda",
