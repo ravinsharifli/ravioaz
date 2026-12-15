@@ -866,7 +866,7 @@ async function run() {
           .filter((p) => p.categoryName && toCategorySlug(p.categoryName) === cat.slug)
           .map((p) => toListItem(p, lang));
 
-        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' && seo?.intro ? [seo.intro] : [] }));
+        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' ? [seo?.intro, seo?.intro2].filter(Boolean) : [] }));
         html = finalizePage(html, { lang, pathAz, title, desc });
         if (catItems.length) html = html.replace('</head>', `${jsonLdTag(itemListSchema(catItems))}\n</head>`);
 
@@ -957,7 +957,7 @@ async function run() {
   // Əvvəl bu səhifələrə girişdə "/" səhifəsinin canonical-ı gəlirdi (yanlış siqnal).
   const STATIC_PAGES = [
     { pathAz: '/haqqimizda', titleKey: 'about.seoTitle', descKey: 'about.seoDesc', h1: { az: 'Haqqımızda', en: 'About Us' },
-      paragraphKeys: ['about.heroBody', ...['p1','p2','p3'].flatMap((p) => [`about.pillars.${p}.title`, `about.pillars.${p}.body`])] },
+      paragraphKeys: ['about.heroBody', ...['p1','p2','p3'].flatMap((p) => [`about.pillars.${p}.title`, `about.pillars.${p}.body`]), ...['s1','s2','s3','s4','s5'].flatMap((s) => [`about.steps.${s}.title`, `about.steps.${s}.desc`]), 'about.ctaBody'] },
     { pathAz: '/catdirilma', titleKey: 'delivery.seoTitle', descKey: 'delivery.seoDesc', h1: { az: 'Çatdırılma', en: 'Delivery' },
       faqKeys: ['f1','f2','f3','f4','f5','f6','f7'],
       paragraphKeys: ['delivery.intro', ...['courier','metro','regions'].flatMap((o) => [`delivery.options.${o}.title`, `delivery.options.${o}.desc`]),
