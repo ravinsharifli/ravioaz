@@ -1,7 +1,7 @@
 import { Product } from '../types';
 
 export const PRODUCTS_QUERY = `*[_type == "product"] | order(name asc) {
-  _id, name, nameEn, "slug": slug.current, description, descriptionEn,
+  _id, name, nameEn, "slug": slug.current, description, descriptionEn, material, giftOccasion,
   category->{ name },
   "audienceCategories": audienceCategories[]->slug.current,
   variants[] {

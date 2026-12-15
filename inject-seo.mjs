@@ -45,7 +45,9 @@ function blogListFlowShellHtml(posts, lang) {
     </article>`;
   }).join('');
   return `<main style="padding:32px 24px 56px;max-width:1120px;margin:0 auto;font-family:Inter,Arial,sans-serif">
-    <h1 style="font-size:30px;font-weight:800;margin:0;letter-spacing:-.3px">Blog</h1>
+    <h1 style="font-size:30px;font-weight:800;margin:0 0 12px;letter-spacing:-.3px">Ravio Blog — Hədiyyə ideyaları və fərdiləşdirmə</h1>
+    <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0 0 10px">Ravio blogunda ad günü, sevgili, ailə üzvləri və dostlar üçün hədiyyə seçimi barədə praktik məsləhətlər tapa bilərsiniz. Yazılarda fərdi hədiyyə ideyaları, lazer yazısı üçün qısa mətn nümunələri və məhsul seçərkən diqqət edilməli məqamlar izah olunur.</p>
+    <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0">Məqsədimiz hədiyyəni yalnız məhsul kimi deyil, alıcıya uyğun şəxsi seçim kimi düşünməyə kömək etməkdir. Konkret məhsulun materialı, variantları və fərdiləşdirmə imkanları üçün həmin məhsulun səhifəsinə keçin.</p>
     <div style="padding-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">${cards}</div>
   </main>`;
 }
@@ -277,7 +279,7 @@ function homeSeoContent(lang = 'az', data = {}) {
 }
 
 /** Məhsul səhifəsinin Google bot üçün ilkin məzmunu */
-function productSeoContent({ name, h1 = name, desc, image, price, slug, category, lang = 'az' }) {
+function productSeoContent({ name, h1 = name, desc, image, price, slug, category, material, giftOccasion = [], lang = 'az' }) {
   const T = SHELL_TEXT[lang];
   const imageHtml = image
     ? `
@@ -306,7 +308,11 @@ function productSeoContent({ name, h1 = name, desc, image, price, slug, category
         <h1>${esc(h1)}</h1>
         ${imageHtml}
         <p>${esc(desc)}</p>
+        ${material ? `<p><strong>Material:</strong> ${esc(material)}.</p>` : ''}
+        ${giftOccasion.length ? `<p><strong>Uyğun hədiyyə günləri:</strong> ${giftOccasion.map(esc).join(', ')}.</p>` : ''}
         ${priceHtml}
+        <h2>Fərdi yazı ilə necə sifariş etmək olar?</h2>
+        <p>Məhsulun variantını seçin, fərdiləşdirmə bölməsində yazı əlavə edin və uyğun şrifti seçin. Məhsulda foto yükləmə seçimi varsa, şəkil də əlavə edə bilərsiniz. Ad, tarix və ya qısa şəxsi mesajı sifarişə uyğun daxil edin, sonra məhsulu səbətə əlavə edin.</p>
         <p>${T.madeToOrder}</p>
         <a href="${pathFor(`/mehsullar/${slug}`, lang)}">${T.orderCta}</a>
       </article>
@@ -558,6 +564,8 @@ async function run() {
       seoTitle,
       seoDescription,
       h1Override,
+      material,
+      giftOccasion,
       "firstImageUrl": variants[0].images[0].asset->url,
       "price": coalesce(variants[0].discountPrice, variants[0].price),
       "variantPrices": variants[]{ price, discountPrice, inStock },
@@ -762,6 +770,8 @@ async function run() {
             category: p.categoryName,
             image: p.firstImageUrl,
             price: p.price,
+            material: p.material,
+            giftOccasion: p.giftOccasion || [],
             slug: p.slug,
             lang,
           }),
@@ -846,7 +856,7 @@ async function run() {
           .filter((p) => p.categoryName && toCategorySlug(p.categoryName) === cat.slug)
           .map((p) => toListItem(p, lang));
 
-        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems }));
+        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' && seo?.intro ? [seo.intro] : [] }));
         html = finalizePage(html, { lang, pathAz, title, desc });
         if (catItems.length) html = html.replace('</head>', `${jsonLdTag(itemListSchema(catItems))}\n</head>`);
 
