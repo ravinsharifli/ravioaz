@@ -69,7 +69,7 @@ globalThis.fetch = async (url, opts) => {
 
 const item = (extra = {}) => ({ productId: 'p1', variantIndex: 0, quantity: 1, boxId: null, couponCode: null, customerType: 'new', hasCustomText: true, hasPhoto: false, clientTotal: 18.44, ...extra });
 const body = (n = '20261115-120000', extra = {}) => ({
-  orderNumber: `RV-${n}`, policyAccepted: true, policyVersion: '2026-12-15', lang: 'az', clientTotal: 18.44, delivery: 'metro', deliveryDate: '20 Noyabr 2026',
+  orderNumber: `RV-${n}`, policyAccepted: true, policyVersion: '2026-12-15-v2', lang: 'az', clientTotal: 18.44, delivery: 'metro', deliveryDate: '20 Noyabr 2026',
   utm: { source: 'instagram', medium: 'cpc', campaign: 'yeni-il' }, phone: '051 983 14 83', items: [item()], ...extra,
 });
 const lastDoc = () => mutations.at(-1)[0].createIfNotExists;
@@ -105,7 +105,7 @@ const raw = JSON.stringify(doc);
 ok('order: ŞƏXSİ MƏLUMAT YOXDUR (ad, ünvan, doğum tarixi, e-poçt, telefon rəqəmləri)', !/Test Müştəri|Nərimanov|1990|a@b\.az|9831483|0519831483/.test(raw), raw);
 ok('order: telefon yalnız 32 simvolluq hash kimi saxlanır', /^[0-9a-f]{32}$/.test(doc.phoneHash || ''), doc.phoneHash);
 ok('order: UTM mənbəyi yazılır, status "new"', doc.utm.source === 'instagram' && doc.utm.campaign === 'yeni-il' && doc.status === 'new');
-ok('order: şərtlərin təsdiqi və versiyası sifarişdə qeydə alınır', doc.policyAccepted === true && doc.policyVersion === '2026-12-15' && typeof doc.policyAcceptedAt === 'string');
+ok('order: şərtlərin təsdiqi və versiyası sifarişdə qeydə alınır', doc.policyAccepted === true && doc.policyVersion === '2026-12-15-v2' && typeof doc.policyAcceptedAt === 'string');
 ok('order: məhsul adı SERVERDƏN (Sanity-dən) gəlir', doc.items[0].productName === 'Ulduz Model Boyunbağı' && doc.items[0].variantLabel === 'Ulduz / Gümüş rəngli');
 ok('order: eyni telefon → eyni hash', (() => { const a = doc.phoneHash; return a === doc.phoneHash && a.length === 32; })());
 
