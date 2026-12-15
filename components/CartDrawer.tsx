@@ -258,6 +258,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     lang === 'en' ? (MONTHS_EN[MONTHS_AZ.indexOf(azMonth)] ?? azMonth) : azMonth;
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPolicyNotice, setShowPolicyNotice] = useState(false);
 
   const [custName, setCustName] = useState('');
   const [phone, setPhone] = useState('');
@@ -356,7 +357,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     return `Ravio - ${p2(date.getDate())}.${p2(date.getMonth() + 1)}.${String(date.getFullYear()).slice(-2)}-${p2(date.getHours())}:${p2(date.getMinutes())}:${p2(date.getSeconds())}`;
   }
 
-  function buildMessage(orderNumber: string, orderTitle: string) {
+  function buildMessage(orderNumber: string, orderTitle: string, policyAcceptedAt: string, policyVersion: string) {
     // Cəmi neçə ədəd məhsul var (sayları toplayırıq) — 2 və daha çoxdursa istehsalçıya qeyd əlavə olunur
     const totalUnits = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
     // İSTEHSALÇI hissəsi: yalnız istehsalçıya lazım olanlar — yazı, yazı tipi və linklər.
@@ -436,97 +437,53 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       '─────────────────',
       'MƏBLƏĞ',
       ...priceLines,
+      '',
+      '═════ MÜŞTƏRİ TƏSDİQİ ═════',
+      'Müştəri çatdırılma və qaytarılma şərtlərini oxuyub qəbul etdiyini təsdiqləyib.',
+      `- Təsdiq vaxtı: ${new Date(policyAcceptedAt).toLocaleString('az-AZ', { timeZone: 'Asia/Baku' })}`,
+      `- Qaydaların versiyası: ${policyVersion}`,
     ].join('\n');
   }
 
   function handleWhatsApp() {
     if (!checkoutValid || isSubmitting) return;
-
     setIsSubmitting(true);
 
     const now = new Date();
     const orderNumber = makeOrderNumber(now);
-    const message = buildMessage(orderNumber, makeOrderTitle(now));
+    const orderTitle = makeOrderTitle(now);
+    const policyAcceptedAt = now.toISOString();
+    const policyVersion = '2026-12-15-v2';
+    const message = buildMessage(orderNumber, orderTitle, policyAcceptedAt, policyVersion);
 
-    // VACİB: WhatsApp pəncərəsi klikin İÇİNDƏ, HEÇ bir gözləmə (await/fetch) olmadan,
-    // dərhal açılır. Əvvəlki versiyada bu sətir server sorğusundan (Sanity-yə yazıdan)
-    // SONRA çağırılırdı — mobil brauzerlər (xüsusilə iOS Safari) istifadəçi klikindən
-    // bir qədər gec açılan pəncərələri "pop-up" sayıb ya bloklayır, ya da əlavə təsdiq
-    // istəyir. Məhz müştərinin "3 dəfə təsdiq etmək" problemi buradan yaranırdı.
+    // Müştəri təsdiqi WhatsApp mətninə daxil edilir; sifariş Sanity-də saxlanılmır.
     openWhatsAppMessage(message);
 
-    // ── GA4 "generate_lead": WhatsApp sifariş pəncərəsi açıldı (mesajın göndərildiyi
-    // və ya behin ödənildiyi təsdiqlənmir). Bu, satış deyil, sifariş niyyətidir.
-    // Real "Purchase" yalnız beh təsdiqləndikdən sonra SERVER tərəfindən göndərilməlidir
-    // (api/track-purchase.js — gizli açarla qorunur).
     if (typeof (window as any).trackEvent !== 'undefined') {
       (window as any).trackEvent('generate_lead', {
-        value: grandTotal,
-        currency: 'AZN',
-        method: 'whatsapp',
-        lead_source: 'whatsapp_order',
-        lead_stage: 'whatsapp_opened',
-        order_number: orderNumber,
+        value: grandTotal, currency: 'AZN', method: 'whatsapp',
+        lead_source: 'whatsapp_order', lead_stage: 'whatsapp_opened', order_number: orderNumber,
       });
     }
     if (typeof (window as any).fbq !== 'undefined') {
       (window as any).fbq('track', 'Lead', {
-        value: grandTotal,
-        currency: 'AZN',
-        content_ids: items.map(i => i.productId),
-        content_type: 'product',
+        value: grandTotal, currency: 'AZN',
+        content_ids: items.map(i => i.productId), content_type: 'product',
       }, { eventID: orderNumber });
     }
     try {
       localStorage.setItem('ravio_has_ordered', '1');
-      // Çatdırılma vaxtını sonradan dəyişmək üçün (7 gün saxlanılır)
-      localStorage.setItem('ravio_last_order', JSON.stringify({ title: makeOrderTitle(now), ts: now.getTime() }));
+      localStorage.setItem('ravio_last_order', JSON.stringify({ title: orderTitle, ts: now.getTime() }));
     } catch {}
 
-    // Aşağıdakı iki sorğu WhatsApp açıldıqdan SONRA, gözlənilmədən gedir (keepalive — səhifə
-    // bağlansa belə tamamlanır). Uğursuz olsalar müştəriyə heç bir təsir etmir.
-    // 1) Server-side Meta "Lead" (Pixel ilə eyni event_id → Meta dublikatı bir hadisə sayır)
     fetch('/api/capi', {
-      method: 'POST',
-      keepalive: true,
+      method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        event: 'Lead',
-        eventId: orderNumber,
-        value: grandTotal,
-        contentIds: items.map(i => i.productId),
-        phone,
+        event: 'Lead', eventId: orderNumber, value: grandTotal,
+        contentIds: items.map(i => i.productId), phone,
       }),
     }).catch((err) => console.error('Lead izləmə sorğusu uğursuz oldu (sifarişə təsiri yoxdur):', err));
-
-    // 2) Sifariş qeydi (api/order.js): məbləğ serverdə Sanity qiymətləri ilə yenidən hesablanır.
-    // Ad, telefon, ünvan, doğum tarixi və şəkillər GÖNDƏRİLMİR/SAXLANMIR (telefon yalnız
-    // serverdə hash-lənir) — Sanity dataset-i public olduğu üçün şəxsi məlumat orada olmamalıdır.
-    fetch('/api/order', {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        orderNumber,
-        lang: i18n?.language?.startsWith('en') ? 'en' : 'az',
-        clientTotal: grandTotal,
-        delivery,
-        deliveryDate,
-        utm: getUtm(),
-        phone,
-        items: items.map(i => ({
-          productId: i.productId,
-          variantIndex: i.variantIndex,
-          quantity: i.quantity,
-          boxId: i.boxName ? i.boxType : null,
-          couponCode: i.couponCode || null,
-          customerType: i.customerType,
-          hasCustomText: Boolean(i.customText && i.customText.trim()),
-          hasPhoto: Boolean(i.hasQrCode),
-          clientTotal: getItemSubtotal(i),
-        })),
-      }),
-    }).catch((err) => console.error('Sifariş qeydi sorğusu uğursuz oldu (sifarişə təsiri yoxdur):', err));
 
     onClearCart?.();
     setIsCheckingOut(false);
@@ -1000,7 +957,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
               )}
               <button
                 disabled={!checkoutValid || isSubmitting}
-                onClick={handleWhatsApp}
+                onClick={() => setShowPolicyNotice(true)}
                 style={{
                   width: '100%',
                   padding: 15,
@@ -1026,6 +983,84 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
           </>
         )}
       </div>
+
+      {showPolicyNotice && (
+        <div
+          role="presentation"
+          onClick={(event) => event.stopPropagation()}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 3000,
+            background: 'rgba(0,0,0,0.68)', display: 'flex',
+            alignItems: 'center', justifyContent: 'center', padding: 16,
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ravio-order-policy-title"
+            style={{
+              width: '100%', maxWidth: 520, maxHeight: '85vh',
+              overflowY: 'auto', background: C.white, color: C.black,
+              borderRadius: 14, padding: 22, boxSizing: 'border-box',
+              boxShadow: '0 18px 60px rgba(0,0,0,0.28)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12 }}>
+              <h3 id="ravio-order-policy-title" style={{ margin: 0, fontSize: 18, lineHeight: 1.35 }}>
+                Sifarişdən əvvəl vacib məlumat
+              </h3>
+              <button
+                type="button"
+                aria-label="Bildirişi bağla"
+                onClick={() => setShowPolicyNotice(false)}
+                style={{ border: 0, background: 'transparent', color: C.gray, cursor: 'pointer', padding: 2 }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <h4 style={{ fontSize: 14, margin: '18px 0 6px' }}>Çatdırılma</h4>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              {delivery === 'kuryer'
+                ? 'Bakı və ətraf kənd-qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində çatdırılır. Kuryer marşrut üzrə işləyir; ünvanda olmadıqda çatdırılma növbəti günə qala bilər.'
+                : delivery === 'metro'
+                  ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
+                  : 'Sifariş poçt və ya Expargo ilə göndərilir. Poçtla göndəriş adətən poçta təhvil verildikdən sonra 48 saat ərzində çatır; izləmə kodu təqdim edilir və bağlamanı poçt şöbəsindən götürməyiniz xahiş olunur.'}
+            </p>
+            <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
+              Bütün çatdırılmalar ödənişsizdir.
+            </p>
+
+            <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              Beh ödənişi edildikdən və çap üçün təsdiqiniz alındıqdan sonra məhsul hazırlanır. Çap tamamlandıqdan sonra geri ödəniş və qaytarılma mümkün deyil. Problem Ravio tərəfindən yaranarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz olunur.
+            </p>
+
+            <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 16, paddingTop: 16 }}>
+              <label
+                htmlFor="ravio-policy-accept"
+                style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13, lineHeight: 1.55, fontWeight: 600 }}
+              >
+                <input
+                  id="ravio-policy-accept"
+                  type="checkbox"
+                  onChange={(event) => {
+                    if (event.target.checked) {
+                      setShowPolicyNotice(false);
+                      handleWhatsApp();
+                    }
+                  }}
+                  style={{ width: 18, height: 18, flexShrink: 0, marginTop: 1, accentColor: C.orange }}
+                />
+                Oxudum və çatdırılma, qaytarılma və dəyişdirilmə şərtlərini qəbul edirəm.
+              </label>
+              <p style={{ fontSize: 11, color: C.grayLt, lineHeight: 1.5, margin: '10px 0 0' }}>
+                Təsdiqiniz sifariş mesajına əlavə olunur və Ravio-ya göndərilir.
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 };
