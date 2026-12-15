@@ -32,7 +32,7 @@ const BULK_QUERY = `*[_type == "siteSettings"][0].bulkDiscountPerUnit`;
 const CUSTOMER_TYPES = new Set(['new', 'loyal']);
 const DELIVERY_TYPES = new Set(['kuryer', 'metro', 'post']);
 const UTM_KEYS = ['source', 'medium', 'campaign', 'content', 'term'];
-const POLICY_VERSION = '2026-12-15';
+const POLICY_VERSION = '2026-12-15-v2';
 
 const clip = (v, n) => String(v ?? '').slice(0, n);
 const round2 = (n) => Math.round(n * 100) / 100;
