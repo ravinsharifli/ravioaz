@@ -45,7 +45,9 @@ function blogListFlowShellHtml(posts, lang) {
     </article>`;
   }).join('');
   return `<main style="padding:32px 24px 56px;max-width:1120px;margin:0 auto;font-family:Inter,Arial,sans-serif">
-    <h1 style="font-size:30px;font-weight:800;margin:0;letter-spacing:-.3px">Blog</h1>
+    <h1 style="font-size:30px;font-weight:800;margin:0 0 12px;letter-spacing:-.3px">Ravio Blog — Hədiyyə ideyaları və fərdiləşdirmə</h1>
+    <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0 0 10px">Ravio blogunda ad günü, sevgili, ailə üzvləri və dostlar üçün hədiyyə seçimi barədə praktik məsləhətlər tapa bilərsiniz. Yazılarda fərdi hədiyyə ideyaları, lazer yazısı üçün qısa mətn nümunələri və məhsul seçərkən diqqət edilməli məqamlar izah olunur.</p>
+    <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0">Məqsədimiz hədiyyəni yalnız məhsul kimi deyil, alıcıya uyğun şəxsi seçim kimi düşünməyə kömək etməkdir. Konkret məhsulun materialı, variantları və fərdiləşdirmə imkanları üçün həmin məhsulun səhifəsinə keçin.</p>
     <div style="padding-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">${cards}</div>
   </main>`;
 }
