@@ -646,15 +646,6 @@ const ProductPage: React.FC<ProductPageProps> = ({
                 ) : null}
               </Sec>
             )}
-            <Sec>
-              <h2 style={{ margin: '0 0 6px', fontSize: 11, fontWeight: 700, color: C.gray, textTransform: 'uppercase', letterSpacing: 0.8 }}>
-                Fərdi yazı ilə necə sifariş etmək olar?
-              </h2>
-              <p style={{ margin: 0, fontSize: 13, color: C.gray, lineHeight: 1.65 }}>
-                Məhsulun variantını seçdikdən sonra fərdiləşdirmə bölməsində yazı əlavə edə, uyğun şrifti seçə və ya bu məhsul üçün foto yükləmə seçimi varsa şəkil əlavə edə bilərsiniz. Ad, tarix və qısa şəxsi mesaj kimi məlumatları sifarişə uyğun daxil edin. Seçimləri tamamladıqdan sonra məhsulu səbətə əlavə edin. Yazının məzmununu sifarişdən əvvəl diqqətlə yoxlayın.
-              </p>
-            </Sec>
-
             {/* Müştəri növü */}
             <Sec>
               <Label>{t('productPage.customerType')}</Label>
