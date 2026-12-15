@@ -510,7 +510,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       body: JSON.stringify({
         orderNumber,
         policyAccepted: true,
-        policyVersion: '2026-12-15',
+        policyVersion: '2026-12-15-v2',
         lang: i18n?.language?.startsWith('en') ? 'en' : 'az',
         clientTotal: grandTotal,
         delivery,
