@@ -219,7 +219,7 @@
     "total": "Cəmi"
   },
   "cartDrawer": {
-    "returnNote": "Fərdi hazırlandığı üçün məhsul geri qaytarılmır. Səhv bizdən olarsa, yenidən hazırlayırıq.",
+    "returnNote": "Çap təsdiqindən sonra geri ödəniş edilmir. Ravio səhvi olarsa, məhsul əvəz olunur.",
     "returnLink": "Qaydalar",
     "ariaLabel": "Alış-veriş səbəti",
     "back": "Geri qayıt",
@@ -482,11 +482,11 @@
       },
       "s3": {
         "title": "Qaytarılma və pulun geri ödənilməsi",
-        "body": "Hər məhsul konkret müştəri üçün, onun seçdiyi yazı ilə hazırlandığı üçün başqa müştəriyə satıla bilmir. Buna görə hazır məhsul geri qaytarılmır və pulu geri ödənilmir. Məsələn, üzərində müştərinin seçdiyi ad yazılmış qolbaq sonradan başqasına satıla bilməz."
+        "body": "Beh ödənişi edildikdən, çap üçün təsdiqiniz alındıqdan və məhsul hazırlandıqdan sonra sifariş ləğv edilmir, geri ödəniş və qaytarılma mümkün deyil."
       },
       "s4": {
         "title": "Bizim səhvimiz olduqda",
-        "body": "Əgər səhv bizdən qaynaqlanırsa (yazı sifarişdəki kimi deyil, yazıda hərf səhvi, material nöqsanı), məhsul yenidən hazırlanır və sizə təqdim edilir. Bunun üçün məhsulu aldıqdan sonra WhatsApp-da bizimlə əlaqə saxlayın və problemin şəklini göndərin."
+        "body": "Problem Ravio tərəfindən yaranarsa — məsələn, yazı səhv çap edilərsə və ya məhsul qüsurlu olarsa — məhsul əlavə ödənişsiz yenisi ilə əvəz olunur."
       },
       "s5": {
         "title": "Ödəniş",
