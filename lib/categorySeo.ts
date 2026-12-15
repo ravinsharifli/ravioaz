@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { CATEGORY_PAGES } from '../seo-categories.mjs';
 
-export const CATEGORY_SEO: Record<string, { title: string; description: string; h1: string }> =
+export const CATEGORY_SEO: Record<string, { title: string; description: string; h1: string; intro?: string }> =
   Object.fromEntries(
     CATEGORY_PAGES.map((c) => [c.slug, { title: c.title, description: c.desc, h1: c.h1 }])
   );
