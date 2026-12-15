@@ -445,89 +445,50 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     ].join('\n');
   }
 
-  async function handleWhatsApp() {
+  function handleWhatsApp() {
     if (!checkoutValid || isSubmitting) return;
     setIsSubmitting(true);
 
     const now = new Date();
     const orderNumber = makeOrderNumber(now);
     const orderTitle = makeOrderTitle(now);
-    // Pəncərə klik zamanı açılır; bu, mobil brauzerlərdə pop-up bloklanmasının qarşısını alır.
-    const whatsappWindow = window.open('about:blank', '_blank');
+    const policyAcceptedAt = now.toISOString();
+    const policyVersion = '2026-12-15-v2';
+    const message = buildMessage(orderNumber, orderTitle, policyAcceptedAt, policyVersion);
 
-    try {
-      const response = await fetch('/api/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderNumber,
-          policyAccepted: true,
-          policyVersion: '2026-12-15-v2',
-          lang: i18n?.language?.startsWith('en') ? 'en' : 'az',
-          clientTotal: grandTotal,
-          delivery,
-          deliveryDate,
-          utm: getUtm(),
-          phone,
-          items: items.map(i => ({
-            productId: i.productId,
-            variantIndex: i.variantIndex,
-            quantity: i.quantity,
-            boxId: i.boxName ? i.boxType : null,
-            couponCode: i.couponCode || null,
-            customerType: i.customerType,
-            hasCustomText: Boolean(i.customText && i.customText.trim()),
-            hasPhoto: Boolean(i.hasQrCode),
-            clientTotal: getItemSubtotal(i),
-          })),
-        }),
+    // Müştəri təsdiqi WhatsApp mətninə daxil edilir; sifariş Sanity-də saxlanılmır.
+    openWhatsAppMessage(message);
+
+    if (typeof (window as any).trackEvent !== 'undefined') {
+      (window as any).trackEvent('generate_lead', {
+        value: grandTotal, currency: 'AZN', method: 'whatsapp',
+        lead_source: 'whatsapp_order', lead_stage: 'whatsapp_opened', order_number: orderNumber,
       });
-      const saved = await response.json();
-      if (!response.ok || saved?.ok !== true || !saved.policyAcceptedAt || !saved.policyVersion) {
-        throw new Error(saved?.error || saved?.reason || 'order-record-failed');
-      }
-
-      const message = buildMessage(orderNumber, orderTitle, saved.policyAcceptedAt, saved.policyVersion);
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.location.href = whatsappUrl;
-      else window.location.href = whatsappUrl;
-
-      if (typeof (window as any).trackEvent !== 'undefined') {
-        (window as any).trackEvent('generate_lead', {
-          value: grandTotal, currency: 'AZN', method: 'whatsapp',
-          lead_source: 'whatsapp_order', lead_stage: 'whatsapp_opened', order_number: orderNumber,
-        });
-      }
-      if (typeof (window as any).fbq !== 'undefined') {
-        (window as any).fbq('track', 'Lead', {
-          value: grandTotal, currency: 'AZN',
-          content_ids: items.map(i => i.productId), content_type: 'product',
-        }, { eventID: orderNumber });
-      }
-      try {
-        localStorage.setItem('ravio_has_ordered', '1');
-        localStorage.setItem('ravio_last_order', JSON.stringify({ title: orderTitle, ts: now.getTime() }));
-      } catch {}
-
-      fetch('/api/capi', {
-        method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          event: 'Lead', eventId: orderNumber, value: grandTotal,
-          contentIds: items.map(i => i.productId), phone,
-        }),
-      }).catch((err) => console.error('Lead izləmə sorğusu uğursuz oldu (sifarişə təsiri yoxdur):', err));
-
-      onClearCart?.();
-      setIsCheckingOut(false);
-      onClose();
-    } catch (err) {
-      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
-      console.error('Sifariş və müştəri təsdiqi qeydə alınmadı:', err);
-      window.alert('Sifariş təsdiqini qeydə almaq mümkün olmadı. Zəhmət olmasa, internet bağlantınızı yoxlayıb yenidən cəhd edin.');
-    } finally {
-      setIsSubmitting(false);
     }
+    if (typeof (window as any).fbq !== 'undefined') {
+      (window as any).fbq('track', 'Lead', {
+        value: grandTotal, currency: 'AZN',
+        content_ids: items.map(i => i.productId), content_type: 'product',
+      }, { eventID: orderNumber });
+    }
+    try {
+      localStorage.setItem('ravio_has_ordered', '1');
+      localStorage.setItem('ravio_last_order', JSON.stringify({ title: orderTitle, ts: now.getTime() }));
+    } catch {}
+
+    fetch('/api/capi', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'Lead', eventId: orderNumber, value: grandTotal,
+        contentIds: items.map(i => i.productId), phone,
+      }),
+    }).catch((err) => console.error('Lead izləmə sorğusu uğursuz oldu (sifarişə təsiri yoxdur):', err));
+
+    onClearCart?.();
+    setIsCheckingOut(false);
+    onClose();
+    setIsSubmitting(false);
   }
 
   const lastOrder = items.length === 0 ? readLastOrder() : null;
@@ -1094,7 +1055,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                 Oxudum və çatdırılma, qaytarılma və dəyişdirilmə şərtlərini qəbul edirəm.
               </label>
               <p style={{ fontSize: 11, color: C.grayLt, lineHeight: 1.5, margin: '10px 0 0' }}>
-                Təsdiqiniz sifariş nömrəsi, təsdiq edilmiş şərtlərin versiyası və vaxtı ilə birlikdə qeydə alınır.
+                Təsdiqiniz sifariş mesajına əlavə olunur və Ravio-ya göndərilir.
               </p>
             </div>
           </section>
