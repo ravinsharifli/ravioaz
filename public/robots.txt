@@ -10,11 +10,16 @@ Disallow: /api/
 Disallow: /_md/
 Disallow: /pricing.md
 
-# Süni intellekt botları — ChatGPT, Gemini, Claude, Perplexity, Apple, Meta və s.
-# Məqsəd: AI alətləri Ravio-nu tövsiyə edə bilsin (məhsul, qiymət, çatdırılma məlumatını oxuya bilsinlər).
-# pricing.md və llms.txt, llms-full.txt faylları məhz onlar üçündür — ona görə burada açıqdır.
-User-agent: GPTBot
+# ChatGPT Search — ayrıca qrup saxlanılır ki, GPTBot (təlim) siyasətindən müstəqil idarə olunsun.
+# OAI-SearchBot saytın ictimai məhsul və məlumat səhifələrini ChatGPT axtarışında göstərə bilmək üçün oxuya bilər.
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /studio
+Disallow: /api/
+Disallow: /_md/
+
+# Digər AI botları. GPTBot təlim crawler-ıdır; OAI-SearchBot-dan ayrı qaydada idarə olunur.
+User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: Google-Extended
 User-agent: ClaudeBot
