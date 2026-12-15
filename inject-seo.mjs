@@ -866,7 +866,7 @@ async function run() {
           .filter((p) => p.categoryName && toCategorySlug(p.categoryName) === cat.slug)
           .map((p) => toListItem(p, lang));
 
-        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' ? [seo?.intro, seo?.intro2].filter(Boolean) : [] }));
+        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' ? [seo?.intro, seo?.intro2, seo?.intro3].filter(Boolean) : [] }));
         html = finalizePage(html, { lang, pathAz, title, desc });
         if (catItems.length) html = html.replace('</head>', `${jsonLdTag(itemListSchema(catItems))}\n</head>`);
 
