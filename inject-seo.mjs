@@ -20,6 +20,7 @@ import { homeShellAz, visibleTextLength } from './lib/shellContent.mjs';
 import { faqPageSchema } from './lib/faqSchema.mjs';
 import { withPrice } from './lib/priceMeta.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
+import { buildProductSchema } from './lib/productSchema.mjs';
 
 function blogDateLabel(value, lang) {
   return value
@@ -403,79 +404,8 @@ function injectMeta(template, { title, desc, url, image }) {
 
 /** Məhsul üçün Schema.org JSON-LD əlavə et */
 function injectProductSchema(html, product) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: cleanBrandSuffix(product.name),
-    description: product.desc,
-    image: product.image,
-    url: product.url,
-    brand: { '@type': 'Brand', name: 'Ravio' },
-  };
-
-  // Hər variantın real qiyməti (endirimli qiymət varsa o) və stok vəziyyəti
-  const variants = Array.isArray(product.variantPrices) ? product.variantPrices : [];
-  const effectivePrices = variants
-    .map(v => (v.discountPrice ?? v.price))
-    .filter(p => typeof p === 'number' && p > 0);
-  const anyInStock = variants.length === 0 || variants.some(v => v.inStock !== false);
-  const availability = anyInStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
-
-  const shippingDetails = {
-    '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'AZN' },
-    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AZ' },
-    deliveryTime: {
-      '@type': 'ShippingDeliveryTime',
-      handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-    },
-  };
-  const returnPolicy = {
-    '@type': 'MerchantReturnPolicy',
-    applicableCountry: 'AZ',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-  };
-
-  if (effectivePrices.length === 0) {
-    // Variant məlumatı yoxdursa, ilk şəkil/qiymət fallback-ı ilə tək Offer
-    schema.offers = {
-      '@type': 'Offer',
-      priceCurrency: 'AZN',
-      price: product.price ? String(product.price) : '0',
-      availability,
-      url: product.url,
-      shippingDetails,
-      hasMerchantReturnPolicy: returnPolicy,
-    };
-  } else {
-    const min = Math.min(...effectivePrices);
-    const max = Math.max(...effectivePrices);
-    if (min === max) {
-      schema.offers = {
-        '@type': 'Offer',
-        priceCurrency: 'AZN',
-        price: String(min),
-        availability,
-        url: product.url,
-        shippingDetails,
-        hasMerchantReturnPolicy: returnPolicy,
-      };
-    } else {
-      schema.offers = {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'AZN',
-        lowPrice: String(min),
-        highPrice: String(max),
-        offerCount: effectivePrices.length,
-        availability,
-        url: product.url,
-        shippingDetails,
-        hasMerchantReturnPolicy: returnPolicy,
-      };
-    }
-  }
-
-  return html.replace('</head>', `${jsonLdTag(schema)}\n</head>`);
+  const schema = buildProductSchema(product);
+  return html.replace('</head>', `${jsonLdTag(schema)}\\n</head>`);
 }
 
 /**
