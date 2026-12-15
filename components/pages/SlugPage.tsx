@@ -158,10 +158,11 @@ export default function SlugPage({
           <p style={{ color: C.textSec, margin: '0 0 12px', fontSize: 14 }}>
             {loading ? t('productsPage.loading') : t('productsPage.countSuffix', { count: filteredProducts.length })}
           </p>
-          {(seo?.intro || seo?.intro2) && (
+          {(seo?.intro || seo?.intro2 || seo?.intro3) && (
             <div style={{ maxWidth: 920, margin: '0 0 24px', color: C.textSec, fontSize: 14, lineHeight: 1.8 }}>
               {seo?.intro && <p style={{ margin: '0 0 10px' }}>{seo.intro}</p>}
-              {seo?.intro2 && <p style={{ margin: 0 }}>{seo.intro2}</p>}
+              {seo?.intro2 && <p style={{ margin: '0 0 10px' }}>{seo.intro2}</p>}
+              {seo?.intro3 && <p style={{ margin: 0 }}>{seo.intro3}</p>}
             </div>
           )}
         </div>
