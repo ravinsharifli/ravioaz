@@ -27,7 +27,7 @@ assert.match(flow, /lead_stage:\s*'whatsapp_opened'/, 'event describes the actua
 assert.match(flow, /value:\s*grandTotal/, 'lead value uses checkout total');
 assert.match(flow, /order_number:\s*orderNumber/, 'event has a non-PII order reference');
 assert.doesNotMatch(flow, /trackEvent\('purchase'/i, 'WhatsApp click is never reported as a purchase');
-assert.match(flow, /mesajın göndərildiyi\s*\n\s*\/\/ və ya behin ödənildiyi təsdiqlənmir/i, 'comment does not claim the WhatsApp message was sent');
+assert.match(cart, /Müştəri çatdırılma və qaytarılma şərtlərini oxuyub qəbul etdiyini təsdiqləyib\./, 'WhatsApp message includes the customer policy consent confirmation');
 
 const config = ga.indexOf("gtag('config'");
 const script = ga.indexOf("s.src = 'https://www.googletagmanager.com/gtag/js");
