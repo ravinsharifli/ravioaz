@@ -258,6 +258,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     lang === 'en' ? (MONTHS_EN[MONTHS_AZ.indexOf(azMonth)] ?? azMonth) : azMonth;
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPolicyNotice, setShowPolicyNotice] = useState(false);
 
   const [custName, setCustName] = useState('');
   const [phone, setPhone] = useState('');
@@ -508,6 +509,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         orderNumber,
+        policyAccepted: true,
+        policyVersion: '2026-12-15',
         lang: i18n?.language?.startsWith('en') ? 'en' : 'az',
         clientTotal: grandTotal,
         delivery,
@@ -1000,7 +1003,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
               )}
               <button
                 disabled={!checkoutValid || isSubmitting}
-                onClick={handleWhatsApp}
+                onClick={() => setShowPolicyNotice(true)}
                 style={{
                   width: '100%',
                   padding: 15,
@@ -1026,6 +1029,88 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
           </>
         )}
       </div>
+
+      {showPolicyNotice && (
+        <div
+          role="presentation"
+          onClick={(event) => event.stopPropagation()}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 3000,
+            background: 'rgba(0,0,0,0.68)', display: 'flex',
+            alignItems: 'center', justifyContent: 'center', padding: 16,
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ravio-order-policy-title"
+            style={{
+              width: '100%', maxWidth: 520, maxHeight: '85vh',
+              overflowY: 'auto', background: C.white, color: C.black,
+              borderRadius: 14, padding: 22, boxSizing: 'border-box',
+              boxShadow: '0 18px 60px rgba(0,0,0,0.28)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12 }}>
+              <h3 id="ravio-order-policy-title" style={{ margin: 0, fontSize: 18, lineHeight: 1.35 }}>
+                Sifarişdən əvvəl vacib məlumat
+              </h3>
+              <button
+                type="button"
+                aria-label="Bildirişi bağla"
+                onClick={() => setShowPolicyNotice(false)}
+                style={{ border: 0, background: 'transparent', color: C.gray, cursor: 'pointer', padding: 2 }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <h4 style={{ fontSize: 14, margin: '18px 0 6px' }}>Çatdırılma</h4>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              Ravio Azərbaycanın bütün ərazisinə ödənişsiz çatdırılma edir. Çatdırılma üsulunu müştəri özü seçir.
+            </p>
+            <ul style={{ fontSize: 13, lineHeight: 1.65, paddingLeft: 20, margin: '0 0 10px' }}>
+              <li><strong>Bakı və ətrafı:</strong> Bakı, ətraf kənd və qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində. Kuryer marşrut üzrə çatdırır; müştəri ünvanda olmadıqda çatdırılma növbəti günə qala bilər.</li>
+              <li><strong>Metro stansiyaları:</strong> piyada kuryer vasitəsilə təhvil.</li>
+              <li><strong>Regionlar:</strong> Naxçıvan daxil olmaqla digər bölgələrə poçt və ya Expargo kargo şirkəti ilə.</li>
+            </ul>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              Region sifarişləri poçta təhvil verildikdən sonra adətən 48 saat ərzində təyinat yerinə çatır. Bağlama ünvan üzrə poçt şöbəsinə çatdıqda müştəri poçt şöbəsindən özü maraqlanmalıdır. İzləmə kodu əvvəlcədən təqdim edilir. Müştəri yaşadığı ərazidən asılı olmayaraq çatdırılma üsulunu özü seçə bilər.
+            </p>
+
+            <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Fərdi hazırlanmış məhsulların qaytarılması və dəyişdirilməsi</h4>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              Müştərinin istəyinə uyğun ad, tarix və ya mesajla fərdiləşdirilmiş, keyfiyyətli hazırlanmış hədiyyələr şəxsi səbəblərə və ya sonradan fikrin dəyişməsinə görə qaytarılmır və dəyişdirilmir.
+            </p>
+            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+              Yazı Ravio tərəfindən səhv hazırlanarsa, yaxud məhsul zədəli, xarab və ya istifadəyə yararsız olarsa, məhsul müştəriyə heç bir əlavə ödəniş edilmədən yenisi ilə əvəz olunur.
+            </p>
+
+            <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 16, paddingTop: 16 }}>
+              <label
+                htmlFor="ravio-policy-accept"
+                style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13, lineHeight: 1.55, fontWeight: 600 }}
+              >
+                <input
+                  id="ravio-policy-accept"
+                  type="checkbox"
+                  onChange={(event) => {
+                    if (event.target.checked) {
+                      setShowPolicyNotice(false);
+                      handleWhatsApp();
+                    }
+                  }}
+                  style={{ width: 18, height: 18, flexShrink: 0, marginTop: 1, accentColor: C.orange }}
+                />
+                Oxudum və çatdırılma, qaytarılma və dəyişdirilmə şərtlərini qəbul edirəm.
+              </label>
+              <p style={{ fontSize: 11, color: C.grayLt, lineHeight: 1.5, margin: '10px 0 0' }}>
+                Təsdiqiniz sifariş nömrəsi, təsdiq edilmiş şərtlərin versiyası və vaxtı ilə birlikdə qeydə alınır.
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 };
