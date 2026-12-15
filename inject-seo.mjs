@@ -405,7 +405,7 @@ function injectMeta(template, { title, desc, url, image }) {
 /** Məhsul üçün Schema.org JSON-LD əlavə et */
 function injectProductSchema(html, product) {
   const schema = buildProductSchema(product);
-  return html.replace('</head>', `${jsonLdTag(schema)}\\n</head>`);
+  return html.replace('</head>', `${jsonLdTag(schema)}\n</head>`);
 }
 
 /**
