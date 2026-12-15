@@ -277,7 +277,7 @@ function homeSeoContent(lang = 'az', data = {}) {
 }
 
 /** Məhsul səhifəsinin Google bot üçün ilkin məzmunu */
-function productSeoContent({ name, h1 = name, desc, image, price, slug, category, lang = 'az' }) {
+function productSeoContent({ name, h1 = name, desc, image, price, slug, category, material, giftOccasion = [], lang = 'az' }) {
   const T = SHELL_TEXT[lang];
   const imageHtml = image
     ? `
@@ -306,7 +306,11 @@ function productSeoContent({ name, h1 = name, desc, image, price, slug, category
         <h1>${esc(h1)}</h1>
         ${imageHtml}
         <p>${esc(desc)}</p>
+        ${material ? `<p><strong>Material:</strong> ${esc(material)}.</p>` : ''}
+        ${giftOccasion.length ? `<p><strong>Uyğun hədiyyə günləri:</strong> ${giftOccasion.map(esc).join(', ')}.</p>` : ''}
         ${priceHtml}
+        <h2>Fərdi yazı ilə necə sifariş etmək olar?</h2>
+        <p>Məhsulun variantını seçin, fərdiləşdirmə bölməsində yazı əlavə edin və uyğun şrifti seçin. Məhsulda foto yükləmə seçimi varsa, şəkil də əlavə edə bilərsiniz. Ad, tarix və ya qısa şəxsi mesajı sifarişə uyğun daxil edin, sonra məhsulu səbətə əlavə edin.</p>
         <p>${T.madeToOrder}</p>
         <a href="${pathFor(`/mehsullar/${slug}`, lang)}">${T.orderCta}</a>
       </article>
@@ -558,6 +562,8 @@ async function run() {
       seoTitle,
       seoDescription,
       h1Override,
+      material,
+      giftOccasion,
       "firstImageUrl": variants[0].images[0].asset->url,
       "price": coalesce(variants[0].discountPrice, variants[0].price),
       "variantPrices": variants[]{ price, discountPrice, inStock },
@@ -762,6 +768,8 @@ async function run() {
             category: p.categoryName,
             image: p.firstImageUrl,
             price: p.price,
+            material: p.material,
+            giftOccasion: p.giftOccasion || [],
             slug: p.slug,
             lang,
           }),
@@ -846,7 +854,7 @@ async function run() {
           .filter((p) => p.categoryName && toCategorySlug(p.categoryName) === cat.slug)
           .map((p) => toListItem(p, lang));
 
-        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems }));
+        let html = injectStaticRoot(template, simpleSeoContent({ h1, desc, lang, items: catItems, paragraphs: lang === 'az' && seo?.intro ? [seo.intro] : [] }));
         html = finalizePage(html, { lang, pathAz, title, desc });
         if (catItems.length) html = html.replace('</head>', `${jsonLdTag(itemListSchema(catItems))}\n</head>`);
 
