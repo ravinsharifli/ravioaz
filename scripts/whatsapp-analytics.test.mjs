@@ -12,14 +12,11 @@ const end = cart.indexOf('onClearCart?.();', start);
 assert.ok(start >= 0 && end > start, 'handleWhatsApp checkout flow exists');
 const flow = cart.slice(start, end);
 
-const open = flow.indexOf("window.open('about:blank', '_blank')");
-const save = flow.indexOf("fetch('/api/order'");
-const redirect = flow.indexOf('whatsappWindow.location.href = whatsappUrl');
-const lead = flow.indexOf("trackEvent('generate_lead'");
-assert.ok(open >= 0 && save > open && redirect > save && lead > redirect,
-  'WhatsApp tab opens on click, order consent is saved, then WhatsApp message is loaded before lead tracking');
-assert.match(flow, /saved\?\.ok !== true/, 'WhatsApp does not open unless the server confirms the consent record');
-assert.ok(flow.includes('saved.policyAcceptedAt'), 'WhatsApp message uses the server-recorded consent timestamp');
+assert.ok(!flow.includes("fetch('/api/order'"), 'checkout does not send orders to Sanity');
+assert.ok(flow.includes('buildMessage(orderNumber, orderTitle, policyAcceptedAt, policyVersion)'), 'WhatsApp message is built with local consent timestamp and policy version');
+assert.ok(flow.includes("const policyAcceptedAt = now.toISOString()"), 'consent timestamp is generated at customer confirmation');
+assert.ok(flow.includes("const policyVersion = '2026-12-15-v2'"), 'accepted policy version is included');
+assert.ok(flow.includes('openWhatsAppMessage(message)'), 'WhatsApp opens with the prepared message');
 assert.match(flow, /currency:\s*'AZN'/, 'lead value currency is AZN');
 assert.match(flow, /method:\s*'whatsapp'/, 'GA4 recommended method parameter is present');
 assert.match(flow, /lead_source:\s*'whatsapp_order'/, 'lead source identifies WhatsApp checkout');
