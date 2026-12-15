@@ -1067,23 +1067,19 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <h4 style={{ fontSize: 14, margin: '18px 0 6px' }}>Çatdırılma</h4>
             <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-              Ravio Azərbaycanın bütün ərazisinə ödənişsiz çatdırılma edir. Çatdırılma üsulunu müştəri özü seçir.
+              {delivery === 'kuryer'
+                ? 'Bakı və ətraf kənd-qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində çatdırılır. Kuryer marşrut üzrə işləyir; ünvanda olmadıqda çatdırılma növbəti günə qala bilər.'
+                : delivery === 'metro'
+                  ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
+                  : 'Sifariş poçt və ya Expargo ilə göndərilir. Poçtla göndəriş adətən poçta təhvil verildikdən sonra 48 saat ərzində çatır; izləmə kodu təqdim edilir və bağlamanı poçt şöbəsindən götürməyiniz xahiş olunur.'}
             </p>
-            <ul style={{ fontSize: 13, lineHeight: 1.65, paddingLeft: 20, margin: '0 0 10px' }}>
-              <li><strong>Bakı və ətrafı:</strong> Bakı, ətraf kənd və qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində. Kuryer marşrut üzrə çatdırır; müştəri ünvanda olmadıqda çatdırılma növbəti günə qala bilər.</li>
-              <li><strong>Metro stansiyaları:</strong> piyada kuryer vasitəsilə təhvil.</li>
-              <li><strong>Regionlar:</strong> Naxçıvan daxil olmaqla digər bölgələrə poçt və ya Expargo kargo şirkəti ilə.</li>
-            </ul>
-            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-              Region sifarişləri poçta təhvil verildikdən sonra adətən 48 saat ərzində təyinat yerinə çatır. Bağlama ünvan üzrə poçt şöbəsinə çatdıqda müştəri poçt şöbəsindən özü maraqlanmalıdır. İzləmə kodu əvvəlcədən təqdim edilir. Müştəri yaşadığı ərazidən asılı olmayaraq çatdırılma üsulunu özü seçə bilər.
+            <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
+              Bütün çatdırılmalar ödənişsizdir.
             </p>
 
-            <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Fərdi hazırlanmış məhsulların qaytarılması və dəyişdirilməsi</h4>
+            <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
             <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-              Müştərinin istəyinə uyğun ad, tarix və ya mesajla fərdiləşdirilmiş, keyfiyyətli hazırlanmış hədiyyələr şəxsi səbəblərə və ya sonradan fikrin dəyişməsinə görə qaytarılmır və dəyişdirilmir.
-            </p>
-            <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-              Yazı Ravio tərəfindən səhv hazırlanarsa, yaxud məhsul zədəli, xarab və ya istifadəyə yararsız olarsa, məhsul müştəriyə heç bir əlavə ödəniş edilmədən yenisi ilə əvəz olunur.
+              Beh ödənişi və çap üçün təsdiqinizdən sonra məhsul hazırlandıqda geri ödəniş və qaytarılma mümkün deyil. Problem Ravio tərəfindən yaranarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz olunur.
             </p>
 
             <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 16, paddingTop: 16 }}>
