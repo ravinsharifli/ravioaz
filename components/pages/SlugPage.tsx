@@ -155,9 +155,14 @@ export default function SlugPage({
         </Helmet>
         <div style={{ padding: '24px 24px 0', maxWidth: 1280, margin: '0 auto' }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 8px', fontFamily: F.sans }}>{h1}</h1>
-          <p style={{ color: C.textSec, margin: '0 0 20px', fontSize: 14 }}>
+          <p style={{ color: C.textSec, margin: '0 0 12px', fontSize: 14 }}>
             {loading ? t('productsPage.loading') : t('productsPage.countSuffix', { count: filteredProducts.length })}
           </p>
+          {seo?.intro && (
+            <div style={{ maxWidth: 920, margin: '0 0 24px', color: C.textSec, fontSize: 14, lineHeight: 1.8 }}>
+              <p style={{ margin: 0 }}>{seo.intro}</p>
+            </div>
+          )}
         </div>
         <CatalogLayout
           activeSlug={slug}
