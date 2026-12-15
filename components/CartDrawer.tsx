@@ -1079,7 +1079,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
             <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-              Beh ödənişi və çap üçün təsdiqinizdən sonra məhsul hazırlandıqda geri ödəniş və qaytarılma mümkün deyil. Problem Ravio tərəfindən yaranarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz olunur.
+              Beh ödənişi edildikdən və çap üçün təsdiqiniz alındıqdan sonra məhsul hazırlanır. Çap tamamlandıqdan sonra geri ödəniş və qaytarılma mümkün deyil. Problem Ravio tərəfindən yaranarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz olunur.
             </p>
 
             <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 16, paddingTop: 16 }}>
