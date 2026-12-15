@@ -207,6 +207,7 @@ export default async function handler(req, res) {
     }
     const claimedLoyal = order.items.some((i) => i.customerType === 'loyal');
 
+    const policyAcceptedAt = new Date().toISOString();
     const doc = {
       _id: docId,
       _type: 'order',
@@ -215,7 +216,7 @@ export default async function handler(req, res) {
       status: 'new',
       policyAccepted: order.policyAccepted,
       policyVersion: order.policyVersion,
-      policyAcceptedAt: new Date().toISOString(),
+      policyAcceptedAt,
       lang: order.lang,
       deliveryMethod: order.delivery,
       deliveryDate: order.deliveryDate || null,
@@ -250,7 +251,7 @@ export default async function handler(req, res) {
     };
 
     await sanityMutate([{ createIfNotExists: doc }], token);
-    return res.status(200).json({ ok: true, serverTotal, mismatch: totalsMismatch });
+    return res.status(200).json({ ok: true, serverTotal, mismatch: totalsMismatch, policyAcceptedAt, policyVersion: order.policyVersion });
   } catch (err) {
     console.error('Sifariş qeydi xətası (sifarişə təsiri yoxdur):', err?.message || err);
     return res.status(200).json({ ok: false });
