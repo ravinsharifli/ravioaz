@@ -35,6 +35,9 @@ export default {
 
     { name: 'orderNumber', title: 'Sifariş nömrəsi', type: 'string', ...auto('WhatsApp mesajındakı başlıqla eyni vaxtı göstərir (RV-GGGGAAGG-SSDDSS).') },
     { name: 'createdAt', title: 'Yaranma vaxtı', type: 'datetime', ...auto('') },
+    { name: 'policyAccepted', title: 'Çatdırılma və qaytarılma şərtləri təsdiqlənib', type: 'boolean', ...auto('Müştəri sifariş göndərilməzdən əvvəl məcburi təsdiq edib.') },
+    { name: 'policyVersion', title: 'Təsdiq edilmiş şərtlərin versiyası', type: 'string', ...auto('') },
+    { name: 'policyAcceptedAt', title: 'Şərtlərin təsdiq vaxtı', type: 'datetime', ...auto('Server tərəfindən qeydə alınır.') },
     { name: 'serverTotal', title: 'Məbləğ (server hesabı, ₼)', type: 'number', ...auto('Sanity-dəki real qiymətlərlə yenidən hesablanıb.') },
     { name: 'clientTotal', title: 'Məbləğ (müştəriyə göstərilən, ₼)', type: 'number', ...auto('Brauzerin göndərdiyi məbləğ.') },
     {
