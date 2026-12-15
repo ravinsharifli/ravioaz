@@ -314,9 +314,6 @@ function productSeoContent({ name, h1 = name, desc, image, price, slug, category
         ${audienceNames.length ? `<p><strong>Uyğun seçim bölmələri:</strong> ${audienceNames.map(esc).join(', ')}.</p>` : ''}
         ${variantDetails.length ? `<p><strong>Məhsul variantları:</strong> ${variantDetails.map((v) => [v.modelName, v.colorName].filter(Boolean).map(esc).join(' — ')).filter(Boolean).join(', ')}.</p>` : ''}
         ${priceHtml}
-        <h2>Fərdi yazı ilə necə sifariş etmək olar?</h2>
-        <p>Məhsulun variantını seçin, fərdiləşdirmə bölməsində yazı əlavə edin və uyğun şrifti seçin. Məhsulda foto yükləmə seçimi varsa, şəkil də əlavə edə bilərsiniz. Ad, tarix və ya qısa şəxsi mesajı sifarişə uyğun daxil edin, sonra məhsulu səbətə əlavə edin.</p>
-        <p>Sifarişdən əvvəl seçdiyiniz rəng və ya modeli, yazılacaq mətnin düzgünlüyünü və məhsul səhifəsində göstərilən variant məlumatlarını bir daha yoxlayın. Beləliklə, fərdi hədiyyənin istədiyiniz formada hazırlanması üçün sifariş məlumatları aydın olur.</p>
         <p>${T.madeToOrder}</p>
         <a href="${pathFor(`/mehsullar/${slug}`, lang)}">${T.orderCta}</a>
       </article>
