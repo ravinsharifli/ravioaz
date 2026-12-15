@@ -222,7 +222,7 @@ ok('classifyPath: Sanity yoxdursa dinamik yol "unknown"', classifyPath('/mehsull
   const enRedirects = vercel.redirects.filter((r) => r.source === '/en' || r.source === '/en/:path*');
   ok('vercel.json: /en və /en/* daimi yönləndirmələri qorunur', enRedirects.length === 2 && enRedirects.every((r) => r.permanent === true && !r.destination.startsWith('/en')));
   const robots = read('public/robots.txt');
-  ok('robots.txt: /_md/ Google üçün bağlıdır (hər iki blokda)', (robots.match(/Disallow: \/_md\//g) || []).length === 2);
+  ok('robots.txt: /_md/ Google və hər iki AI crawler qrupunda bağlıdır', (robots.match(/Disallow: \/_md\//g) || []).length === 3);
   const pkg = JSON.parse(read('package.json'));
   ok('package.json: @vercel/functions asılılığı var', !!pkg.dependencies['@vercel/functions']);
 }
