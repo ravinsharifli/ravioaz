@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { C, F } from '../../tokens';
@@ -31,6 +32,10 @@ export default function CatalogLayout({
   // işlədildiyi üçün /en/mehsullar/... səhifəsindən "Hamısı" düyməsinə
   // basanda istifadəçi sükutla Azərbaycanca versiyaya atılırdı.
   const { lang } = useLocalizedNav();
+  const [visibleCount, setVisibleCount] = useState(24);
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [activeSlug]);
 
   return (
     <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
@@ -183,11 +188,32 @@ export default function CatalogLayout({
           <LoadingGrid />
         ) : (
           <ProductGrid
-            products={filteredProducts}
+            products={filteredProducts.slice(0, visibleCount)}
             onAddToCart={openProduct}
             onViewProduct={openProduct}
             categoryNameMap={categoryNameMap}
           />
+        )}
+        {!loading && filteredProducts.length > visibleCount && (
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '24px 0 8px' }}>
+            <button
+              type="button"
+              onClick={() => setVisibleCount((count) => Math.min(count + 24, filteredProducts.length))}
+              style={{
+                border: `1px solid ${C.borderMid}`,
+                borderRadius: 999,
+                background: C.white,
+                color: C.black,
+                padding: '11px 24px',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontFamily: F.sans,
+              }}
+            >
+              {t('catalog.showMore')}
+            </button>
+          </div>
         )}
       </div>
     </div>
