@@ -1,0 +1,26 @@
+name: Ravio mobile Lighthouse baseline
+
+on:
+  push:
+    branches:
+      - audit/lighthouse-baseline
+    paths:
+      - .github/workflows/lighthouse-baseline.yml
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run mobile Lighthouse against current production
+        run: |
+          npx --yes lighthouse https://ravio.az/ --only-categories=performance --form-factor=mobile --output=json --output-path=./lighthouse.json --chrome-flags="--headless --no-sandbox"
+      - name: Print baseline metrics
+        run: |
+          node --input-type=commonjs -e "const r=require('./lighthouse.json'); const a=r.audits; console.log(JSON.stringify({url:r.finalDisplayedUrl,score:r.categories.performance.score*100,LCP_ms:a['largest-contentful-paint'].numericValue,TBT_ms:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,FCP_ms:a['first-contentful-paint'].numericValue,SpeedIndex_ms:a['speed-index'].numericValue},null,2))"
