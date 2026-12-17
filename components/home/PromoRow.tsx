@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { C, F, R } from '../../tokens';
 import { Product } from '../../types';
 import { toWebP } from '../../lib/image';
+import { getEffectiveUnitPrice } from '../../lib/orderPricing.js';
 
 // Sanity `campaignBanner` obyektindən GROQ ilə gələn forma (bax: lib/sanityProduct.ts)
 export interface CampaignBannerData {
@@ -227,7 +228,7 @@ function FeaturedCard({ product, badgeText, onClick }: { product: Product; badge
   const variants = product.variants || [];
   const fv = variants[0];
   const img = fv?.images?.[0];
-  const eff = variants.map((v) => v.discountPrice ?? v.price);
+  const eff = variants.map((v) => getEffectiveUnitPrice(v.price, v.discountPrice));
   const orig = variants.map((v) => v.price);
   const min = eff.length ? Math.min(...eff) : 0;
   const minOld = orig.length ? Math.min(...orig) : 0;

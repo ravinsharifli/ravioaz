@@ -7,6 +7,7 @@ import { WHATSAPP_NUMBER } from '../constants/contact';
 import { FONT_STYLES } from '../constants/defaults';
 import { toWebP } from '../lib/image';
 import { getMaxQuantityForItem } from '../lib/cartPricing';
+import { getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { hasMixedColors, colorSummary } from '../lib/unitColors';
 import { getUtm } from '../lib/utm';
 import { useTranslation } from 'react-i18next';
@@ -119,7 +120,7 @@ interface CartDrawerProps {
 
 function getItemSubtotal(item: CartItem): number {
   if (item.finalTotal !== undefined) return item.finalTotal;
-  const base = item.discountPrice ?? item.price;
+  const base = getEffectiveUnitPrice(item.price, item.discountPrice);
   return base * item.quantity + (item.boxPrice ?? 0);
 }
 
@@ -148,7 +149,7 @@ function readLastOrder(): { title: string } | null {
 }
 
 function openWhatsAppMessage(message: string) {
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 }
 
 // Sanity CDN linkini ravio.az üzərindən keçən "təmiz" linkə çevirir. Bunsuz

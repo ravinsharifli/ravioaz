@@ -1,7 +1,7 @@
 import { Product } from '../types';
 import { localizedProductName, localizedProductDescription } from './productLocale';
 
-import { withPrice } from './priceMeta.mjs';
+import { withPrice, clipMetaText } from './priceMeta.mjs';
 
 const META_MAX = 160;
 
@@ -15,11 +15,11 @@ function baseMetaDescription(product: Product, lang: 'az' | 'en'): string {
   // Sanity-də 🔍 Qısa təsvir doldurulubsa, əvvəlcə o işlənir
   if (lang === 'az' && product.seoDescription && product.seoDescription.trim().length >= 20) {
     const seo = product.seoDescription.trim();
-    return seo.length > META_MAX ? `${seo.slice(0, META_MAX - 3)}...` : seo;
+    return clipMetaText(seo, META_MAX);
   }
   const raw = localizedProductDescription(product, lang).trim();
   if (raw && raw.length >= 20) {
-    return raw.length > META_MAX ? `${raw.slice(0, META_MAX - 3)}...` : raw;
+    return clipMetaText(raw, META_MAX);
   }
   const name = localizedProductName(product, lang);
   return lang === 'en'

@@ -16,7 +16,7 @@ process.env.PURCHASE_WEBHOOK_SECRET = 'whsec-test';
 const SECRET = { 'x-ravio-secret': 'whsec-test' }; // track-purchase artıq yalnız server-to-server (gizli açarla)
 const calls = [];
 globalThis.fetch = async (url, opts) => {
-  calls.push({ url: String(url), body: opts?.body });
+  calls.push({ url: String(url), body: opts?.body, headers: opts?.headers });
   if (String(url).includes('graph.facebook.com')) return { ok: true, json: async () => ({ events_received: 1 }) };
   if (String(url).includes('api.imgbb.com')) return { ok: true, status: 200, json: async () => ({ success: true, data: { url: 'https://i.ibb.co/abc/x.jpg', delete_url: 'SECRET' } }) };
   throw new Error('gözlənilməyən fetch: ' + url);
@@ -31,6 +31,7 @@ r = mkRes(); await track(mkReq('POST', RAVIO, goodBody()), r); ok('track: brauze
 r = mkRes(); await track(mkReq('POST', { origin: 'https://evil.example' }, goodBody()), r); ok('track: yad sayt → 403', r.code === 403, r.code);
 r = mkRes(); await track(mkReq('POST', SECRET, goodBody('20261004-101530')), r); ok('track: düzgün sorğu → 200', r.code === 200 && r.body.ok === true, JSON.stringify(r.body));
 ok('track: Meta-ya 1 sorğu getdi', graphCalls() === 1, graphCalls());
+ok('track: access token URL-də deyil, Authorization Bearer header-dədir', !calls[0].url.includes('access_token=') && calls[0].headers?.Authorization === 'Bearer tok');
 const sent = JSON.parse(calls.find(c => c.url.includes('graph.facebook.com')).body);
 ok('track: event_id = sifariş nömrəsi, value=49.9', sent.data[0].event_id === 'RV-20261004-101530' && sent.data[0].custom_data.value === 49.9, JSON.stringify(sent.data[0].custom_data));
 ok('track: telefon HASH olunub', !JSON.stringify(sent).includes('9831483') && sent.data[0].user_data.ph?.[0]?.length === 64);

@@ -217,7 +217,8 @@ export default {
               const model = modelName || '-';
               const color = colorName ? `● ${colorName}` : '-';
               const stockBadge = inStock === false ? '❌ Bitib' : '✅ Stokda';
-              const priceText = discountPrice ? `${discountPrice} AZN` : `${price} AZN`;
+              const validDiscount = Number.isFinite(Number(discountPrice)) && Number(discountPrice) > 0 && Number(discountPrice) < Number(price);
+              const priceText = validDiscount ? `${discountPrice} AZN` : `${price} AZN`;
               return {
                 title: `${model} | ${color}`,
                 subtitle: `${priceText} | ${stockBadge}`,

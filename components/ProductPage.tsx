@@ -11,7 +11,8 @@ import { useLocation } from 'react-router-dom';
 import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
-import { computeLine, getEffectiveDiscountPrice } from '../lib/orderPricing.js';
+import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
+import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../constants/contact';
 
 const FONT = F.sans;
 
@@ -156,7 +157,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
     if (typeof (window as any).trackEvent !== 'undefined') {
       (window as any).trackEvent('view_item', {
         currency: 'AZN',
-        value: v.discountPrice ?? v.price,
+        value: getEffectiveUnitPrice(v.price, v.discountPrice),
         items: [{ item_id: product.id, item_name: product.name, price: v.discountPrice ?? v.price }],
       });
     }
@@ -871,8 +872,8 @@ const ProductPage: React.FC<ProductPageProps> = ({
                 }}>
                   <span style={{ fontSize: 12, color: '#7C2D12', lineHeight: 1.5, flex: 1 }}>
                     {t('productPage.bulkNotice')}{' '}
-                    <a href="tel:0519831483" style={{ color: C.orange, fontWeight: 700, textDecoration: 'none' }}>
-                      051 983 14 83
+                    <a href={`tel:+${WHATSAPP_NUMBER}`} style={{ color: C.orange, fontWeight: 700, textDecoration: 'none' }}>
+                      {PHONE_DISPLAY}
                     </a>
                   </span>
                   <button
