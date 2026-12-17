@@ -1,4 +1,5 @@
 import { Product } from '../types';
+import { getEffectiveDiscountPrice } from './orderPricing.js';
 
 export const PRODUCTS_QUERY = `*[_type == "product"] | order(name asc) {
   _id, name, nameEn, "slug": slug.current, description, descriptionEn, material, giftOccasion,
@@ -74,7 +75,7 @@ export function mapSanityProduct(raw: any): Product {
       .filter(Boolean),
     imageAlts: (v.images || []).map((img: any) => img?.alt || ''),
     price: v.price ?? 0,
-    discountPrice: v.discountPrice ?? undefined,
+    discountPrice: getEffectiveDiscountPrice(v.price, v.discountPrice),
     inStock: v.inStock !== false,
   }));
   return {

@@ -18,7 +18,7 @@ async function main() {
       name,
       "slug": slug.current,
       "category": category->name,
-      "prices": variants[]{ "p": coalesce(discountPrice, price) }.p,
+      "prices": variants[]{ "p": select(defined(discountPrice) && discountPrice > 0 && discountPrice < price => discountPrice, price) }.p,
       "desc": seoDescription
     }`,
   );
