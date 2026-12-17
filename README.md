@@ -65,8 +65,9 @@ Açdıqdan sonra Search Console-da sitemap-i yenidən göndərin.
 
 | Ad | Nə üçün |
 |---|---|
-| `IMGBB_API_KEY` | Müştərinin yüklədiyi şəkil (`api/upload-image.js`) |
-| `META_CAPI_TOKEN` | Meta Conversions API (`api/capi.js`, `api/track-purchase.js`) |
+| `IMGBB_API_KEY` | Müştərinin yüklədiyi şəkil (`api/upload-image.js`); Production açarıdır, Preview üçün ayrıca açar istifadə et |
+| `META_PIXEL_ID` | Meta Pixel və server-side CAPI üçün Pixel ID (ictimai identifikator, secret deyil) |
+| `META_CAPI_TOKEN` | Meta Conversions API (`api/capi.js`, `api/track-purchase.js`); Production-only, Preview-a Production tokenini köçürmə |
 | `PURCHASE_WEBHOOK_SECRET` | *İstəyə bağlı.* `api/track-purchase.js` (real "Purchase") yalnız bu açarla (`x-ravio-secret` başlığı) açılır. **Boşdursa endpoint bağlıdır (503)** |
 | `META_TEST_EVENT_CODE` | *İstəyə bağlı.* Yalnız test zamanı; bitəndə sil |
 
