@@ -85,7 +85,7 @@ Açdıqdan sonra Search Console-da sitemap-i yenidən göndərin.
 - **Telefon / WhatsApp nömrəsi:** `constants/contact.ts` + `index.html` (OnlineStore) + `public/llms.txt` + `public/pricing.md` + `i18n/locales/*.json`.
 - **Sanity sxemi dəyişdi:** `npm run studio:deploy` (MCP və ya GitHub vasitəsilə yayılmır).
 - **Sayt faylları dəyişdi (şəkil, ikon):** `public/sw.js` içində 3 keş adındakı versiyanı artır (hazırda `v10` → `v11`).
-- **`public/ga-init.js` və ya `public/meta-pixel.js` dəyişdi:** `index.html`-dəki versiya parametrini artır (GA `?v=3`, Meta Pixel `?v=2`) (köhnə brauzer keşini yarmaq üçün).
+- **`public/ga-init.js` və ya `public/meta-pixel.js` dəyişdi:** `index.html`-dəki versiya parametrini artır (GA `?v=3`, Meta Pixel `?v=2`; fbc-init.js xarici skriptdir). (köhnə brauzer keşini yarmaq üçün).
 - **Yeni mətn əlavə etdin:** həm `az.json`, həm `en.json`-a EYNİ açarla yaz.
 
 ## Bilərəkdən belə saxlananlar (silməyin)
