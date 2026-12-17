@@ -148,7 +148,7 @@ function readLastOrder(): { title: string } | null {
 }
 
 function openWhatsAppMessage(message: string) {
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 }
 
 // Sanity CDN linkini ravio.az üzərindən keçən "təmiz" linkə çevirir. Bunsuz
