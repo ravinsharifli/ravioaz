@@ -9,6 +9,7 @@ const csp = read('vercel.json');
 const worker = read('public/sw.js');
 const productPage = read('components/ProductPage.tsx');
 const cart = read('components/CartDrawer.tsx');
+const catalogLayout = read('components/catalog/CatalogLayout.tsx');
 const metaCapi = read('lib/metaCapi.js');
 
 const clipped = clipMetaText('Bu məhsul üçün çox uzun təsvir söz sərhədində düzgün şəkildə kəsilməlidir və son söz yarımçıq qalmamalıdır.', 70);
@@ -47,6 +48,9 @@ assert.ok(injector.includes("html.replace(/<!-- INJECT_SEO:SKELETON_PRODUCT_SLOT
 assert.ok(!metaCapi.includes('access_token='));
 assert.ok(metaCapi.includes('Authorization:') && metaCapi.includes('Bearer'));
 assert.ok(cart.includes("'noopener,noreferrer'"));
+assert.ok(catalogLayout.includes('useState(24)'));
+assert.ok(catalogLayout.includes('filteredProducts.slice(0, visibleCount)'));
+assert.ok(catalogLayout.includes("t('catalog.showMore')"));
 assert.ok(productPage.includes('WHATSAPP_NUMBER') && productPage.includes('PHONE_DISPLAY'));
 assert.ok(read('lib/productPrice.ts').includes('getEffectiveUnitPrice'));
 assert.ok(read('components/ProductGrid.tsx').includes('getEffectiveUnitPrice'));
@@ -55,4 +59,4 @@ assert.ok(read('components/Navbar.tsx').includes('getEffectiveUnitPrice'));
 assert.ok(read('components/CartDrawer.tsx').includes('getEffectiveUnitPrice'));
 
 
-console.log('PASS security/SEO: 17 checks');
+console.log('PASS security/SEO: 20 checks');

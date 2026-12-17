@@ -430,7 +430,8 @@
   },
   "catalog": {
     "categories": "Kateqoriyalar",
-    "all": "Hamısı"
+    "all": "Hamısı",
+    "showMore": "Daha çox göstər"
   },
   "productGrid": {
     "noProducts": "Bu kateqoriyada məhsul yoxdur",

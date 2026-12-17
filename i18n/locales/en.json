@@ -430,7 +430,8 @@
   },
   "catalog": {
     "categories": "Categories",
-    "all": "All"
+    "all": "All",
+    "showMore": "Show more"
   },
   "productGrid": {
     "noProducts": "No products in this category",
