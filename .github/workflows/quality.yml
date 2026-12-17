@@ -38,4 +38,4 @@ jobs:
           npm audit --omit=dev --json > production-audit.json || true
           node --input-type=commonjs -e "const a=require('./production-audit.json'); const v=a.metadata?.vulnerabilities||{}; console.log('Production dependency audit:', JSON.stringify(v));"
       - name: Block high or critical production dependency vulnerabilities
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=low
