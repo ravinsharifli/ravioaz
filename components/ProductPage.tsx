@@ -871,8 +871,8 @@ const ProductPage: React.FC<ProductPageProps> = ({
                 }}>
                   <span style={{ fontSize: 12, color: '#7C2D12', lineHeight: 1.5, flex: 1 }}>
                     {t('productPage.bulkNotice')}{' '}
-                    <a href="tel:0519831483" style={{ color: C.orange, fontWeight: 700, textDecoration: 'none' }}>
-                      051 983 14 83
+                    <a href={`tel:+${WHATSAPP_NUMBER}`} style={{ color: C.orange, fontWeight: 700, textDecoration: 'none' }}>
+                      {PHONE_DISPLAY}
                     </a>
                   </span>
                   <button
