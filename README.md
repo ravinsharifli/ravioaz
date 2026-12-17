@@ -12,7 +12,7 @@ Lazer yazılı fərdi hədiyyələr mağazası — https://ravio.az
 | `npm run dev` | Saytı lokal açır (http://localhost:3000) |
 | `npm run build` | Sitemap → Vite build → hər səhifə üçün hazır SEO HTML (Vercel bunu özü işlədir) |
 | `npm run typecheck` | TypeScript xətalarını yoxlayır — **hər dəyişiklikdən sonra işlət** |
-| `npm test` | `api/` qoruma testləri + sifariş qeydi və qiymət düsturu testləri (66 yoxlama) |
+| `npm test` | 7 test dəsti: API, browser security/SEO, WhatsApp/GA4, AI feed, agent, SEO və qiymət/səbət regressiyası |
 | `npm run studio` | Sanity Studio-nu lokal açır |
 | `npm run studio:deploy` | Studio-nu (sxem dəyişiklikləri daxil) yayımlayır |
 
