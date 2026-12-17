@@ -22,7 +22,6 @@ globalThis.fetch = async (url, opts) => {
   throw new Error('gözlənilməyən fetch: ' + url);
 };
 const graphCalls = () => calls.filter(c => c.url.includes('graph.facebook.com')).length;
-ok('CAPI URL Pixel ID env-dən oxunur', !calls.some(c => c.url.includes('graph.facebook.com/undefined/')), '');
 const goodBody = (n = '20261004-101530') => ({ orderNumber: `RV-${n}`, value: 49.9, phone: '051 983 14 83', items: [{ productId: 'p1', quantity: 2, unitPrice: 24.95 }] });
 
 let r = mkRes(); await track(mkReq('GET'), r); ok('track: GET → 405', r.code === 405);
@@ -32,6 +31,7 @@ r = mkRes(); await track(mkReq('POST', RAVIO, goodBody()), r); ok('track: brauze
 r = mkRes(); await track(mkReq('POST', { origin: 'https://evil.example' }, goodBody()), r); ok('track: yad sayt → 403', r.code === 403, r.code);
 r = mkRes(); await track(mkReq('POST', SECRET, goodBody('20261004-101530')), r); ok('track: düzgün sorğu → 200', r.code === 200 && r.body.ok === true, JSON.stringify(r.body));
 ok('track: Meta-ya 1 sorğu getdi', graphCalls() === 1, graphCalls());
+ok('CAPI URL Pixel ID env-dən oxunur', calls[0].url.includes('/1660843438327381/events'), calls[0].url);
 ok('track: access token URL-də deyil, Authorization Bearer header-dədir', !calls[0].url.includes('access_token=') && calls[0].headers?.Authorization === 'Bearer tok');
 const sent = JSON.parse(calls.find(c => c.url.includes('graph.facebook.com')).body);
 ok('track: event_id = sifariş nömrəsi, value=49.9', sent.data[0].event_id === 'RV-20261004-101530' && sent.data[0].custom_data.value === 49.9, JSON.stringify(sent.data[0].custom_data));
