@@ -7,6 +7,7 @@ import { Product } from '../types';
 import { toWebP, toSrcSet } from '../lib/image';
 import { getLangFromPath, withLangPrefix } from '../i18n/useLocalizedNav';
 import { localizedProductName, localizedCategoryName } from '../lib/productLocale';
+import { getEffectiveUnitPrice, getEffectiveDiscountPrice } from '../lib/orderPricing.js';
 
 interface ProductGridProps {
   products: Product[];
@@ -23,12 +24,12 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, onAddToCart, onView
   const getPriceInfo = (product: Product) => {
     const variants = product.variants || [];
     if (!variants.length) return { min: 0, max: 0, minOld: null, hasDiscount: false, pct: 0 };
-    const eff  = variants.map(v => v.discountPrice ?? v.price);
+    const eff  = variants.map(v => getEffectiveUnitPrice(v.price, v.discountPrice));
     const orig = variants.map(v => v.price);
     const min  = Math.min(...eff);
     const max  = Math.max(...eff);
     const minOld = Math.min(...orig);
-    const hasDiscount = variants.some(v => v.discountPrice && v.discountPrice < v.price);
+    const hasDiscount = variants.some(v => getEffectiveDiscountPrice(v.price, v.discountPrice) !== undefined);
     const pct = hasDiscount ? Math.round(((minOld - min) / minOld) * 100) : 0;
     return { min, max, minOld, hasDiscount, pct };
   };
