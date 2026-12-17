@@ -25,6 +25,12 @@ const inlineExecutable = [...index.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type=
   .filter((match) => match[1].trim());
 assert.equal(inlineExecutable.length, 0, 'index.html must not contain inline executable scripts');
 assert.ok(index.includes('/fbc-init.js'));
+const pixelScript = read('public/meta-pixel.js');
+assert.ok(index.includes('__META_PIXEL_ID__'));
+assert.ok(read('inject-seo.mjs').includes('process.env.META_PIXEL_ID'));
+assert.ok(pixelScript.includes("meta[name=\"ravio-meta-pixel-id\"]"));
+assert.ok(!pixelScript.includes('1660843438327381'));
+
 assert.ok(worker.includes('/fbc-init.js'));
 assert.ok(worker.includes("ravio-v13"));
 
