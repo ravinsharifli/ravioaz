@@ -21,7 +21,7 @@ jobs:
       - name: Run mobile Lighthouse against current production
         run: |
           for page in home catalog; do
-            if [ "$page" = "home" ]; then url="https://ravio.az/"; else url="https://ravio.az/mehsullar"; fi
+            if [ "$page" = "home" ]; then url="https://ravio-irq0794cd-ravins-projects-9b6874ca.vercel.app/"; else url="https://ravio-irq0794cd-ravins-projects-9b6874ca.vercel.app/mehsullar"; fi
             npx --yes lighthouse "$url" --only-categories=performance --form-factor=mobile --output=json --output-path="./lighthouse-$page.json" --chrome-flags="--headless --no-sandbox"
           done
       - name: Print baseline metrics
