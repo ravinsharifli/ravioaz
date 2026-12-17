@@ -42,5 +42,11 @@ assert.ok(!metaCapi.includes('access_token='));
 assert.ok(metaCapi.includes('Authorization:') && metaCapi.includes('Bearer'));
 assert.ok(cart.includes("'noopener,noreferrer'"));
 assert.ok(productPage.includes('WHATSAPP_NUMBER') && productPage.includes('PHONE_DISPLAY'));
+assert.ok(read('lib/productPrice.ts').includes('getEffectiveUnitPrice'));
+assert.ok(read('components/ProductGrid.tsx').includes('getEffectiveUnitPrice'));
+assert.ok(read('components/home/PromoRow.tsx').includes('getEffectiveUnitPrice'));
+assert.ok(read('components/Navbar.tsx').includes('getEffectiveUnitPrice'));
+assert.ok(read('components/CartDrawer.tsx').includes('getEffectiveUnitPrice'));
+
 
 console.log('PASS security/SEO: 17 checks');
