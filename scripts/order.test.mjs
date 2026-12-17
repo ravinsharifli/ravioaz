@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
-import { reconcileCartItem } from '../lib/cartPricing.ts';
+import { reconcileCartItem } from '../lib/cartReconciliation.mjs';
 import { buildProductSchema } from '../lib/productSchema.mjs';
 
 assert.equal(getEffectiveDiscountPrice(25, 16.9), 16.9);
