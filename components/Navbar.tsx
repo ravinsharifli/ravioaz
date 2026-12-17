@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { getLangFromPath, withLangPrefix } from '../i18n/useLocalizedNav';
 import { ENGLISH_ENABLED } from '../lib/features.mjs';
 import { localizedAudienceName } from '../lib/productLocale';
+import { getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import AudienceDropdown from './AudienceDropdown';
 
 interface NavbarProps {
@@ -246,7 +247,7 @@ const Navbar: React.FC<NavbarProps> = ({
                               {p.name}
                             </p>
                             <p style={{ margin: '2px 0 0', fontSize: 13, color: C.primaryText, fontWeight: 700 }}>
-                              {(p.variants[0]?.discountPrice ?? p.variants[0]?.price ?? 0).toFixed(2)} ₼
+                              {(getEffectiveUnitPrice(p.variants[0]?.price, p.variants[0]?.discountPrice) || 0).toFixed(2)} ₼
                             </p>
                           </div>
                           <span style={{ color: '#CCCCCC', fontSize: 16, flexShrink: 0 }}>›</span>
