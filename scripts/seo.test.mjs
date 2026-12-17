@@ -27,6 +27,14 @@ ok('FAQ: inject-seo sualları DeliveryInfo.tsx-dəki görünən suallarla eynidi
 ok('FAQ: bütün açarlar az.json-da mövcuddur', faqKeys.every((f) => typeof i18n.delivery.faqs[f]?.q === 'string' && typeof i18n.delivery.faqs[f]?.a === 'string'));
 ok('FAQ: inject-seo /catdirilma-ya sxemi əlavə edir', inject.includes('faqPageSchema(') && inject.includes("from './lib/faqSchema.mjs'"));
 
+// Product pages receive one Product + BreadcrumbList schema from prerendered HTML.
+{
+  const slugPage = read('components/pages/SlugPage.tsx');
+  const injector = read('inject-seo.mjs');
+  ok('Product JSON-LD: Helmet duplicate removed; static Product and BreadcrumbList remain', !slugPage.includes("'@type': 'Product'") && injector.includes('buildProductSchema') && injector.includes('productBreadcrumbSchema'));
+  ok('Category CollectionPage JSON-LD remains intact', slugPage.includes("'@type': 'CollectionPage'"));
+}
+
 // ── index.html sxemi ──────────────────────────────────────────────
 {
   const html = read('index.html');
