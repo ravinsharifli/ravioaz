@@ -219,63 +219,6 @@ export default function SlugPage({
         <link rel="canonical" href={productUrl} />
         {primaryImage && <meta property="og:image" content={primaryImage} />}
         {primaryImage && <meta name="twitter:image" content={primaryImage} />}
-        {(() => {
-          const allPrices = currentProduct.variants
-            .map((v) => v.discountPrice ?? v.price)
-            .filter(Boolean);
-          const priceMin = allPrices.length ? Math.min(...allPrices) : min;
-          const priceMax = allPrices.length ? Math.max(...allPrices) : max;
-          const allImgs = currentProduct.variants.flatMap((v) => v.images || []).slice(0, 5);
-          const avail =
-            anyInStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
-          const productSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'Product',
-            name: cleanProductName,
-            image: allImgs,
-            description: metaDesc || `${cleanProductName} - Ravio`,
-            sku: currentProduct.id,
-            brand: { '@type': 'Brand', name: 'Ravio' },
-            offers:
-              priceMin === priceMax
-                ? {
-                    '@type': 'Offer',
-                    url: productUrl,
-                    priceCurrency: 'AZN',
-                    price: String(priceMin),
-                    availability: avail,
-                    seller: { '@type': 'Organization', name: 'Ravio' },
-                  }
-                : {
-                    '@type': 'AggregateOffer',
-                    url: productUrl,
-                    priceCurrency: 'AZN',
-                    lowPrice: String(priceMin),
-                    highPrice: String(priceMax),
-                    offerCount: currentProduct.variants.length,
-                    availability: avail,
-                    seller: { '@type': 'Organization', name: 'Ravio' },
-                  },
-          };
-          const breadcrumbSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: t('slugPage.breadcrumbHome'), item: `${SITE_URL}${withLangPrefix('/', lang)}` },
-              { '@type': 'ListItem', position: 2, name: t('slugPage.breadcrumbProducts'), item: `${SITE_URL}${withLangPrefix('/mehsullar', lang)}` },
-              ...(currentProduct.category
-                ? [{ '@type': 'ListItem', position: 3, name: localizedCategoryName(currentProduct.category, lang, categoryNameMap), item: `${SITE_URL}${withLangPrefix(`/mehsullar/${toCategorySlug(currentProduct.category)}`, lang)}` }]
-                : []),
-              { '@type': 'ListItem', position: currentProduct.category ? 4 : 3, name: displayProductName, item: productUrl },
-            ],
-          };
-          return (
-            <>
-              <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
-              <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-            </>
-          );
-        })()}
       </Helmet>
 
       <Suspense fallback={<LoadingGrid />}>
