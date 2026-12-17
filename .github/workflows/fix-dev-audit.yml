@@ -1,0 +1,39 @@
+name: Apply compatible npm audit fixes on test branch
+
+on:
+  push:
+    branches:
+      - fix/dev-dependency-audit
+    paths:
+      - .github/workflows/fix-dev-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/dev-dependency-audit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit
+      - name: Apply compatible fixes only (no --force)
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm audit --json > /tmp/npm-audit-after.json || true
+          node --input-type=commonjs -e "const a=require('/tmp/npm-audit-after.json'); console.log('Post-fix vulnerability counts:', JSON.stringify(a.metadata?.vulnerabilities||{}));"
+      - name: Commit lockfile changes to this test branch only
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "No lockfile changes produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: apply compatible npm audit fixes"
+          git push origin HEAD:fix/dev-dependency-audit
