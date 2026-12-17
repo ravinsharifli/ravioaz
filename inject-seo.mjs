@@ -462,12 +462,12 @@ const SITE = 'https://ravio.az';
 const META_PIXEL_ID = String(process.env.META_PIXEL_ID || '').trim();
 
 function injectMetaPixelId(html) {
-  if (/^\\d+$/.test(META_PIXEL_ID)) {
+  if (/^\d+$/.test(META_PIXEL_ID)) {
     return html.replace(/__META_PIXEL_ID__/g, META_PIXEL_ID);
   }
   return html
-    .replace(/<meta name="ravio-meta-pixel-id"[^>]*>\\s*/i, '')
-    .replace(/<noscript>\\s*<img[^>]*facebook\\.com\\/tr\\?id=__META_PIXEL_ID__[^>]*>\\s*<\\/noscript>/i, '');
+    .replace(/<meta name="ravio-meta-pixel-id"[^>]*>\s*/i, '')
+    .replace(/<noscript>\s*<img[^>]*facebook\.com\/tr\?id=__META_PIXEL_ID__[^>]*>\s*<\/noscript>/i, '');
 }
 // İngilis versiya dayandırılıbsa (lib/features.mjs) yalnız AZ HTML-ləri yaradılır — dist/en/ yaranmır.
 const LANGS = ENGLISH_ENABLED ? ['az', 'en'] : ['az'];
