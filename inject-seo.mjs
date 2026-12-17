@@ -574,7 +574,7 @@ async function run() {
       material,
       giftOccasion,
       "firstImageUrl": variants[0].images[0].asset->url,
-      "price": coalesce(variants[0].discountPrice, variants[0].price),
+      "price": select(defined(variants[0].discountPrice) && variants[0].discountPrice > 0 && variants[0].discountPrice < variants[0].price => variants[0].discountPrice, variants[0].price),
       "variantPrices": variants[]{ price, discountPrice, inStock },
       "categoryName": category->name,
       "categoryDescription": category->description,
