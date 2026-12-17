@@ -2,20 +2,20 @@
 
 ## Məhsul Qiymətləri
 
-Qiymətlər AZN ilə, saytda göstərilən cari satış qiymətləridir (son yoxlama: 2026-11-21).
+Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesablanır (son yenilənmə: 2026-12-17).
 
-- Qolbaqlar: 9.99₼ – 34.90₼
-- Təsbehlər: 31.25₼ – 64.99₼
-- Boyunbağılar: 19.90₼ – 55.90₼
-- Breloklar: 16.90₼ – 22.90₼
 - Alışqanlar: 16.90₼ – 37.49₼
-- Pulqabılar: 18.49₼ – 35.90₼
+- Avto Aksessuarlar: 23.90₼ – 35.90₼
+- Boyunbağılar: 19.90₼ – 50.90₼
+- Breloklar: 16.90₼ – 25.00₼
+- Dəst Hədiyyələr: 27.49₼ – 61.90₼
+- Digər Hədiyyələr: 4.90₼ – 29.99₼
+- Foto Çərçivələr: 14.90₼ – 18.75₼
+- Geyim: 28.75₼ – 43.75₼
+- Pulqabı: 18.49₼ – 35.90₼
+- Qolbaqlar: 9.99₼ – 34.90₼
 - Saatlar: 31.49₼ – 39.90₼
-- Dəst hədiyyələr: 27.49₼ – 61.90₼
-- Avto aksessuarlar: 24.90₼ – 35.90₼
-- Foto çərçivələr: 14.90₼ – 18.75₼
-- Geyim (hoodie, köynək): 28.75₼ – 43.75₼
-- Digər hədiyyələr (fincan, güzgü, qələm, məzun lenti): 4.90₼ – 29.99₼
+- Təsbehlər: 31.25₼ – 64.99₼
 
 ## Hədiyyə Qutuları
 
