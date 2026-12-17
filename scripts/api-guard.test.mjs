@@ -11,7 +11,7 @@ const mkReq = (method, headers = {}, body = undefined, ip = '1.1.1.1') => ({ met
 const mkRes = () => ({ code: 200, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } });
 const RAVIO = { origin: 'https://ravio.az' };
 
-process.env.META_CAPI_TOKEN = 'tok'; process.env.IMGBB_API_KEY = 'secret-key'; process.env.VERCEL_ENV = 'production';
+process.env.META_CAPI_TOKEN = 'tok'; process.env.META_PIXEL_ID = '1660843438327381'; process.env.IMGBB_API_KEY = 'secret-key'; process.env.VERCEL_ENV = 'production';
 process.env.PURCHASE_WEBHOOK_SECRET = 'whsec-test';
 const SECRET = { 'x-ravio-secret': 'whsec-test' }; // track-purchase artıq yalnız server-to-server (gizli açarla)
 const calls = [];
@@ -31,6 +31,7 @@ r = mkRes(); await track(mkReq('POST', RAVIO, goodBody()), r); ok('track: brauze
 r = mkRes(); await track(mkReq('POST', { origin: 'https://evil.example' }, goodBody()), r); ok('track: yad sayt → 403', r.code === 403, r.code);
 r = mkRes(); await track(mkReq('POST', SECRET, goodBody('20261004-101530')), r); ok('track: düzgün sorğu → 200', r.code === 200 && r.body.ok === true, JSON.stringify(r.body));
 ok('track: Meta-ya 1 sorğu getdi', graphCalls() === 1, graphCalls());
+ok('CAPI URL Pixel ID env-dən oxunur', calls[0].url.includes('/1660843438327381/events'), calls[0].url);
 ok('track: access token URL-də deyil, Authorization Bearer header-dədir', !calls[0].url.includes('access_token=') && calls[0].headers?.Authorization === 'Bearer tok');
 const sent = JSON.parse(calls.find(c => c.url.includes('graph.facebook.com')).body);
 ok('track: event_id = sifariş nömrəsi, value=49.9', sent.data[0].event_id === 'RV-20261004-101530' && sent.data[0].custom_data.value === 49.9, JSON.stringify(sent.data[0].custom_data));
