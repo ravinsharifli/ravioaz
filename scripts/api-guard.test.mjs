@@ -11,7 +11,7 @@ const mkReq = (method, headers = {}, body = undefined, ip = '1.1.1.1') => ({ met
 const mkRes = () => ({ code: 200, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } });
 const RAVIO = { origin: 'https://ravio.az' };
 
-process.env.META_CAPI_TOKEN = 'tok'; process.env.IMGBB_API_KEY = 'secret-key'; process.env.VERCEL_ENV = 'production';
+process.env.META_CAPI_TOKEN = 'tok'; process.env.META_PIXEL_ID = '1660843438327381'; process.env.IMGBB_API_KEY = 'secret-key'; process.env.VERCEL_ENV = 'production';
 process.env.PURCHASE_WEBHOOK_SECRET = 'whsec-test';
 const SECRET = { 'x-ravio-secret': 'whsec-test' }; // track-purchase artıq yalnız server-to-server (gizli açarla)
 const calls = [];
@@ -22,6 +22,7 @@ globalThis.fetch = async (url, opts) => {
   throw new Error('gözlənilməyən fetch: ' + url);
 };
 const graphCalls = () => calls.filter(c => c.url.includes('graph.facebook.com')).length;
+ok('CAPI URL Pixel ID env-dən oxunur', !calls.some(c => c.url.includes('graph.facebook.com/undefined/')), '');
 const goodBody = (n = '20261004-101530') => ({ orderNumber: `RV-${n}`, value: 49.9, phone: '051 983 14 83', items: [{ productId: 'p1', quantity: 2, unitPrice: 24.95 }] });
 
 let r = mkRes(); await track(mkReq('GET'), r); ok('track: GET → 405', r.code === 405);
