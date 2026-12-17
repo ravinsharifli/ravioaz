@@ -7,7 +7,7 @@ Qiymətlər AZN ilə, saytda göstərilən cari satış qiymətləridir (son yox
 - Qolbaqlar: 9.99₼ – 34.90₼
 - Təsbehlər: 31.25₼ – 64.99₼
 - Boyunbağılar: 19.90₼ – 55.90₼
-- Breloklar: 16.90₼ – 25.49₼
+- Breloklar: 16.90₼ – 22.90₼
 - Alışqanlar: 16.90₼ – 37.49₼
 - Pulqabılar: 18.49₼ – 35.90₼
 - Saatlar: 31.49₼ – 39.90₼
