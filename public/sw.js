@@ -1,10 +1,10 @@
-// Ravio Service Worker v12 — naviqasiya uğursuz olanda ağ ekran əvəzinə keşlənmiş tətbiq qabığı göstərilir
-// v12: İngilis versiya (/en) dayandırıldı — köhnə keşlənmiş /en səhifələri təmizlənsin. Yalnız əsas keş adı v12-yə
-// qaldırıldı; şəkil və Sanity keşləri v11 qalır ki, istifadəçilər şəkilləri yenidən yükləməsin.
+// Ravio Service Worker v13 — naviqasiya uğursuz olanda ağ ekran əvəzinə keşlənmiş tətbiq qabığı göstərilir
+// v13: fbc-init.js analitika skripti kimi keşdən kənar saxlanılır; əsas keş yenilənir.
+// v12: İngilis versiya (/en) dayandırıldı; şəkil və Sanity keşləri v11 saxlanıldı.
 // v11: bir komponent silindi — köhnə keşlənmiş JS faylları təmizlənsin (keş adları v11-ə qaldırıldı).
 // v10: Sanity API (apicdn) sorğuları səhvən "şəkil" qaydasına düşürdü (substring uyğunluğu) və heç vaxt
 // yenilənməyən cache-first ilə verilirdi → köhnə qiymət/stok görünə bilərdi. İndi dəqiq host müqayisəsi var.
-const CACHE_NAME    = 'ravio-v12';
+const CACHE_NAME    = 'ravio-v13';
 const IMG_CACHE     = 'ravio-img-v11';
 const SANITY_CACHE  = 'ravio-sanity-v11';
 
@@ -58,7 +58,7 @@ self.addEventListener('fetch', (event) => {
   if (ANALYTICS_HOSTS.some((h) => url.hostname.includes(h))) return;
 
   // 1b. Öz saytımızdakı analitika skriptləri — həmişə server-dən təzə gəlsin
-  if (url.origin === self.location.origin && (url.pathname === '/meta-pixel.js' || url.pathname === '/ga-init.js')) return;
+  if (url.origin === self.location.origin && (url.pathname === '/meta-pixel.js' || url.pathname === '/ga-init.js' || url.pathname === '/fbc-init.js')) return;
 
   // 2. Sanity API sorğuları — network-first, 5s timeout (online olanda HƏMİŞƏ təzə məlumat)
   if (isSanityApiHost(url.hostname)) {
