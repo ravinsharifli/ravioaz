@@ -11,6 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
+import { getEffectiveDiscountPrice } from '../lib/orderPricing.js';
 
 const FONT = F.sans;
 
@@ -297,7 +298,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
 
   const totalImgs  = allImages.length;
   const origPrice  = variant.price;
-  const salePrice  = variant.discountPrice;
+  const salePrice  = getEffectiveDiscountPrice(origPrice, variant.discountPrice);
   const baseUnit   = salePrice ?? origPrice;
   const isOnSale   = !!(salePrice && salePrice < origPrice);
   const salePct    = isOnSale ? Math.round(((origPrice - baseUnit) / origPrice) * 100) : 0;
@@ -402,7 +403,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
       units,
       images:               variant.images || [],
       price:                origPrice,
-      discountPrice:        variant.discountPrice,
+      discountPrice:        salePrice,
       quantity:             qty,
       customText:           printText,
       printFontId:          printText.trim() ? fontStyle : undefined,
