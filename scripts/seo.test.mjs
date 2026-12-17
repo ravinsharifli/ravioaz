@@ -13,7 +13,7 @@ const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf-8');
 // JSON-LD script context must not accept an early closing script tag.
 {
   const serialized = serializeJsonLd({ description: '</script><img src=x onerror=alert(1)> & \\u2028 \\u2029' });
-  ok('JSON-LD: script-breaking and HTML-significant characters are escaped', !serialized.includes('<') && !serialized.includes('>') && !serialized.includes('&') && serialized.includes('\\\\u003c/script\\\\u003e'));
+  ok('JSON-LD: script-breaking and HTML-significant characters are escaped', !serialized.includes('<') && !serialized.includes('>') && !serialized.includes('&') && serialized.includes('\\u003c/script\\u003e'));
 }
 
 // ── FAQPage ───────────────────────────────────────────────────────
