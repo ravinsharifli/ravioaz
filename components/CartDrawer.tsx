@@ -338,7 +338,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   // Yalnız +994XXXXXXXXX (13 simvol) və ya 0XXXXXXXXX (10 rəqəm); boşluq/tire yoxdur
   const phoneValid = /^(\+994\d{9}|0\d{9})$/.test(phone);
 
+  const hasUnavailableItems = items.some((item) => item.cartStatus === 'unavailable');
   const checkoutValid =
+    !hasUnavailableItems &&
     custName.trim().length > 0 &&
     phoneValid &&
     deliveryDateValid &&
@@ -580,6 +582,16 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 14, fontWeight: 700, color: C.black, marginBottom: 3 }}>{displayProductName(item)}</div>
+                      {item.cartStatus === 'unavailable' && (
+                        <p style={{ fontSize: 12, color: C.red, margin: '0 0 6px', fontWeight: 600 }}>
+                          {t('cartDrawer.itemUnavailable')}
+                        </p>
+                      )}
+                      {item.priceChanged && item.cartStatus !== 'unavailable' && (
+                        <p style={{ fontSize: 12, color: C.orange, margin: '0 0 6px', fontWeight: 600 }}>
+                          {t('cartDrawer.priceUpdated')}
+                        </p>
+                      )}
                       <div style={{ fontSize: 12, color: C.gray, marginBottom: 6 }}>
                         {[
                           item.modelName,
@@ -695,7 +707,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span style={{ fontSize: 14, color: C.gray }}>{items.length} {t('cartDrawer.itemsCount')}</span>
                 <span style={{ fontSize: 16, fontWeight: 800, color: C.black }}>{money(baseTotal)}</span>
               </div>
+              {hasUnavailableItems && <p style={{ fontSize: 12, color: C.red, margin: '0 0 10px', textAlign: 'center' }}>{t('cartDrawer.itemUnavailable')}</p>}
               <button
+                disabled={hasUnavailableItems}
                 onClick={() => {
                   setIsCheckingOut(true);
                   // GA4 begin_checkout
@@ -950,7 +964,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
             <div style={{ padding: '14px 20px 28px', background: C.white, borderTop: `1px solid ${C.border}`, flexShrink: 0 }}>
-              {!checkoutValid && (
+              {hasUnavailableItems && <p style={{ fontSize: 12, color: C.red, textAlign: 'center', margin: '0 0 10px' }}>{t('cartDrawer.itemUnavailable')}</p>}
+              {!checkoutValid && !hasUnavailableItems && (
                 <p style={{ fontSize: 12, color: C.grayLt, textAlign: 'center', margin: '0 0 10px' }}>
                   {t('cartDrawer.fillRequiredFields')}
                 </p>
