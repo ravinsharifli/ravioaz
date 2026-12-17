@@ -12,6 +12,7 @@ import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
 import { computeLine, getEffectiveDiscountPrice } from '../lib/orderPricing.js';
+import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../constants/contact';
 
 const FONT = F.sans;
 
