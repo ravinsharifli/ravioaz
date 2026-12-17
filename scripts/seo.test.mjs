@@ -32,6 +32,7 @@ ok('FAQ: inject-seo /catdirilma-ya sxemi əlavə edir', inject.includes('faqPage
   const slugPage = read('components/pages/SlugPage.tsx');
   const injector = read('inject-seo.mjs');
   ok('Product JSON-LD: Helmet duplicate removed; static Product and BreadcrumbList remain', !slugPage.includes("'@type': 'Product'") && injector.includes('buildProductSchema') && injector.includes('productBreadcrumbSchema'));
+  ok('Category CollectionPage JSON-LD remains intact', slugPage.includes("'@type': 'CollectionPage'"));
 }
 
 // ── index.html sxemi ──────────────────────────────────────────────
