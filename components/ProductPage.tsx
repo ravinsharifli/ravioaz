@@ -11,7 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
-import { getEffectiveDiscountPrice } from '../lib/orderPricing.js';
+import { computeLine, getEffectiveDiscountPrice } from '../lib/orderPricing.js';
 
 const FONT = F.sans;
 
@@ -303,9 +303,6 @@ const ProductPage: React.FC<ProductPageProps> = ({
   const isOnSale   = !!(salePrice && salePrice < origPrice);
   const salePct    = isOnSale ? Math.round(((origPrice - baseUnit) / origPrice) * 100) : 0;
 
-  const bulkOff       = qty >= 2 ? bulkDiscountPerUnit : 0;
-  const effectiveUnit = Math.max(0, baseUnit - bulkOff);
-  const bulkDiscTotal = bulkOff * qty;
   const showBulkNotice = qty >= 10 && !bulkNoticeDismissed;
 
   const boxAvailable = effectiveBoxes.length > 0;
@@ -313,16 +310,23 @@ const ProductPage: React.FC<ProductPageProps> = ({
   const box    = showBox ? (effectiveBoxes.find((b: BoxOption) => b.id === boxId) ?? effectiveBoxes[0]) : null;
   const boxFee = showBox ? (box?.price ?? 0) : 0;
 
-  // ── Endirim hesablamaları ──────────────────────────────────────
+  // ── Endirim hesablamaları: ProductPage və səbət eyni saf düsturu işlədir ──
   const hasCouponAvailable = coupons.length > 0;
-  const discRate     = customerType === 'loyal' ? 20 : customerType === 'new' ? 10 : 0;
-  const productSub   = effectiveUnit * qty + boxFee;
-  const customerDisc = customerType ? Math.round(productSub * discRate / 100 * 100) / 100 : 0;
-  const couponBase   = productSub - customerDisc;
-  const couponDiscount = appliedCoupon
-    ? Math.min(appliedCoupon.discountValue, couponBase)
-    : 0;
-  const finalPrice = Math.max(0, couponBase - couponDiscount);
+  const linePricing = computeLine({
+    baseUnit,
+    quantity: qty,
+    boxFee,
+    customerType,
+    couponValue: appliedCoupon?.discountValue ?? 0,
+    bulkPerUnit: bulkDiscountPerUnit,
+  });
+  const bulkOff = qty >= 2 ? bulkDiscountPerUnit : 0;
+  const effectiveUnit = linePricing.effectiveUnit;
+  const bulkDiscTotal = linePricing.bulkDiscTotal;
+  const productSub = linePricing.productSub;
+  const customerDisc = linePricing.customerDisc;
+  const couponDiscount = linePricing.couponDiscount;
+  const finalPrice = linePricing.finalPrice;
 
   // Sticky bar üçün: say × (kampaniyasız əsl qiymət) + qutu — xətli göstərmək üçün
   const origSub = origPrice * qty + boxFee;
@@ -847,7 +851,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
                 </div>
 
                 {(() => {
-                  const amount = BULK_DISCOUNT_PER_UNIT;
+                  const amount = bulkDiscountPerUnit;
                   const isActive = qty >= 2;
                   const disc = Math.max(0, baseUnit - amount);
                   return (
