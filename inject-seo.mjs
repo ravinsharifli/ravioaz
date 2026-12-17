@@ -377,7 +377,7 @@ function simpleSeoContent({ h1, desc, lang = 'az', items = [], paragraphs = [], 
 
 /** HTML template-dəki meta tagları məhsula uyğun dəyişdir */
 function injectMeta(template, { title, desc, url, image, type = 'website' }) {
-  let html = template;
+  let html = injectMetaPixelId(template);
 
   html = html.replace(/<title>[^<]*<\/title>/,
     `<title>${esc(title)}</title>`);
@@ -458,6 +458,17 @@ function inlineMainCss(html, distDir = 'dist') {
 
 // ── Çoxdilli (AZ/EN) köməkçilər ───────────────────────────────
 const SITE = 'https://ravio.az';
+
+const META_PIXEL_ID = String(process.env.META_PIXEL_ID || '').trim();
+
+function injectMetaPixelId(html) {
+  if (/^\\d+$/.test(META_PIXEL_ID)) {
+    return html.replace(/__META_PIXEL_ID__/g, META_PIXEL_ID);
+  }
+  return html
+    .replace(/<meta name="ravio-meta-pixel-id"[^>]*>\\s*/i, '')
+    .replace(/<noscript>\\s*<img[^>]*facebook\\.com\\/tr\\?id=__META_PIXEL_ID__[^>]*>\\s*<\\/noscript>/i, '');
+}
 // İngilis versiya dayandırılıbsa (lib/features.mjs) yalnız AZ HTML-ləri yaradılır — dist/en/ yaranmır.
 const LANGS = ENGLISH_ENABLED ? ['az', 'en'] : ['az'];
 const LOCALES = {
