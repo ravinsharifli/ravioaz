@@ -83,8 +83,9 @@ Açdıqdan sonra Search Console-da sitemap-i yenidən göndərin.
 
 - **Yeni kateqoriya (öz SEO mətni ilə):** `seo-categories.mjs` + Sanity-də kateqoriya.
 - **Telefon / WhatsApp nömrəsi:** `constants/contact.ts` + `index.html` (OnlineStore) + `public/llms.txt` + `public/pricing.md` + `i18n/locales/*.json`.
+- **Qiymət intervalları:** `public/pricing.md` hər build zamanı `generate-llms.mjs` vasitəsilə Sanity-dən yenilənir; Sanity dəyişikliklərinin avtomatik deploy-u üçün webhook lazımdır.
 - **Sanity sxemi dəyişdi:** `npm run studio:deploy` (MCP və ya GitHub vasitəsilə yayılmır).
-- **Sayt faylları dəyişdi (şəkil, ikon):** `public/sw.js` içində 3 keş adındakı versiyanı artır (hazırda `v10` → `v11`).
+- **Sayt faylları dəyişdi (şəkil, ikon):** `public/sw.js`-də yalnız uyğun keş versiyasını artır (hazırda əsas keş `v13`, şəkil/Sanity keşləri `v11`).
 - **`public/ga-init.js` və ya `public/meta-pixel.js` dəyişdi:** `index.html`-dəki versiya parametrini artır (GA `?v=3`, Meta Pixel `?v=2`; fbc-init.js xarici skriptdir). (köhnə brauzer keşini yarmaq üçün).
 - **Yeni mətn əlavə etdin:** həm `az.json`, həm `en.json`-a EYNİ açarla yaz.
 
