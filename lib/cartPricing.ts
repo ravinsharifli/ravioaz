@@ -1,6 +1,6 @@
 import { Product, CartItem, Coupon } from '../types';
 import { BULK_DISCOUNT_PER_UNIT } from '../constants/defaults';
-import { computeLine } from './orderPricing.js';
+import { computeLine, getEffectiveUnitPrice } from './orderPricing.js';
 import { resizeUnits } from './unitColors';
 
 /**
@@ -26,7 +26,7 @@ export function recalcCartItemForQuantity(
 
   // Düstur lib/orderPricing.js-dədir — server (api/order.js) də eyni funksiyanı işlədir.
   const line = computeLine({
-    baseUnit: item.discountPrice ?? item.price,
+    baseUnit: getEffectiveUnitPrice(item.price, item.discountPrice),
     quantity: newQuantity,
     boxFee: item.boxPrice ?? 0,
     customerType: item.customerType,
