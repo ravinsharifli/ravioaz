@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - seo-fix-2026-12-13
   pull_request:
     branches:
       - main
@@ -26,8 +25,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Normalize lockfile and apply security overrides
-        run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Install normalized locked dependencies
         run: npm ci --no-audit
       - name: Run automated tests
