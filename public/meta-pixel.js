@@ -11,7 +11,7 @@ n.queue=[];}(window, document,'script',
 
 var pixelMeta = document.querySelector('meta[name="ravio-meta-pixel-id"]');
 var pixelId = pixelMeta ? pixelMeta.getAttribute('content') : '';
-if (!/^\d+$/.test(pixelId || '')) return;
+if (/^\d+$/.test(pixelId || '')) {
 
 var pixelInited = false;
 // App.tsx bu bayraqdan istifadə edir: Pixel hələ başlamayıbsa SPA PageView göndərilmir
@@ -40,4 +40,5 @@ if ('requestIdleCallback' in window) {
   requestIdleCallback(initPixel, { timeout: 12000 });
 } else {
   setTimeout(initPixel, 10000);
+}
 }
