@@ -1,0 +1,37 @@
+name: Ravio preview WAF rate-limit verification
+
+on:
+  push:
+    branches:
+      - audit/waf-rate-limit-test
+    paths:
+      - .github/workflows/waf-rate-limit-test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send harmless invalid upload requests to Preview
+        run: |
+          set +e
+          first_429=0
+          count_429=0
+          for i in $(seq 1 70); do
+            code=$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' \
+              -X POST "https://ravio-irq0794cd-ravins-projects-9b6874ca.vercel.app/api/upload-image" \
+              -H "Origin: https://ravio.az" \
+              -H "Content-Type: application/json" \
+              -H "X-Forwarded-For: 198.51.100.$((i % 250 + 1))" \
+              --data '{"image":"invalid"}')
+            echo "$i $code"
+            if [ "$code" = "429" ]; then
+              count_429=$((count_429 + 1))
+              if [ "$first_429" = "0" ]; then first_429=$i; fi
+            fi
+          done
+          echo "FIRST_429=$first_429 COUNT_429=$count_429"
+          test "$first_429" -gt 50
+          test "$count_429" -gt 0
