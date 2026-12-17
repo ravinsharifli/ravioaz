@@ -114,10 +114,7 @@ function reserveHiddenShellFlow(html) {
 
 // Inline JSON is escaped so Sanity text cannot close the script element.
 function inlineWindowData(name, value) {
-  const json = JSON.stringify(value)
-    .replace(/</g, '\\u003c')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
+  const json = serializeJsonLd(value);
   return `<script type="application/json" id="${name}">${json}</script>`;
 }
 
@@ -514,8 +511,6 @@ function writePage(file, html) {
 function distFile(lang, ...parts) {
   return join('dist', ...(lang === 'en' ? ['en'] : []), ...parts, 'index.html');
 }
-
-function jsonLdTagSafe(schema) { return jsonLdTag(schema); }
 
 /** Ana səhifənin tam URL-i (AZ: https://ravio.az, EN: https://ravio.az/en) */
 const homeUrl = (lang) => (lang === 'en' ? `${SITE}/en` : SITE);
