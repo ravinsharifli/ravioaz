@@ -169,7 +169,7 @@ function shortDescription(value) {
  * (160 simvoldan uzundursa kəsir). lib/productMeta.ts → getProductMetaDescription ilə eyni qayda.
  */
 function customMetaDescription(value) {
-  const text = String(value || '').replace(/^Qiymət:\\s*/i, '').trim();
+  const text = String(value || '').replace(/^Qiymət:\s*/i, '').trim();
   if (text.length < 20) return null;
   return clipMetaText(text, 160);
 }
