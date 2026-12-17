@@ -25,7 +25,7 @@ lib/                   Qiymət, səbət, SEO, Sanity sorğuları, ortaq kömək�
 constants/             contact.ts (WhatsApp nömrəsi), defaults.ts, seo.ts
 i18n/                  az.json / en.json (açar sayı bərabər olmalıdır)
 schemas/               Sanity sxemləri: product, category, siteSettings, audienceCategory, blogPost, order
-api/                   Vercel serverless: şəkil yükləmə, Meta CAPI (Lead), sifariş qeydi, satış izləmə (Purchase — bağlıdır)
+api/                   Vercel serverless: şəkil yükləmə, Meta CAPI (Lead), beh təsdiqindən sonra Purchase izləmə endpoint-i
 public/                Statik fayllar (sw.js, robots.txt, llms.txt, pricing.md, sitemap.xml ...)
 generate-sitemap.mjs   Build addımı 1: sitemap.xml (Sanity-dən)
 inject-seo.mjs         Build addımı 3: hər məhsul/kateqoriya üçün hazır SEO HTML
@@ -67,28 +67,17 @@ Açdıqdan sonra Search Console-da sitemap-i yenidən göndərin.
 |---|---|
 | `IMGBB_API_KEY` | Müştərinin yüklədiyi şəkil (`api/upload-image.js`) |
 | `META_CAPI_TOKEN` | Meta Conversions API (`api/capi.js`, `api/track-purchase.js`) |
-| `SANITY_WRITE_TOKEN` | Sifariş qeydi (`api/order.js`). Sanity → API → Tokens → "Editor" səlahiyyətli token. **Olmasa sifariş qeydi yazılmır** (sifariş axınına təsiri yoxdur) |
-| `ORDER_HASH_SECRET` | *İstəyə bağlı.* Telefon hash-i üçün gizli söz. Boşdursa `SANITY_WRITE_TOKEN` istifadə olunur. Sonradan dəyişmə — köhnə hash-lər uyğun gəlməz |
 | `PURCHASE_WEBHOOK_SECRET` | *İstəyə bağlı.* `api/track-purchase.js` (real "Purchase") yalnız bu açarla (`x-ravio-secret` başlığı) açılır. **Boşdursa endpoint bağlıdır (503)** |
 | `META_TEST_EVENT_CODE` | *İstəyə bağlı.* Yalnız test zamanı; bitəndə sil |
 
-## Reklam siqnalı və sifariş qeydi
+## Sifariş axını və reklam siqnalları
 
-- **WhatsApp düyməsinə basılanda "Purchase" YOX, "Lead" göndərilir** (GA4 `generate_lead`, Meta Pixel `Lead`,
-  server-side `/api/capi` — hamısı eyni `event_id` = sifariş nömrəsi ilə, dublikat sayılmır). Çünki bu an hələ
-  beh ödənilməyib. Real **"Purchase"** yalnız beh təsdiqlənəndən sonra `api/track-purchase.js` ilə, **server-to-server**
-  göndərilməlidir (Make.com və ya Sanity webhook; `x-ravio-secret` başlığı ilə). Brauzerdən çağırıla bilməz.
-- **Sifariş qeydi (`api/order.js`)** WhatsApp açıldıqdan SONRA, gözlənilmədən çağırılır; uğursuz olsa sifarişə təsiri yoxdur.
-  Məbləği Sanity-dəki real qiymətlərlə yenidən hesablayır (`lib/orderPricing.js` — brauzerdəki səbətlə EYNİ funksiya),
-  fərq varsa `totalsMismatch` işarələyir. Studio-da **Sifarişlər** bölməsində görünür (statusu siz yeniləyirsiniz).
-- **Məxfilik qaydası:** Sanity dataset-i **public**-dir (sayt məlumatı apicdn-dən oxuyur) — orada yazılan hər şey
-  internetdən oxuna bilər. Ona görə sifariş qeydinə **ad, telefon, ünvan, doğum tarixi, şəkil YAZILMIR**; telefon
-  yalnız bərpa edilə bilməyən HMAC hash kimi saxlanır. Bu qaydanı pozma.
-- **Quraşdırma (bir dəfə):** (1) Sanity → API → Tokens → "Editor" token yarat; (2) Vercel → Environment Variables →
-  `SANITY_WRITE_TOKEN` (Production + Preview) əlavə et və yenidən deploy et; (3) `npm run studio:deploy`.
-- **Xeyriyyə sayğacı və rəylər:** Studio → Sayt tənzimləmələri → *🐾 Xeyriyyə sayğacı* (məbləğ, tarix, qəbz şəkilləri).
-  Məbləğ boşdursa sayt heç nə göstərmir. Ana səhifədəki rəy bölməsi məhsullardakı REAL rəylərdən oxuyur
-  (3-dən az rəy varsa görünmür).
+- Müştəri səbətdən WhatsApp-a sifariş mesajı göndərir. Çatdırılma və qaytarılma şərtlərinin qəbul edilməsi məcburidir; təsdiq vaxtı və siyasət versiyası WhatsApp mesajına əlavə olunur.
+- WhatsApp düyməsinə basılanda "Purchase" yox, "Lead" göndərilir (GA4 generate_lead, Meta Pixel Lead, server-side /api/capi). Bu mərhələdə beh hələ ödənilmədiyi üçün satış kimi sayılmır.
+- Real "Purchase" yalnız beh təsdiqləndikdən sonra server-to-server api/track-purchase.js vasitəsilə göndərilə bilər. Endpoint PURCHASE_WEBHOOK_SECRET tələb edir; açar quraşdırılmayıbsa 503 qaytarır. Beh təsdiq mexanizmi qurulmayana qədər Purchase endpoint-i bağlı qalır.
+- **Sifarişlər Sanity-də saxlanmır.** api/order.js və Sanity sifariş qeydi istifadə edilmir. Sifarişin məbləği və razılıq məlumatı WhatsApp mesajında müştəri tərəfindən təsdiqlənir.
+- Sanity production dataset-i ictimai oxuna bilir və yalnız ictimai məhsul/məzmun məlumatları saxlanmalıdır. Token, sifariş şəxsi məlumatı və digər məxfi məlumatları Sanity sənədlərinə yazma.
+- **Xeyriyyə sayğacı və rəylər:** Studio → Sayt tənzimləmələri → *🐾 Xeyriyyə sayğacı*. Məhsul rəyləri yalnız real müştəri rəyləri olmalıdır.
 
 ## Dəyişiklik edəndə nələri yeniləmək lazımdır
 
@@ -96,7 +85,7 @@ Açdıqdan sonra Search Console-da sitemap-i yenidən göndərin.
 - **Telefon / WhatsApp nömrəsi:** `constants/contact.ts` + `index.html` (OnlineStore) + `public/llms.txt` + `public/pricing.md` + `i18n/locales/*.json`.
 - **Sanity sxemi dəyişdi:** `npm run studio:deploy` (MCP və ya GitHub vasitəsilə yayılmır).
 - **Sayt faylları dəyişdi (şəkil, ikon):** `public/sw.js` içində 3 keş adındakı versiyanı artır (hazırda `v10` → `v11`).
-- **`public/ga-init.js` və ya `public/meta-pixel.js` dəyişdi:** `index.html`-dəki `?v=2` rəqəmini artır (köhnə brauzer keşini yarmaq üçün).
+- **`public/ga-init.js` və ya `public/meta-pixel.js` dəyişdi:** `index.html`-dəki versiya parametrini artır (GA `?v=3`, Meta Pixel `?v=2`) (köhnə brauzer keşini yarmaq üçün).
 - **Yeni mətn əlavə etdin:** həm `az.json`, həm `en.json`-a EYNİ açarla yaz.
 
 ## Bilərəkdən belə saxlananlar (silməyin)
