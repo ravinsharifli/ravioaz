@@ -20,7 +20,10 @@ jobs:
           node-version: 22
       - name: Run mobile Lighthouse against current production
         run: |
-          npx --yes lighthouse https://ravio.az/ --only-categories=performance --form-factor=mobile --output=json --output-path=./lighthouse.json --chrome-flags="--headless --no-sandbox"
+          for page in home catalog; do
+            if [ "$page" = "home" ]; then url="https://ravio.az/"; else url="https://ravio.az/mehsullar"; fi
+            npx --yes lighthouse "$url" --only-categories=performance --form-factor=mobile --output=json --output-path="./lighthouse-$page.json" --chrome-flags="--headless --no-sandbox"
+          done
       - name: Print baseline metrics
         run: |
-          node --input-type=commonjs -e "const r=require('./lighthouse.json'); const a=r.audits; console.log(JSON.stringify({url:r.finalDisplayedUrl,score:r.categories.performance.score*100,LCP_ms:a['largest-contentful-paint'].numericValue,TBT_ms:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,FCP_ms:a['first-contentful-paint'].numericValue,SpeedIndex_ms:a['speed-index'].numericValue},null,2))"
+          node --input-type=commonjs -e "for (const page of ['home','catalog']) { const r=require('./lighthouse-'+page+'.json'); const a=r.audits; console.log(JSON.stringify({page,url:r.finalDisplayedUrl,score:r.categories.performance.score*100,LCP_ms:a['largest-contentful-paint'].numericValue,TBT_ms:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,FCP_ms:a['first-contentful-paint'].numericValue,SpeedIndex_ms:a['speed-index'].numericValue},null,2)); }"
