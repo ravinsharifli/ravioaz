@@ -195,6 +195,14 @@ export default {
               title: 'Endirimli qiymət (AZN) - məcburi deyil',
               description: 'Saytda müştərinin gördüyü qiymət. Kalkulyator avtomatik doldurur, əllə də dəyişə bilərsən.',
               type: 'number',
+              validation: Rule => Rule.custom((value, context) => {
+                if (value === undefined || value === null) return true;
+                const price = Number(context.parent?.price);
+                const discount = Number(value);
+                if (!Number.isFinite(discount) || discount <= 0) return 'Endirimli qiymət 0-dan böyük olmalıdır.';
+                if (!Number.isFinite(price) || discount >= price) return 'Endirimli qiymət əsas qiymətdən aşağı olmalıdır.';
+                return true;
+              }).warning(),
             },
             {
               name: 'inStock',
