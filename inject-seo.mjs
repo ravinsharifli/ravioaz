@@ -18,7 +18,7 @@ import { toCategorySlug } from './lib/slug.mjs';
 import { ENGLISH_ENABLED } from './lib/features.mjs';
 import { homeShellAz, visibleTextLength } from './lib/shellContent.mjs';
 import { faqPageSchema } from './lib/faqSchema.mjs';
-import { withPrice } from './lib/priceMeta.mjs';
+import { withPrice, clipMetaText } from './lib/priceMeta.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
 import { buildProductSchema } from './lib/productSchema.mjs';
 import { jsonLdTag, serializeJsonLd } from './lib/jsonLd.mjs';
@@ -169,15 +169,15 @@ function shortDescription(value) {
  * (160 simvoldan uzundursa kəsir). lib/productMeta.ts → getProductMetaDescription ilə eyni qayda.
  */
 function customMetaDescription(value) {
-  const text = String(value || '').trim();
+  const text = String(value || '').replace(/^Qiymət:\\s*/i, '').trim();
   if (text.length < 20) return null;
-  return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+  return clipMetaText(text, 160);
 }
 
 /** Sanity asset URL-inə ölçü parametrləri əlavə et */
 function ogImage(url) {
   if (!url) return 'https://ravio.az/og-ravio.png';
-  return `${url}?w=1200&h=630&fit=crop&auto=format`;
+  return `${url}?w=1200&h=630&fit=crop`;
 }
 
 /**
@@ -376,7 +376,7 @@ function simpleSeoContent({ h1, desc, lang = 'az', items = [], paragraphs = [], 
 }
 
 /** HTML template-dəki meta tagları məhsula uyğun dəyişdir */
-function injectMeta(template, { title, desc, url, image }) {
+function injectMeta(template, { title, desc, url, image, type = 'website' }) {
   let html = template;
 
   html = html.replace(/<title>[^<]*<\/title>/,
@@ -396,6 +396,17 @@ function injectMeta(template, { title, desc, url, image }) {
     `$1${url}$2`);
   html = html.replace(/(<meta property="og:image" content=")[^"]*(")/,
     `$1${image}$2`);
+  html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`);
+  const imageExt = String(image || '').match(/\\.([a-z0-9]+)(?:[?#]|$)/i)?.[1]?.toLowerCase();
+  const imageMime = imageExt === 'jpg' || imageExt === 'jpeg' ? 'image/jpeg'
+    : imageExt === 'png' ? 'image/png'
+    : imageExt === 'webp' ? 'image/webp' : null;
+  if (imageMime) {
+    html = html.replace(/(<meta property="og:image:type" content=")[^"]*(")/, `$1${imageMime}$2`);
+  } else {
+    html = html.replace(/\\s*<meta property="og:image:type" content="[^"]*"\\s*\\/?>/i, '');
+  }
+  html = html.replace(/<!-- INJECT_SEO:SKELETON_PRODUCT_SLOT -->/g, '');
 
   html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/,
     `$1${esc(title)}$2`);
@@ -491,12 +502,13 @@ function applyLang(html, lang) {
 }
 
 /** Bir səhifənin bütün dil-asılı meta-sını (title, description, canonical, og:*, hreflang) təyin edir */
-function finalizePage(html, { lang, pathAz, title, desc, image }) {
+function finalizePage(html, { lang, pathAz, title, desc, image, type = 'website' }) {
   let out = injectMeta(html, {
     title,
     desc,
     url: urlFor(pathAz, lang),
     image: image || `${SITE}/og-ravio.png`,
+    type,
   });
   out = applyLang(out, lang);
   return out.replace('</head>', `  ${hreflangTags(pathAz)}\n</head>`);
@@ -778,7 +790,7 @@ async function run() {
           }),
         );
         const metaDesc = lang === 'az' ? withPrice(rawDesc, p.variantPrices) : rawDesc;
-        html = finalizePage(html, { lang, pathAz, title, desc: metaDesc, image });
+        html = finalizePage(html, { lang, pathAz, title, desc: metaDesc, image, type: 'product' });
 
         // Məhsul səhifəsinin LCP şəkli — məhsulun öz şəklidir.
         // Sizes: mobil 90vw, tablet/desktop 50vw | max 640px (widths: [240, 480, 720])
