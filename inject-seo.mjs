@@ -21,6 +21,7 @@ import { faqPageSchema } from './lib/faqSchema.mjs';
 import { withPrice } from './lib/priceMeta.mjs';
 import { pageHtmlToMarkdown, mdPathForDir } from './lib/shellMarkdown.mjs';
 import { buildProductSchema } from './lib/productSchema.mjs';
+import { jsonLdTag, serializeJsonLd } from './lib/jsonLd.mjs';
 
 function blogDateLabel(value, lang) {
   return value
@@ -514,9 +515,7 @@ function distFile(lang, ...parts) {
   return join('dist', ...(lang === 'en' ? ['en'] : []), ...parts, 'index.html');
 }
 
-function jsonLdTag(schema) {
-  return `\n  <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
-}
+function jsonLdTagSafe(schema) { return jsonLdTag(schema); }
 
 /** Ana səhifənin tam URL-i (AZ: https://ravio.az, EN: https://ravio.az/en) */
 const homeUrl = (lang) => (lang === 'en' ? `${SITE}/en` : SITE);
