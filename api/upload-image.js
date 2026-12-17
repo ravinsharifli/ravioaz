@@ -2,8 +2,9 @@
 // imgbb API açarı artıq brauzerə düşmür (əvvəl VITE_IMGBB_API_KEY JS paketinə yazılırdı —
 // hər kəs onu görüb öz şəkillərini sənin hesabına yükləyə bilərdi).
 //
-// Vercel-də Environment Variable əlavə et:  IMGBB_API_KEY   (Production + Preview)
-// Sonra Vercel-dəki köhnə VITE_IMGBB_API_KEY-i SİL və imgbb hesabında açarı YENİLƏ.
+// Vercel-də IMGBB_API_KEY yalnız Production-da saxlanılır. Preview sınağı lazımdırsa,
+// Production açarını təkrarlama — ayrıca qeyri-istehsal açarı yarat və yalnız Preview-a əlavə et.
+// Köhnə VITE_IMGBB_API_KEY brauzer paketinə düşə bildiyi üçün silinməli və yenilənməlidir.
 import { isAllowedOrigin, rateLimited, parseBody } from '../lib/apiGuard.js'
 
 const MAX_BASE64_CHARS = 4_000_000 // ≈3 MB şəkil; Vercel funksiya sorğu limiti 4.5 MB-dır
