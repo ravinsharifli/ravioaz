@@ -397,14 +397,14 @@ function injectMeta(template, { title, desc, url, image, type = 'website' }) {
   html = html.replace(/(<meta property="og:image" content=")[^"]*(")/,
     `$1${image}$2`);
   html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`);
-  const imageExt = String(image || '').match(/\\.([a-z0-9]+)(?:[?#]|$)/i)?.[1]?.toLowerCase();
+  const imageExt = String(image || '').match(/\.([a-z0-9]+)(?:[?#]|$)/i)?.[1]?.toLowerCase();
   const imageMime = imageExt === 'jpg' || imageExt === 'jpeg' ? 'image/jpeg'
     : imageExt === 'png' ? 'image/png'
     : imageExt === 'webp' ? 'image/webp' : null;
   if (imageMime) {
     html = html.replace(/(<meta property="og:image:type" content=")[^"]*(")/, `$1${imageMime}$2`);
   } else {
-    html = html.replace(/\\s*<meta property="og:image:type" content="[^"]*"\\s*\\/?>/i, '');
+    html = html.replace(/\s*<meta property="og:image:type" content="[^"]*"\s*\/?>/i, '');
   }
   html = html.replace(/<!-- INJECT_SEO:SKELETON_PRODUCT_SLOT -->/g, '');
 
