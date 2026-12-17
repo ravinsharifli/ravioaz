@@ -9,6 +9,10 @@ if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 
+var pixelMeta = document.querySelector('meta[name="ravio-meta-pixel-id"]');
+var pixelId = pixelMeta ? pixelMeta.getAttribute('content') : '';
+if (!/^\d+$/.test(pixelId || '')) return;
+
 var pixelInited = false;
 // App.tsx bu bayraqdan istifadə edir: Pixel hələ başlamayıbsa SPA PageView göndərilmir
 // (initPixel öz PageView-unu cari səhifə üçün göndərəcək) → ikiqat sayma olmur.
@@ -22,7 +26,7 @@ function initPixel() {
   t.src = 'https://connect.facebook.net/en_US/fbevents.js';
   var s = document.getElementsByTagName('script')[0];
   s.parentNode.insertBefore(t, s);
-  fbq('init', '1660843438327381');
+  fbq('init', pixelId);
   fbq('track', 'PageView');
 }
 
