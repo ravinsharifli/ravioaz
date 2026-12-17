@@ -11,7 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
-import { computeLine, getEffectiveDiscountPrice } from '../lib/orderPricing.js';
+import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../constants/contact';
 
 const FONT = F.sans;
@@ -157,7 +157,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
     if (typeof (window as any).trackEvent !== 'undefined') {
       (window as any).trackEvent('view_item', {
         currency: 'AZN',
-        value: v.discountPrice ?? v.price,
+        value: getEffectiveUnitPrice(v.price, v.discountPrice),
         items: [{ item_id: product.id, item_name: product.name, price: v.discountPrice ?? v.price }],
       });
     }
