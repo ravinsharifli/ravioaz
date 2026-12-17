@@ -4,10 +4,17 @@ import { readFileSync } from 'node:fs';
 import { faqPageSchema } from '../lib/faqSchema.mjs';
 import { buildMerchantFeed, RISKY_BRANDS } from '../lib/merchantFeed.mjs';
 import { buildProductSchema } from '../lib/productSchema.mjs';
+import { serializeJsonLd } from '../lib/jsonLd.mjs';
 
 let pass = 0;
 const ok = (name, cond, extra = '') => { if (!cond) { console.error(`FAIL  ${name}  ← ${extra}`); process.exitCode = 1; throw new Error(name); } pass++; console.log(`PASS  ${name}`); };
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf-8');
+
+// JSON-LD script context must not accept an early closing script tag.
+{
+  const serialized = serializeJsonLd({ description: '</script><img src=x onerror=alert(1)> & \\u2028 \\u2029' });
+  ok('JSON-LD: script-breaking and HTML-significant characters are escaped', !serialized.includes('<') && !serialized.includes('>') && !serialized.includes('&') && serialized.includes('\\u003c/script\\u003e'));
+}
 
 // ── FAQPage ───────────────────────────────────────────────────────
 const faq = faqPageSchema([{ q: 'Çatdırılma ödənişsizdir?', a: 'Bəli.' }, { q: '', a: 'boş sual' }, null, { q: 'Sual', a: '  ' }]);
