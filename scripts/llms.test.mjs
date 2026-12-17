@@ -1,6 +1,7 @@
 // scripts/llms.test.mjs — llms-full.txt qurucusunun sadə yoxlaması (şəbəkəsiz). `npm test` işlədir.
 import assert from 'node:assert/strict';
 import { buildLlmsFull, formatAzn } from '../lib/llmsFull.mjs';
+import { buildPricingSection, replacePricingSection } from '../lib/pricingMarkdown.mjs';
 
 assert.equal(formatAzn(19.9), '19.90₼');
 assert.equal(formatAzn(4.9), '4.90₼');
@@ -24,3 +25,15 @@ assert.ok(out.includes('qiymət səhifədə'));
 assert.ok(out.includes('Cəmi 3 məhsul'));
 assert.ok(!out.includes('/mehsullar/bos'));
 console.log('✅ llms.test.mjs keçdi');
+
+const pricingSection = buildPricingSection([
+  { category: 'Breloklar', prices: [16.9, 25, 25.49] },
+  { category: 'Qolbaqlar', prices: [9.99, 34.9] },
+], '2026-12-17');
+assert.ok(pricingSection.includes('Breloklar: 16.90₼ – 25.00₼'));
+assert.ok(pricingSection.includes('Qolbaqlar: 9.99₼ – 34.90₼'));
+const updatedPricing = replacePricingSection('# Ravio\n\n## Məhsul Qiymətləri\nold\n\n## Hədiyyə Qutuları\nkeep', [
+  { category: 'Breloklar', prices: [16.9, 25] },
+], '2026-12-17');
+assert.ok(updatedPricing.includes('Breloklar: 16.90₼ – 25.00₼'));
+assert.ok(updatedPricing.includes('## Hədiyyə Qutuları\nkeep'));
