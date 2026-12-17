@@ -7,6 +7,7 @@ import { Product, CartItem, ReelPost, AudienceCategory } from './types';
 import { PRODUCTS_QUERY, SETTINGS_QUERY, mapSanityProduct } from './lib/sanityProduct';
 import { toCategorySlug } from './lib/categorySlug';
 import { recalcCartItemForQuantity } from './lib/cartPricing';
+import { reconcileCartItem } from './lib/cartReconciliation.mjs';
 import { DEFAULT_METRO, BULK_DISCOUNT_PER_UNIT } from './constants/defaults';
 import { useTranslation } from 'react-i18next';
 import './i18n/config';
@@ -170,6 +171,20 @@ function AppShell() {
     [products, activeCategory]
   );
   const allCoupons = useMemo(() => products.flatMap((p) => p.coupons || []), [products]);
+
+  // Sanity məhsulları yüklənəndə localStorage-dakı səbət köhnə qiymət/stokla qalmamalıdır.
+  useEffect(() => {
+    if (loading || products.length === 0) return;
+    setCart((prev) => {
+      let changed = false;
+      const next = prev.map((item) => {
+        const updated = reconcileCartItem(item, products, bulkDiscountPerUnit);
+        if (JSON.stringify(updated) !== JSON.stringify(item)) changed = true;
+        return updated;
+      });
+      return changed ? next : prev;
+    });
+  }, [loading, products, bulkDiscountPerUnit]);
 
   const handleAddToCart = useCallback((item: CartItem) => {
     setCart((prev) => {

@@ -10,9 +10,7 @@ import { resizeUnits } from './unitColors';
  *
  * VACİB: Düstur (lib/orderPricing.js) ProductPage.tsx-dəki handleAddToCart məntiqi ilə
  * BİRƏBİR eynidir (bulk endirim → müştəri tipi endirimi → kupon endirimi ardıcıllığı).
- * Əgər ProductPage.tsx-də qiymət düsturu dəyişərsə, orderPricing.js də uyğun
- * yenilənməlidir — əks halda səbətdə sayı dəyişdikdə məbləğ məhsul
- * səhifəsindəkindən fərqli çıxa bilər.
+ * ProductPage.tsx və səbət eyni computeLine funksiyasından istifadə edir.
  */
 export function recalcCartItemForQuantity(
   item: CartItem,
@@ -24,7 +22,7 @@ export function recalcCartItemForQuantity(
     ? coupons.find((c) => c.code === item.couponCode)
     : undefined;
 
-  // Düstur lib/orderPricing.js-dədir — server (api/order.js) də eyni funksiyanı işlədir.
+  // Düstur lib/orderPricing.js-dədir.
   const line = computeLine({
     baseUnit: getEffectiveUnitPrice(item.price, item.discountPrice),
     quantity: newQuantity,
@@ -45,6 +43,7 @@ export function recalcCartItemForQuantity(
     behAmount: Math.ceil(line.finalPrice * 0.5),
   };
 }
+
 
 /**
  * Səbətdəki bir məhsul üçün icazə verilən maksimum say.

@@ -161,4 +161,8 @@ export interface CartItem {
   metroTime?: string;
   finalTotal?: number;
   behAmount?: number;
+  /** Səbət Sanity ilə tutuşdurulandan sonra məhsul/variant mövcud deyilsə checkout bloklanır. */
+  cartStatus?: 'unavailable';
+  /** Saxlanmış səbət qiyməti yenilənibsə müştəriyə bildiriş göstərilir. */
+  priceChanged?: boolean;
 }
