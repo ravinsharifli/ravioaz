@@ -51,6 +51,7 @@ assert.ok(cart.includes("'noopener,noreferrer'"));
 assert.ok(catalogLayout.includes('useState(24)'));
 assert.ok(catalogLayout.includes('filteredProducts.slice(0, visibleCount)'));
 assert.ok(catalogLayout.includes("t('catalog.showMore')"));
+assert.ok(read('components/ProductGrid.tsx').includes('width={480}') && read('components/ProductGrid.tsx').includes('height={480}'));
 assert.ok(productPage.includes('WHATSAPP_NUMBER') && productPage.includes('PHONE_DISPLAY'));
 assert.ok(read('lib/productPrice.ts').includes('getEffectiveUnitPrice'));
 assert.ok(read('components/ProductGrid.tsx').includes('getEffectiveUnitPrice'));
