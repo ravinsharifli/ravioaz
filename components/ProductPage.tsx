@@ -13,6 +13,7 @@ import { localizedProductDescription, localizedColorName, localizedProductName }
 import { getProductH1 } from '../lib/productMeta';
 import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../constants/contact';
+import { toCategorySlug } from '../lib/categorySlug';
 
 const FONT = F.sans;
 
@@ -622,9 +623,13 @@ const ProductPage: React.FC<ProductPageProps> = ({
             {/* Başlıq */}
             <div style={{ marginBottom: 20 }}>
               {product.category && (
-                <span style={{ fontSize: 11, color: C.grayLt, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' as const, display: 'block', marginBottom: 6 }}>
+                <a
+                  href={(lang === 'en' ? '/en' : '') + '/mehsullar/' + toCategorySlug(product.category)}
+                  style={{ fontSize: 11, color: C.grayLt, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' as const, display: 'inline-block', marginBottom: 6, textDecoration: 'underline', textUnderlineOffset: 3 }}
+                  aria-label={product.category + ' kateqoriyasına keç'}
+                >
                   {product.category}
-                </span>
+                </a>
               )}
               <h1 style={{ margin: '0 0 8px', fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: C.black, lineHeight: 1.25, letterSpacing: '-0.3px' }}>
                 {getProductH1(product, lang)}
