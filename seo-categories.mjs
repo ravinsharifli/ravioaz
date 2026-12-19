@@ -46,12 +46,12 @@ export const CATEGORY_PAGES = [
   },
   {
     slug: 'saatlar',
-    title: 'Fərdi Yazılı Saatlar — Hədiyyəlik | Ravio',
-    desc: 'Arxa hissəsi şəxsi mesajla qravürlənmiş saatlar. Sevdiyin insana zamanla qalan hədiyyə.',
-    h1: 'Fərdi Yazılı Saatlar',
-    intro3: "Saat hədiyyəsi seçərkən alıcının klassik və ya gündəlik üsluba üstünlük verdiyini düşünün. Məhsul səhifəsindəki şəkillərdən korpusun, siferblatın və qayışın görünüşünü müqayisə edin. Qravür seçimi bütün modellərdə eyni olmaya bilər, buna görə arxa hissəyə yazı əlavə etmək imkanını konkret məhsulda yoxlayın. Mətn qısa olduqda daha aydın yerləşir.",
-    intro2: "Saat seçərkən siferblatın dizaynına, qayışın görünüşünə və məhsul səhifəsindəki model məlumatlarına baxın. Fərdi qravür yalnız bu imkan göstərilən modellərdə sifariş edilə bilər. Arxa hissəyə yazılacaq mətn qısa və aydın olduqda şəxsi xatirə kimi daha rahat oxunur.",
-    intro: "Fərdi yazılı saatlar klassik aksessuarı şəxsi xatirəyə çevirmək istəyənlər üçün seçimdir. Kolleksiyadakı modellər görünüş və variantlarına görə fərqlənə bilər; məhsul səhifəsində şəkilləri və mövcud seçimləri müqayisə edin. Lazer yazı imkanı olan saatlarda arxa hissəyə ad, tarix və ya qısa mesaj əlavə etmək olar. Hədiyyə seçərkən saatın dizaynını alıcının gündəlik geyim tərzinə uyğunlaşdırın və yazılacaq mətni sifariş zamanı dəqiq qeyd edin.",
+    title: 'Qol Saatları və Hədiyyəlik Saatlar | Ravio',
+    desc: 'Kişilər üçün klassik və gündəlik qol saatları. Saat modellərini və qiymətləri müqayisə edin. Hədiyyə üçün seçim və Azərbaycana pulsuz çatdırılma.',
+    h1: 'Hədiyyəlik Qol Saatları',
+    intro3: "Qol saatı ad günü, Yeni il və digər xüsusi günlər üçün praktik hədiyyə seçimidir. Model seçərkən alıcının klassik və ya gündəlik geyim tərzini nəzərə alın. Məhsul səhifələrində saatların şəkillərinə, dizaynına və göstərilən variantlarına baxaraq uyğun modeli seçə bilərsiniz.",
+    intro2: "Ravio saat kolleksiyasında klassik və gündəlik üsluba uyğun qol saatları təqdim olunur. Hər modelin qiyməti və xüsusiyyətləri məhsul səhifəsində göstərilir. Seçilmiş modellərdə fərdi lazer yazısı imkanı ola bilər; bu xidmətin mövcudluğunu konkret məhsulun təsvirində yoxlayın.",
+    intro: "Ravio-da kişilər üçün qol saatları müxtəlif zövqlərə uyğun hədiyyə seçimidir. Klassik və gündəlik dizaynlı modelləri müqayisə edin, hər məhsulun səhifəsindəki şəkil, qiymət və variant məlumatlarına əsasən qərar verin. Saatı ad günü, Yeni il və ya xüsusi bir münasibət üçün seçə bilərsiniz. Azərbaycana çatdırılma ödənişsizdir. Fərdi lazer yazısı yalnız bu imkan göstərilən modellərdə sifariş edilə bilər."
   },
   {
     slug: 'pulqabi',
