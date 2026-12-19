@@ -7,10 +7,12 @@
 export const CATEGORY_PAGES = [
   {
     slug: 'qolbaqlar',
-    title: 'Ad Yazılı Qolbaq — Lazer Yazılı Fərdi Qolbaqlar | Ravio',
-    desc: 'Ad yazılı qolbaq sifarişi: ad, tarix, mesaj və ya koordinat lazerlə yazılır. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günündə hazır.',
-    h1: 'Ad Yazılı Qolbaqlar — Lazer Yazılı',
-    intro: "Ravio-da fərdi yazılı qolbaqlar müxtəlif üslub və görünüşdə təqdim olunur. Seçdiyiniz modelin mövcud rəng və variantlarını məhsul səhifəsində müqayisə edə bilərsiniz. Uyğun məhsullarda ad, tarix, qısa mesaj və ya sizin üçün mənalı koordinat lazerlə həkk olunur. Qolbaq seçərkən hədiyyə alacağınız şəxsin gündəlik tərzini, rəng seçimini və yazının uzunluğunu nəzərə alın. Sifariş zamanı yazılacaq mətni daxil edin, şrift seçimini edin və məhsulu səbətə əlavə edin.",
+    title: 'Ad Yazılı Qolbaqlar və Lazer Yazılı Bilərziklər | Ravio',
+    desc: 'Lazer yazılı qolbaq və fərdi bilərzik sifarişi: ad, tarix və qısa mesaj. Polad modellər, rəng və cüt seçimlər. Azərbaycana pulsuz çatdırılma.',
+    h1: 'Ad Yazılı Qolbaqlar və Fərdi Bilərziklər',
+    intro: "Ravio-nun qolbaq kolleksiyasında gündəlik taxmaq və hədiyyə etmək üçün müxtəlif üslublu modellər var. Seçilmiş polad qolbaqlara ad, tarix, qısa mesaj və ya sizin üçün mənalı başqa mətn lazerlə həkk oluna bilər. Fərdiləşdirmə imkanı məhsuldan asılı olduğu üçün sifarişdən əvvəl konkret modelin təsvirini yoxlayın. Ad yazılı qolbaq sevgiliyə, həyat yoldaşına, dostunuza və ya ailə üzvünüzə şəxsi məna daşıyan hədiyyə seçimi ola bilər.",
+    intro2: "Kolleksiyada İtalyan üslublu zərif qolbaqlar, Nomi cüt qolbaqları, hərfli zəncir modelləri, düyün və göz formalı dizaynlar, eləcə də Roleks üslubundan ilhamlanan polad modellər mövcuddur. Bəzi modellər gümüşü və qızılı rəng variantlarında, bəziləri isə cütlük üçün dəst şəklində təqdim olunur. Model, rəng və ölçü seçimini hər məhsulun öz səhifəsindəki real variantlara əsasən edin.",
+    intro3: "Lazer yazısı olan qolbaq sifariş edərkən əvvəlcə uyğun modeli və mövcud variantı seçin. Sonra yazılacaq adın, tarixin və ya mesajın düzgünlüyünü yoxlayın, məhsul səhifəsində təqdim olunan şrift və fərdiləşdirmə seçimlərini tamamlayın. Kiçik yazı sahələrində qısa mətn daha rahat oxunur. Bütün Azərbaycana çatdırılma ödənişsizdir; hazırlıq müddəti və sifariş detalları məhsul səhifəsində göstərilir.",
   },
   {
     slug: 'boyunbagilar',
