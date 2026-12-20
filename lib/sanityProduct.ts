@@ -29,7 +29,7 @@ export const SINGLE_PRODUCT_QUERY = `*[_type == "product" && slug.current == $sl
   reviews[]{ name, rating, text, date, isActive, "photoUrl": photo.asset->url }
 }`;
 
-export const SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
+export const SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
   bulkDiscountPerUnit,
   "categoryTranslations": *[_type == "category"]{ name, nameEn },
   "audienceCategories": *[_type == "audienceCategory" && isActive != false] | order(order asc, name asc) {
