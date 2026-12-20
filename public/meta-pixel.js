@@ -19,7 +19,7 @@ if (!pixelProductionHost) {
 
   var pixelMeta = document.querySelector('meta[name="ravio-meta-pixel-id"]');
   var pixelId = pixelMeta ? pixelMeta.getAttribute('content') : '';
-  if (/^\\d+$/.test(pixelId || '')) {
+  if (/^\d+$/.test(pixelId || '')) {
 
     var pixelInited = false;
     // App.tsx bu bayraqdan istifadə edir: Pixel hələ başlamayıbsa SPA PageView göndərilmir
