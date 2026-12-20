@@ -24,11 +24,11 @@ Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesabla
 
 ## Çatdırılma
 
-Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
+Bütün çatdırılma növləri bütün Azərbaycana ödənişsizdir.
 
 - Kuryer (Bakı və Sumqayıt): ödənişsiz
 - Metro görüşü (istənilən Bakı metro stansiyası): ödənişsiz
-- Poçt və ya Expargo kargo (Azərbaycanın bütün rayonları, təxminən 2–3 gün): ödənişsiz
+- Poçt və ya Expargo kargo (Azərbaycanın bütün rayonları): ödənişsiz; təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir.
 - Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
