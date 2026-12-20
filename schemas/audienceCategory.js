@@ -21,12 +21,6 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
-      name: 'nameEn',
-      title: '🇬🇧 Ad (İngiliscə)',
-      type: 'string',
-      description: 'İngilis versiyasında (ravio.az/en) göstərilir. Boş qalarsa, Azərbaycanca ad göstərilir.',
-    },
-    {
       name: 'slug',
       title: '🔗 URL',
       type: 'slug',
@@ -44,13 +38,6 @@ export default {
       type: 'text',
       rows: 6,
       description: 'Bölmə səhifəsində başlığın altında göstərilir. Google bu mətnə baxıb səhifənin nə haqqında olduğunu anlayır. 80–200 söz yaz: kimə, hansı hallar üçün, hansı məhsullar, fərdiləşdirmə və çatdırılma. Paraqrafları boş sətirlə ayır. Boş qalarsa mətn göstərilmir.',
-    },
-    {
-      name: 'descriptionEn',
-      title: '🇬🇧 Səhifə mətni (İngiliscə)',
-      type: 'text',
-      rows: 6,
-      description: 'İngilis versiyasında (ravio.az/en) göstərilir. Boş qalarsa İngilis səhifədə mətn göstərilmir.',
     },
     {
       name: 'seoTitle',
