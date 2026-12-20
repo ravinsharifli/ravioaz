@@ -39,7 +39,7 @@
   },
   "delivery": {
     "seoTitle": "Delivery | Ravio",
-    "seoDesc": "Ravio delivery: free delivery across Azerbaijan. Courier in Baku and Sumgait, post or Expargo cargo to the regions (2–3 days), metro meetup — delivery is completely free.",
+    "seoDesc": "Free delivery across Azerbaijan: courier in Baku and Sumgait, metro meetup, post or Expargo to the regions. Usually about 48 hours after handoff.",
     "eyebrow": "Delivery",
     "title": "Across Azerbaijan. Free.",
     "intro": "Delivery anywhere in Azerbaijan is completely free. Courier, post or Expargo cargo, metro meetup — it doesn't matter, there's never an extra charge. Because your gift should arrive on time.",
@@ -57,18 +57,18 @@
       "regions": {
         "title": "Post or Expargo cargo (Regions)",
         "badge": "Free",
-        "desc": "Sent to any region of Azerbaijan by post or the Expargo cargo company and arrives in about 2–3 days — completely free."
+        "desc": "Free post or Expargo delivery to any region of Azerbaijan. Delivery usually takes about 48 hours after handoff."
       }
     },
     "processTitle": "How we prepare your order",
     "steps": {
       "s1": {
         "title": "Order received",
-        "desc": "Confirmed within 24 hours"
+        "desc": "Ravio reviews the order and confirms it via WhatsApp"
       },
       "s2": {
-        "title": "Laser engraving",
-        "desc": "Precise, high-quality work"
+        "title": "Product preparation",
+        "desc": "Personalization is available on selected models"
       },
       "s3": {
         "title": "Quality check",
@@ -95,11 +95,11 @@
       },
       "f4": {
         "q": "How does delivery to the regions work?",
-        "a": "Everything outside Baku and Sumgait is shipped by post or the Expargo cargo company. Delivery is completely free and takes about 2–3 days."
+        "a": "Orders outside Baku and Sumgait are sent free of charge by post or Expargo. Delivery usually takes about 48 hours after handoff."
       },
       "f5": {
         "q": "How long does an order take to prepare?",
-        "a": "Preparation takes 1 business day. On day 2 it's packaged and handed to the courier. Delivery happens on day 3, or on the day you choose. You'll be notified once your order is ready."
+        "a": "Preparation time depends on the selected product and order. The exact timing is confirmed when ordering; contact us on WhatsApp before ordering if delivery by a specific date is important."
       },
       "f6": {
         "q": "Can I cancel my order?",
@@ -268,7 +268,7 @@
     "metroNote": "Any station",
     "postNote": "All of Azerbaijan",
     "courierDesc": "🛵 Delivered by courier to Baku and Sumgait. Completely free.",
-    "postDesc": "📮 Sent anywhere in Azerbaijan by post or Expargo cargo (2–3 days). Free.",
+    "postDesc": "📮 Free post or Expargo delivery across Azerbaijan. Usually about 48 hours after handoff.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
     "streetAddressPlaceholder": "Neighborhood, street, building number",
