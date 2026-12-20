@@ -16,7 +16,7 @@ export interface CharityStats {
   proofPhotos?: { url: string; caption?: string; captionEn?: string }[];
 }
 
-const CHARITY_QUERY = `*[_type == "siteSettings"][0].charityStats{
+const CHARITY_QUERY = `*[_id == "siteSettings"][0].charityStats{
   totalAmount, asOfDate, recipient, recipientEn, note, noteEn,
   "proofPhotos": proofPhotos[]{ "url": asset->url, caption, captionEn }
 }`;
