@@ -92,7 +92,7 @@ const AboutUs: React.FC = () => {
                 <div style={{ display: 'flex', gap: 20, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 20 }}>
                   <div>
                     <div style={{ fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: '#ffffff', lineHeight: 1 }}>
-                      {p.key === 'p1' ? '3' : p.key === 'p2' ? '5%' : '1–3'}
+                      {p.key === 'p1' ? '3' : p.key === 'p2' ? '5%' : (lang === 'en' ? 'Selected' : 'Seçilmiş')}
                     </div>
                     <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', marginTop: 4, fontWeight: 500 }}>
                       {t(`about.pillars.${p.key}.stat1`)}
@@ -100,7 +100,7 @@ const AboutUs: React.FC = () => {
                   </div>
                   <div>
                     <div style={{ fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: '#ffffff', lineHeight: 1 }}>
-                      {p.key === 'p1' ? '0₼' : p.key === 'p2' ? '♾' : '100%'}
+                      {p.key === 'p1' ? '0₼' : p.key === 'p2' ? '♾' : (lang === 'en' ? 'laser writing' : 'lazer yazı')}
                     </div>
                     <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', marginTop: 4, fontWeight: 500 }}>
                       {t(`about.pillars.${p.key}.stat2`)}
