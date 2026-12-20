@@ -39,7 +39,7 @@
   },
   "delivery": {
     "seoTitle": "Çatdırılma | Ravio",
-    "seoDesc": "Bakı və Sumqayıta kuryer, rayonlara poçt və ya Expargo; metrodaxili görüş. Çatdırılma bütün Azərbaycana pulsuzdur.",
+    "seoDesc": "Bütün Azərbaycana ödənişsiz çatdırılma: Bakı və Sumqayıta kuryer, metro görüşü, rayonlara poçt və Expargo. Təhvildən sonra adətən 48 saat.",
     "eyebrow": "Çatdırılma",
     "title": "Bütün Azərbaycana. Ödənişsiz.",
     "intro": "Bütün Azərbaycana çatdırılma tamamilə ödənişsizdir. Kuryer, poçt və ya Expargo kargo, metrodaxili çatdırılma — fərqi yoxdur, heç bir əlavə ödəniş tutulmur. Çünki hədiyyəniz zamanında çatmalıdır.",
@@ -57,18 +57,18 @@
       "regions": {
         "title": "Poçt və ya Expargo kargo (Rayonlar)",
         "badge": "Ödənişsiz",
-        "desc": "Poçt və ya Expargo kargo şirkəti ilə Azərbaycanın istənilən rayonuna göndərilir və təxminən 2–3 günə çatır — tamamilə ödənişsizdir."
+        "desc": "Poçt və ya Expargo ilə Azərbaycanın istənilən rayonuna ödənişsiz göndərilir. Təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir."
       }
     },
     "processTitle": "Hazırlıq prosesi",
     "steps": {
       "s1": {
         "title": "Sifariş qəbul",
-        "desc": "24 saat ərzində təsdiq edilir"
+        "desc": "Ravio sifarişi yoxlayır və WhatsApp-da təsdiqləyir"
       },
       "s2": {
-        "title": "Lazer yazı",
-        "desc": "Dəqiq və keyfiyyətli işləmə"
+        "title": "Məhsulun hazırlanması",
+        "desc": "Fərdiləşdirmə seçilmiş modellərdə mümkündür"
       },
       "s3": {
         "title": "Yoxlama",
@@ -95,11 +95,11 @@
       },
       "f4": {
         "q": "Bölgələrə çatdırılma necədir?",
-        "a": "Bakı və Sumqayıt xaricindəki bütün rayonlara poçt və ya Expargo kargo şirkəti ilə göndərilir. Çatdırılma tamamilə ödənişsizdir və təxminən 2–3 günə çatır."
+        "a": "Bakı və Sumqayıt xaricindəki rayonlara poçt və ya Expargo ilə ödənişsiz göndərilir. Məhsul təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir."
       },
       "f5": {
         "q": "Sifariş nə qədər müddətdə hazır olur?",
-        "a": "1 iş günü ərzində hazırlanır. 2-ci gün paketlənir və kuryerə təhvil verilir. 3-cü gün və ya sizin təyin etdiyiniz gün çatdırılma edilir. Sifariş hazır olduqdan sonra sizə məlumat verilir."
+        "a": "Hazırlıq müddəti seçilən məhsula və sifarişə görə dəyişir. Dəqiq müddət sifariş zamanı bildirilir; konkret tarix vacibdirsə, sifariş verməzdən əvvəl WhatsApp-da dəqiqləşdirin."
       },
       "f6": {
         "q": "Sifarişi ləğv etmək olurmu?",
@@ -268,7 +268,7 @@
     "metroNote": "İstənilən stansiya",
     "postNote": "Bütün Azərbaycan",
     "courierDesc": "🛵 Bakı və Sumqayıt şəhərlərinə kuryer ilə çatdırılır. Tamamilə ödənişsizdir.",
-    "postDesc": "📮 Poçt və ya Expargo kargo şirkəti ilə Azərbaycanın istənilən rayonuna (2–3 gün). Ödənişsiz.",
+    "postDesc": "📮 Poçt və ya Expargo ilə Azərbaycanın rayonlarına ödənişsiz göndəriş. Təhvildən sonra adətən təxminən 48 saat.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
     "streetAddressPlaceholder": "Məhəllə, küçə, bina nömrəsi",
