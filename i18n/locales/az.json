@@ -25,13 +25,13 @@
     "terms": "Qaydalar"
   },
   "footer": {
-    "tagline": "Lazer yazı, fərdi təsbeh, polad qolbaq. Hər məhsul yalnız sənin üçün hazırlanır.",
+    "tagline": "Fərdi hədiyyələr və seçilmiş modellərdə lazer yazı ilə fərdiləşdirmə.",
     "linksTitle": "Keçidlər",
     "deliveryTitle": "Çatdırılma",
     "deliveryMetro": "Metrodaxili — Ödənişsiz",
     "deliveryCity": "Bakı və Sumqayıt (kuryer) — Ödənişsiz",
     "deliveryRegions": "Rayonlara poçt və ya Expargo kargo ilə — Ödənişsiz",
-    "deliverySpeed": "1–3 günə hazırlanır və çatdırılır",
+    "deliverySpeed": "Hazırlıq müddəti məhsula görə sifariş zamanı dəqiqləşdirilir",
     "contactTitle": "Əlaqə",
     "contactAddress": "Bakı, Azərbaycan",
     "contactPageLink": "Əlaqə səhifəsi →",
@@ -47,7 +47,7 @@
       "courier": {
         "title": "Kuryer çatdırılması",
         "badge": "Ödənişsiz",
-        "desc": "Bakı və Sumqayıt şəhərlərinə ünvana kuryer ilə çatdırılır. Sifariş 1–3 gün ərzində hazırlanır və çatdırılır."
+        "desc": "Bakı və Sumqayıt şəhərlərinə ünvana kuryer ilə çatdırılır. Hazırlıq və çatdırılma vaxtı sifariş zamanı dəqiqləşdirilir."
       },
       "metro": {
         "title": "Özəl metrodaxili çatdırılma",
@@ -76,7 +76,7 @@
       },
       "s4": {
         "title": "Çatdırılma",
-        "desc": "1–3 iş günü"
+        "desc": "Hazırlıq müddəti sifariş zamanı dəqiqləşdirilir"
       }
     },
     "faqTitle": "Tez-tez soruşulan suallar",
@@ -113,7 +113,7 @@
   },
   "contact": {
     "seoTitle": "Əlaqə | Ravio",
-    "seoDesc": "Ravio ilə əlaqə saxlayın. WhatsApp, Instagram və ya telefon ilə sifariş verin. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günündə hazır.",
+    "seoDesc": "Ravio ilə əlaqə saxlayın. WhatsApp, Instagram və ya telefon ilə sifariş verin. Bütün Azərbaycana ödənişsiz çatdırılma.",
     "eyebrow": "Əlaqə",
     "title": "Bizimlə əlaqə",
     "intro": "Sual, sifariş və ya məlumat üçün WhatsApp, Instagram və ya TikTok üzərindən yazın.",
@@ -142,7 +142,7 @@
     "eyebrow": "Haqqımızda",
     "heroTitle1": "Bir hədiyyə almaq —",
     "heroTitle2": "iki yaxşılıq etməkdir.",
-    "heroBody": "Ravio Bakıda fəaliyyət göstərən fərdi hədiyyə mağazasıdır. Hər məhsul sifariş əsasında lazer ilə yazılır. Aylıq gəlirimizin 5%-i küçə heyvanlarına yönəlir. Çatdırılma tamamilə ödənişsizdir.",
+    "heroBody": "Ravio Bakıda fəaliyyət göstərən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə ad, tarix, mesaj və ya şəkil lazerlə əlavə edilə bilər. Aylıq gəlirimizin 5%-i küçə heyvanlarına yönəlir. Çatdırılma tamamilə ödənişsizdir.",
     "pillarsEyebrow": "Bizim 3 prinsipimiz",
     "pillarsTitle": "Niyə məhz Ravio?",
     "pillars": {
@@ -162,10 +162,10 @@
       },
       "p3": {
         "label": "Fərdi hədiyyə strategiyası",
-        "title": "Hər hədiyyə sənin adınla",
-        "body": "Lazer texnologiyası ilə hər məhsula ad, tarix, mesaj, hətta koordinat yazırıq. Satın aldığın əşya mağazadan deyil, sənin ürəyindən gəlmiş kimi görünür. Kütləvi istehsal yoxdur — hər sifariş ayrıca hazırlanır, ayrıca yoxlanılır, ayrıca paketlənir.",
-        "stat1": "gün ərzində hazır",
-        "stat2": "fərdi hazırlıq"
+        "title": "Seçilmiş modellərdə fərdiləşdirmə",
+        "body": "Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya koordinat əlavə etmək mümkündür. Digər məhsullar hazır dizayn və variantları ilə təqdim olunur. Fərdiləşdirmə imkanları məhsul səhifəsində göstərilir; hər sifariş ayrıca yoxlanılır və paketlənir.",
+        "stat1": "modellərdə",
+        "stat2": "mümkündür"
       }
     },
     "processEyebrow": "Proses",
@@ -185,7 +185,7 @@
       },
       "s4": {
         "title": "Biz hazırlayırıq",
-        "desc": "Lazer ilə yazılır, yoxlanılır, paketlənir — 1–3 iş günü."
+        "desc": "Uyğun modellərdə yazı əlavə edilir, sifariş yoxlanılır və paketlənir. Hazırlıq müddəti sifariş zamanı bildirilir."
       },
       "s5": {
         "title": "Qapınıza gəlir",
@@ -367,7 +367,7 @@
         "desc": "Hər alışınla bu yardıma töhfə verirsən"
       },
       "engraving": {
-        "title": "Hər hədiyyə sənin adınla",
+        "title": "Seçilmiş modellərdə fərdiləşdirmə",
         "desc": "Lazer yazı — dəyişilməz, unudulmaz"
       }
     },
@@ -392,14 +392,14 @@
     },
     "step3": {
       "title": "Biz çatdırırıq",
-      "desc": "Bütün Azərbaycana ödənişsiz, 1–3 günə"
+      "desc": "Bütün Azərbaycana ödənişsiz çatdırılma; vaxt sifariş zamanı razılaşdırılır."
     },
     "seoH1": "Hədiyyə Mağazası Ravio — Hər Zövqə Uyğun Hədiyyələr"
   },
   "productsPage": {
     "meta": {
       "title": "Bütün Məhsullar | Ravio",
-      "description": "Ravio-nun bütün fərdi hədiyyələri — lazer yazılı qolbaq, təsbeh, domino, giftbox. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günü."
+      "description": "Ravio-da qolbaq, təsbeh, domino və digər hədiyyəlik məhsullar. Seçilmiş modellərdə fərdi lazer yazısı mümkündür. Bütün Azərbaycana ödənişsiz çatdırılma."
     },
     "title": "Bütün məhsullar",
     "loading": "Yüklənir...",
@@ -407,7 +407,7 @@
   },
   "audiencePage": {
     "metaTitleTemplate": "{{name}} — Hədiyyə Seçimləri | Ravio",
-    "metaDescriptionTemplate": "{{name}} üçün fərdi lazer yazılı hədiyyələr. Bütün Azərbaycana ödənişsiz çatdırılma, 1–3 iş günündə hazır.",
+    "metaDescriptionTemplate": "{{name}} üçün hədiyyə seçimləri. Uyğun modellərdə ad, tarix və ya mesajla fərdiləşdirmə mümkündür. Bütün Azərbaycana ödənişsiz çatdırılma.",
     "notFoundTitle": "Bölmə tapılmadı",
     "notFoundText": "Axtardığınız bölmə artıq mövcud deyil və ya silinib.",
     "notFoundCta": "Bütün məhsullara bax"
@@ -470,26 +470,26 @@
   },
   "terms": {
     "seoTitle": "Sifariş şərtləri, dəyişdirmə və məxfilik | Ravio",
-    "seoDesc": "Ravio-da hər məhsul sizin seçdiyiniz yazı və şriftlə lazer ilə fərdi hazırlanır. Qaytarılma, dəyişdirmə, ödəniş, çatdırılma və məxfilik qaydaları.",
+    "seoDesc": "Ravio-da hədiyyəlik məhsullar və seçilmiş modellərdə fərdi lazer yazısı. Qaytarılma, dəyişdirmə, ödəniş, çatdırılma və məxfilik qaydaları.",
     "eyebrow": "Qaydalar",
     "title": "Sifariş şərtləri və məxfilik",
-    "intro": "Ravio-da hər məhsul yalnız sizin üçün, seçdiyiniz yazı və şriftlə lazer vasitəsilə hazırlanır. Sifariş verməzdən əvvəl bu qaydalarla tanış olun.",
+    "intro": "Ravio-da müxtəlif hədiyyəlik məhsullar təqdim olunur. Seçilmiş modellərdə ad, tarix və ya mesajla fərdiləşdirmə mümkündür. Sifariş verməzdən əvvəl bu qaydalarla tanış olun.",
     "sections": {
       "s1": {
         "title": "Fərdi sifariş",
-        "body": "Ravio-da satılan bütün məhsullar sifariş əsasında hazırlanır. Müştəri məhsulun üzərinə yazılacaq mətni (ad, tarix, mesaj) və yazı şriftini saytda özü seçir, istəyərsə şəkil əlavə edir. Seçim təsdiqləndikdən sonra məhsul lazer ilə həmin yazı ilə hazırlanır."
+        "body": "Məhsul səhifəsində fərdiləşdirmə seçimi varsa, müştəri ad, tarix, mesaj, şrift və ya mövcud digər seçimləri qeyd edir. Fərdiləşdirmə olmayan məhsullar səhifədə göstərilən hazır variantlarla sifariş olunur. Hazırlıq yalnız Ravio sifarişi təsdiqlədikdən sonra başlayır."
       },
       "s2": {
         "title": "Yazının yoxlanılması",
-        "body": "Yazı və şrift müştəri tərəfindən seçildiyi üçün sifarişi göndərməzdən əvvəl hərflərə, rəqəmlərə və tarixə diqqətlə baxın. Hazırlıq başlayandan sonra yazını dəyişmək mümkün olmaya bilər."
+        "body": "Fərdiləşdirmə seçilən məhsullarda sifarişi göndərməzdən əvvəl hərfləri, rəqəmləri, tarixi və yazı şriftini diqqətlə yoxlayın. Hazırlıq başlayandan sonra yazını dəyişmək mümkün olmaya bilər."
       },
       "s3": {
-        "title": "Qaytarılma və pulun geri ödənilməsi",
-        "body": "Beh ödənişi edildikdən və çap üçün təsdiqiniz alındıqdan sonra məhsul hazırlanır. Çap tamamlandıqdan sonra geri ödəniş və qaytarılma mümkün deyil."
+        "title": "Fərdiləşdirilmiş məhsulların qaytarılması",
+        "body": "Müştərinin seçdiyi yazı və ya digər fərdiləşdirmə ilə hazırlanmış məhsullar geri qaytarılmır və dəyişdirilmir. Ravio tərəfindən yazı səhvi, zədə və ya qüsur olarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz edilir."
       },
       "s4": {
-        "title": "Bizim səhvimiz olduqda",
-        "body": "Problem Ravio tərəfindən yaranarsa — məsələn, yazı səhv çap edilərsə və ya məhsul qüsurlu olarsa — məhsul əlavə ödənişsiz yenisi ilə əvəz olunur."
+        "title": "Səhv, zədə və ya qüsur olduqda",
+        "body": "Məhsulda Ravio tərəfindən edilən yazı səhvi, zədə və ya qüsur aşkar edilərsə, foto ilə WhatsApp vasitəsilə müraciət edin. Məhsul əlavə ödənişsiz yenisi ilə əvəz olunur."
       },
       "s5": {
         "title": "Ödəniş",
@@ -497,7 +497,7 @@
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı və Sumqayıta kuryer, rayonlara poçt və ya Expargo kargo (təxminən 2–3 gün) və metro görüşü. Hazırlıq 1–3 gün çəkir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı və Sumqayıta kuryer, rayonlara poçt və ya Expargo kargo (təhvil verildikdən sonra adətən təxminən 48 saat) və metro görüşü. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",
