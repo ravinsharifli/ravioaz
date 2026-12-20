@@ -41,7 +41,7 @@ Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
 
 - Hər məhsulla kiçik ətir hədiyyə edilir
 - Hədiyyə qutusu və ya 3–4 məhsul sifarişində 20–30 ml ətir də hədiyyə olunur
-- Fərdi yazı ilə fərdiləşdirilmiş məhsulda Ravio səhvi, zədə və ya qüsur olarsa, məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
+- Fərdi yazı ilə hazırlanmış məhsullar, Ravio səhvi, zədə və ya qüsur istisna olmaqla, geri qaytarılmır. Belə hal olduqda məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
 - Aylıq gəlirin 5%-i küçə heyvanlarına yönəldilir
 
 ## Əlaqə
