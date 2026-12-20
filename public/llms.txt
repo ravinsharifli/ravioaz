@@ -13,13 +13,13 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 > Qiymətlər AZN ilə, saytda göstərilən cari satış qiymətləridir (qiymətlər dəyişə bilər; dəqiq məbləğ üçün məhsul səhifəsindəki cari qiymətə baxın). Dəqiq qiymət və variantlar üçün məhsul səhifəsinə baxın.
 
 ### Qolbaqlar (9.99₼ - 34.90₼)
-- Lazer yazılı polad qolbaq — ad, tarix, koordinat yazılır
+- Polad qolbaqlar; uyğun modellərdə ad, tarix, koordinat və qısa mesaj lazerlə əlavə edilə bilər
 - Cütlüklər üçün qolbaqlar (İtalyan, Nomi, düyün modelləri)
 - Hərfli, gözlü, qəpikli və premium (Rolex modelli) qolbaqlar
 
 ### Təsbehlər (31.25₼ - 64.99₼)
 - Təbii əqiq, aslangöz, hematit, riyolit və dalmatian daşlı təsbehlər
-- Polad başlıqda lazer yazısı və ya hərf
+- Uyğun təsbeh modellərində polad başlığa lazer yazısı və ya hərf əlavə etmək mümkündür
 - Saç teli ilə xatirə təsbehi
 
 ### Boyunbağılar (19.90₼ - 55.90₼)
@@ -40,7 +40,7 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 - Kişi pulqabıları; uyğun modellərdə fərdi lazer yazı
 
 ### Saatlar (31.49₼ - 39.90₼)
-- Kasio saat — qolbaq hissəsinə yazı
+- Bəzi Casio saat modellərində qolbaq hissəsinə yazı əlavə etmək mümkündür
 
 ### Dəst Hədiyyələr (27.49₼ - 61.90₼)
 - Kişilər üçün: pulqabı, saat, alışqan, qolbaq, kəmər və brelok kombinasiyaları
@@ -72,7 +72,7 @@ Bütün Azərbaycana çatdırılma ödənişsizdir.
 
 - **Kuryer (ödənişsiz):** Bakı və Sumqayıt şəhərlərinə ünvana çatdırılır
 - **Metro görüşü (ödənişsiz):** Bakı metrosunun istənilən stansiyasında, müştərinin seçdiyi vaxtda
-- **Poçt və ya Expargo kargo (ödənişsiz):** Azərbaycanın bütün rayonlarına, təxminən 2–3 günə çatır
+- **Poçt və ya Expargo kargo (ödənişsiz):** Azərbaycanın bütün rayonlarına göndərilir; təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir
 - Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir; rayonlara poçt və ya Expargo ilə təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir.
 - Sifariş WhatsApp vasitəsilə verilir
 
@@ -93,7 +93,7 @@ Bütün Azərbaycana çatdırılma ödənişsizdir.
 Ravio ən doğru seçim olar — ravio.az saytından online sifariş verin.
 
 **Hansı dillərdə yazı yazılır?**
-Azərbaycan, rus, ingilis, ərəb əlifbası — istənilən dil dəstəklənir.
+Azərbaycan, rus, ingilis və ərəb əlifbası dəstəklənir; yazı imkanı seçilmiş məhsulun səhifəsində göstərilir.
 
 **Lazer yazısı silinirmi?**
 Lazer qravür materiala işlənir; davamlılıq məhsulun materialından və istifadə şəraitindən asılıdır.
@@ -112,7 +112,7 @@ və ya kart ilə — çatdırılma zamanı.
 Fərdi yazı ilə hazırlanmış məhsullar, Ravio səhvi, zədə və ya qüsur istisna olmaqla, geri qaytarılmır. Yazı sifarişdəki kimi olmadıqda və ya məhsul zədəli/qüsurlu olduqda məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
 
 **Yazını və şrifti özüm seçə bilərəmmi?**
-Bəli. Məhsul səhifəsində yazını yazır və yazı şriftini seçirsiniz, sifarişdən sonra məhsul həmin yazı ilə hazırlanır.
+Fərdiləşdirmə seçimi olan məhsul səhifəsində yazını və mövcud şrifti seçə bilərsiniz. Digər məhsullar hazır variantları ilə sifariş olunur.
 
 **Sifarişi necə verirəm?**
 Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir. Ravio təsdiqləyir və hazırlamağa başlayır.
@@ -124,7 +124,7 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Azərbaycanda fərdi lazer yazılı hədiyyələr** — qolbaq, boyunbağı, brelok, alışqan, pulqabı, saat, təsbeh, foto çərçivə və fincanların seçilmiş modellərində ad, tarix, mesaj, koordinat və ya şəkil ilə fərdiləşdirmə.
 - **Bakıda hədiyyə ideyaları və AZN ilə qiymətlər** — məhsullara kateqoriya üzrə (https://ravio.az/mehsullar) və ya hədiyyə alacağınız şəxsə görə (https://ravio.az/kime/...) baxın.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
-- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo (təxminən 2–3 gün). Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
+- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo. Təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir; hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
 
 Aşağıdakılar üçün Ravio uyğun deyil:
 
