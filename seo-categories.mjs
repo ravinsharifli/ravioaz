@@ -59,7 +59,7 @@ export const CATEGORY_PAGES = [
     desc: 'Kişilər üçün pulqabı və kompakt cüzdan modelləri. Uyğun modellərdə ad, inisial və ya qısa mesaj lazerlə həkk olunur. Praktik hədiyyə.',
     h1: 'Kişilər üçün Pulqabılar',
     intro3: "Pulqabı seçərkən alıcının kart, nağd pul və sənədləri necə daşıdığını nəzərə alın. Kompakt model az yer tutmaq istəyənlər üçün, daha geniş model isə əlavə bölmələrə ehtiyacı olanlar üçün uyğun ola bilər; dəqiq quruluş məhsul təsvirində göstərilir. Fərdi yazı üçün ad və ya inisial seçərkən yazılışın düzgünlüyünü təsdiqləyin.",
-    intro2: "Kompakt cüzdan və klassik pulqabı modelləri ölçü və bölmə quruluşuna görə fərqlənir. Alıcının gündəlik istifadə vərdişinə uyğun modeli seçin, sonra məhsul səhifəsindəki rəng və material məlumatlarını yoxlayın. Lazer yazı üçün ad və ya inisial kimi qısa mətnlər münasib seçimdir.",
+    intro2: "Kompakt cüzdan və klassik pulqabı modelləri ölçü və bölmə quruluşuna görə fərqlənir. Alıcının gündəlik istifadə vərdişinə uyğun modeli seçin, sonra məhsul səhifəsindəki rəng və material məlumatlarını yoxlayın. Uyğun modellərdə lazer yazı üçün ad və ya inisial kimi qısa mətnlər münasib seçimdir.",
     intro: "Pulqabılar gündəlik istifadə üçün praktik hədiyyə seçimidir. Məhsulun təsvirində material, görünüş və varsa dəst tərkibi barədə məlumatı yoxlayın. Uyğun modellərdə ad, baş hərf və ya qısa mesaj lazerlə həkk oluna bilər. Kişilər üçün hədiyyə seçərkən pulqabının rəngini və dizaynını alıcının zövqünə uyğunlaşdırın. Sifariş zamanı yazının dəqiq mətnini və hansı hissədə yerləşdirilməsini istədiyinizi əlavə qeyddə bildirin.",
   },
   {
@@ -68,7 +68,7 @@ export const CATEGORY_PAGES = [
     desc: 'Metal və dəri breloklar, minimalist və simvolik dizaynlar. Uyğun modellərdə ad, baş hərf və ya qısa mətn lazerlə həkk olunur.',
     h1: 'Breloklar və Fərdi Modellər',
     intro3: "Brelok üzərində yazılacaq məlumatı seçərkən simvolların sayını və oxunaqlılığı nəzərə alın. Uzun cümlə əvəzinə qısa mesaj, baş hərf və ya xüsusi tarix seçmək kiçik səthdə daha yaxşı nəticə verir. Hədiyyə üçün brelokun dizaynını alıcının açarlarına və gündəlik istifadə tərzinə uyğunlaşdırın. Sifariş qeydlərində yazının dəqiq mətnini göstərin.",
-    intro2: "Brelok seçərkən açar dəstinə uyğun ölçü və formaya, materiala və dizayna diqqət edin. Yazı sahəsi kiçik olduğuna görə bir ad, baş hərf, tarix və ya qısa söz seçmək daha məqsədəuyğundur. Hər modelin fərdiləşdirmə imkanı məhsul səhifəsində göstərilir.",
+    intro2: "Brelok seçərkən açar dəstinə uyğun ölçü və formaya, materiala və dizayna diqqət edin. Fərdiləşdirmə olan modellərdə yazı sahəsi kiçik olduğuna görə bir ad, baş hərf, tarix və ya qısa söz seçmək daha məqsədəuyğundur. Hər modelin fərdiləşdirmə imkanı məhsul səhifəsində göstərilir.",
     intro: "Breloklar kiçik ölçülü, gündəlik istifadə olunan hədiyyə seçimidir. Kolleksiyada metal və digər materiallardan hazırlanmış modellər var. Uyğun modellərdə ad, baş hərf, tarix və ya qısa sözlə fərdiləşdirmə mümkündür. Məhsulun formasını, rəngini və materialını şəkillərdən yoxlayın. Sifariş zamanı yazılacaq mətni daxil edin və simvolların düzgün yazıldığına əmin olun.",
   },
   {
@@ -76,7 +76,7 @@ export const CATEGORY_PAGES = [
     title: 'Alışqanlar və Fərdi Yazılı Modellər | Ravio',
     desc: 'USB plazma, elektrik və klassik alışqanlar. Uyğun modellərdə ad və ya qısa mesaj lazerlə həkk olunur. Kişilər üçün hədiyyə seçimi.',
     h1: 'Alışqanlar və Fərdi Modellər',
-    intro2: "Kolleksiyada USB plazma, elektrik və klassik mexanizmli modellər mövcuddur. Seçim zamanı alışqanın xarici görünüşünü, mexanizmini və üzərində yazı üçün ayrılmış sahəni məhsul şəkillərindən yoxlayın. Yazı qısa olduqda həm oxunaqlı, həm də vizual baxımdan səliqəli yerləşir.",
+    intro2: "Kolleksiyada USB plazma, elektrik və klassik mexanizmli modellər mövcuddur. Seçim zamanı alışqanın xarici görünüşünü və mexanizmini yoxlayın. Fərdiləşdirmə imkanı olan modellərdə yazı sahəsini məhsul şəkillərindən nəzərdən keçirin; qısa mətn daha səliqəli yerləşir.",
     intro: "Kolleksiyada USB plazma, elektrik və klassik mexanizmli alışqanlar var. Modellər forma, rəng və mexanizm baxımından fərqləndiyi üçün sifarişdən əvvəl konkret məhsulun təsvirini və şəkillərini yoxlayın. Uyğun modellərdə lazer yazı üçün qısa mətn seçmək məhsulun səthində daha səliqəli yerləşməyə kömək edir. Sifariş zamanı yazılacaq mətni dəqiq daxil edin və seçdiyiniz variantın stok vəziyyətinə diqqət yetirin.",
   },
   {
