@@ -470,26 +470,26 @@
   },
   "terms": {
     "seoTitle": "Order terms, replacement and privacy | Ravio",
-    "seoDesc": "Every Ravio product is laser-engraved to order with the text and font you choose. Returns, replacement, payment, delivery and privacy rules.",
+    "seoDesc": "Gift products from Ravio, with laser personalization available on selected models. Returns, replacement, payment, delivery and privacy rules.",
     "eyebrow": "Terms",
     "title": "Order terms and privacy",
-    "intro": "Every Ravio product is made only for you, laser-engraved with the text and font you choose. Please read these terms before ordering.",
+    "intro": "Ravio offers a range of gift products. Personalization with a name, date or message is available on selected models. Please read these terms before ordering.",
     "sections": {
       "s1": {
         "title": "Custom orders",
-        "body": "All products sold at Ravio are made to order. The customer chooses the text (name, date, message) and the font on the site, and may add a photo. Once the choice is confirmed, the product is laser-engraved with exactly that text."
+        "body": "If a product page offers personalization, the customer can choose a name, date, message, font or another available option. Products without personalization are ordered in their listed designs and variants. Preparation starts after Ravio confirms the order."
       },
       "s2": {
         "title": "Check your text",
-        "body": "Because the text and font are chosen by the customer, please check the letters, numbers and date carefully before sending the order. Once production starts, it may not be possible to change the text."
+        "body": "For products with personalization, carefully check the letters, numbers, date and font before sending the order. Once preparation starts, it may not be possible to change the text."
       },
       "s3": {
-        "title": "Returns and refunds",
-        "body": "Each product is made for a specific customer with the text they chose, so it cannot be sold to anyone else. For this reason, finished products are not returned or refunded. For example, a bracelet engraved with a name the customer chose cannot later be sold to another person."
+        "title": "Returns of personalized products",
+        "body": "Products made with customer-selected text or other personalization are not returnable or exchangeable. If Ravio made an engraving error, or the product arrives damaged or defective, it will be replaced at no extra charge."
       },
       "s4": {
-        "title": "If the mistake is ours",
-        "body": "If the problem comes from us (the engraving differs from the order, a spelling mistake in the engraving, or a material defect), the product is remade and delivered to you. To report it, contact us on WhatsApp after receiving the product and send a photo of the problem."
+        "title": "If an item is incorrect, damaged or defective",
+        "body": "If the engraving differs from the confirmed order, or the product arrives damaged or defective, contact us on WhatsApp with a photo. We will replace it at no extra charge."
       },
       "s5": {
         "title": "Payment",
