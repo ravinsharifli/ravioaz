@@ -470,26 +470,26 @@
   },
   "terms": {
     "seoTitle": "Sifariş şərtləri, dəyişdirmə və məxfilik | Ravio",
-    "seoDesc": "Ravio-da hər məhsul sizin seçdiyiniz yazı və şriftlə lazer ilə fərdi hazırlanır. Qaytarılma, dəyişdirmə, ödəniş, çatdırılma və məxfilik qaydaları.",
+    "seoDesc": "Ravio-da hədiyyəlik məhsullar və seçilmiş modellərdə fərdi lazer yazısı. Qaytarılma, dəyişdirmə, ödəniş, çatdırılma və məxfilik qaydaları.",
     "eyebrow": "Qaydalar",
     "title": "Sifariş şərtləri və məxfilik",
-    "intro": "Ravio-da hər məhsul yalnız sizin üçün, seçdiyiniz yazı və şriftlə lazer vasitəsilə hazırlanır. Sifariş verməzdən əvvəl bu qaydalarla tanış olun.",
+    "intro": "Ravio-da müxtəlif hədiyyəlik məhsullar təqdim olunur. Seçilmiş modellərdə ad, tarix və ya mesajla fərdiləşdirmə mümkündür. Sifariş verməzdən əvvəl bu qaydalarla tanış olun.",
     "sections": {
       "s1": {
         "title": "Fərdi sifariş",
-        "body": "Ravio-da satılan bütün məhsullar sifariş əsasında hazırlanır. Müştəri məhsulun üzərinə yazılacaq mətni (ad, tarix, mesaj) və yazı şriftini saytda özü seçir, istəyərsə şəkil əlavə edir. Seçim təsdiqləndikdən sonra məhsul lazer ilə həmin yazı ilə hazırlanır."
+        "body": "Məhsul səhifəsində fərdiləşdirmə seçimi varsa, müştəri ad, tarix, mesaj, şrift və ya mövcud digər seçimləri qeyd edir. Fərdiləşdirmə olmayan məhsullar səhifədə göstərilən hazır variantlarla sifariş olunur. Hazırlıq yalnız Ravio sifarişi təsdiqlədikdən sonra başlayır."
       },
       "s2": {
         "title": "Yazının yoxlanılması",
-        "body": "Yazı və şrift müştəri tərəfindən seçildiyi üçün sifarişi göndərməzdən əvvəl hərflərə, rəqəmlərə və tarixə diqqətlə baxın. Hazırlıq başlayandan sonra yazını dəyişmək mümkün olmaya bilər."
+        "body": "Fərdiləşdirmə seçilən məhsullarda sifarişi göndərməzdən əvvəl hərfləri, rəqəmləri, tarixi və yazı şriftini diqqətlə yoxlayın. Hazırlıq başlayandan sonra yazını dəyişmək mümkün olmaya bilər."
       },
       "s3": {
-        "title": "Qaytarılma və pulun geri ödənilməsi",
-        "body": "Beh ödənişi edildikdən və çap üçün təsdiqiniz alındıqdan sonra məhsul hazırlanır. Çap tamamlandıqdan sonra geri ödəniş və qaytarılma mümkün deyil."
+        "title": "Fərdiləşdirilmiş məhsulların qaytarılması",
+        "body": "Müştərinin seçdiyi yazı və ya digər fərdiləşdirmə ilə hazırlanmış məhsullar geri qaytarılmır və dəyişdirilmir. Ravio tərəfindən yazı səhvi, zədə və ya qüsur olarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz edilir."
       },
       "s4": {
-        "title": "Bizim səhvimiz olduqda",
-        "body": "Problem Ravio tərəfindən yaranarsa — məsələn, yazı səhv çap edilərsə və ya məhsul qüsurlu olarsa — məhsul əlavə ödənişsiz yenisi ilə əvəz olunur."
+        "title": "Səhv, zədə və ya qüsur olduqda",
+        "body": "Məhsulda Ravio tərəfindən edilən yazı səhvi, zədə və ya qüsur aşkar edilərsə, foto ilə WhatsApp vasitəsilə müraciət edin. Məhsul əlavə ödənişsiz yenisi ilə əvəz olunur."
       },
       "s5": {
         "title": "Ödəniş",
