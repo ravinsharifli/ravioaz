@@ -260,8 +260,8 @@ function homeSeoContent(lang = 'az', data = {}) {
       <h1>Personalized Laser-Engraved Gifts in Baku — Ravio</h1>
       <p>
         At Ravio you can order laser-engraved bracelets, personalized prayer beads,
-        dominoes and gift boxes. Every piece is made specially for you.
-        Free delivery across Azerbaijan, ready in 1–3 business days.
+        dominoes and gift boxes. Personalization is available on selected models; check each product page for options.
+        Free delivery across Azerbaijan. Preparation time is confirmed when ordering.
       </p>
       <nav aria-label="Product categories">
         <a href="/en/mehsullar">All products</a> ·
