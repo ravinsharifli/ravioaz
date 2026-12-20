@@ -25,13 +25,13 @@
     "terms": "Terms"
   },
   "footer": {
-    "tagline": "Laser engraving, personalized prayer beads, steel bracelets. Every piece is made just for you.",
+    "tagline": "Personalized gifts and laser engraving on selected models.",
     "linksTitle": "Links",
     "deliveryTitle": "Delivery",
     "deliveryMetro": "Metro station meetup — Free",
     "deliveryCity": "Baku & Sumgait (courier) — Free",
     "deliveryRegions": "Regions via post or Expargo cargo — Free",
-    "deliverySpeed": "Made and delivered in 1–3 days",
+    "deliverySpeed": "Preparation time is confirmed when ordering",
     "contactTitle": "Contact",
     "contactAddress": "Baku, Azerbaijan",
     "contactPageLink": "Contact page →",
@@ -47,7 +47,7 @@
       "courier": {
         "title": "Courier delivery",
         "badge": "Free",
-        "desc": "Delivered by courier to Baku and Sumgait. Orders are prepared and delivered within 1–3 days."
+        "desc": "Courier delivery to Baku and Sumgait. Preparation and delivery timing is confirmed when ordering."
       },
       "metro": {
         "title": "Metro station meetup",
@@ -76,7 +76,7 @@
       },
       "s4": {
         "title": "Delivery",
-        "desc": "1–3 business days"
+        "desc": "Preparation time is confirmed when ordering"
       }
     },
     "faqTitle": "Frequently asked questions",
@@ -113,7 +113,7 @@
   },
   "contact": {
     "seoTitle": "Contact | Ravio",
-    "seoDesc": "Get in touch with Ravio. Order via WhatsApp, Instagram, or phone. Free delivery across Azerbaijan, ready in 1–3 business days.",
+    "seoDesc": "Get in touch with Ravio. Order via WhatsApp, Instagram, or phone. Free delivery across Azerbaijan.",
     "eyebrow": "Contact",
     "title": "Get in touch",
     "intro": "For questions, orders, or information, message us on WhatsApp, Instagram, or TikTok.",
@@ -138,11 +138,11 @@
   },
   "about": {
     "seoTitle": "About Us | Ravio",
-    "seoDesc": "Ravio — a Baku-based shop for personalized gifts. Laser engraving, free delivery, 5% of our monthly revenue goes to stray animals. Every item is made specially for you.",
+    "seoDesc": "Ravio is an online gift shop based in Baku. Personalization is available on selected models. Free delivery across Azerbaijan; 5% of monthly revenue supports stray animals.",
     "eyebrow": "About Us",
     "heroTitle1": "Buying a gift —",
     "heroTitle2": "is doing two good deeds.",
-    "heroBody": "Ravio is a personalized gift shop based in Baku. Every item is laser-engraved to order. 5% of our monthly revenue goes toward stray animals. Delivery is completely free.",
+    "heroBody": "Ravio is an online gift shop based in Baku. Laser personalization with a name, date, message or photo is available on selected models. 5% of our monthly revenue goes toward stray animals. Delivery is completely free.",
     "pillarsEyebrow": "Our 3 principles",
     "pillarsTitle": "Why Ravio?",
     "pillars": {
@@ -162,10 +162,10 @@
       },
       "p3": {
         "label": "Personalization philosophy",
-        "title": "Every gift, in your name",
-        "body": "Using laser technology, we engrave a name, date, message, even coordinates onto every item. What you buy doesn't look like it came from a store — it looks like it came from your heart. Nothing is mass-produced — every order is made, checked, and packaged individually.",
-        "stat1": "days to prepare",
-        "stat2": "personalized"
+        "title": "Personalization on selected models",
+        "body": "Selected models can be personalized with a name, date, message or coordinates using laser technology. Other products are offered in their available designs and variants. Personalization options are listed on each product page; every order is checked and packaged individually.",
+        "stat1": "on selected models",
+        "stat2": "laser writing available"
       }
     },
     "processEyebrow": "Process",
@@ -185,7 +185,7 @@
       },
       "s4": {
         "title": "We prepare it",
-        "desc": "Laser-engraved, checked, and packaged — 1–3 business days."
+        "desc": "Personalization is added where available; each order is checked and packaged. Timing is confirmed when ordering."
       },
       "s5": {
         "title": "It reaches your door",
@@ -392,14 +392,14 @@
     },
     "step3": {
       "title": "We deliver",
-      "desc": "Free delivery across Azerbaijan in 1–3 days"
+      "desc": "Free delivery across Azerbaijan; timing is agreed when ordering."
     },
     "seoH1": "Ravio Gift Shop — Thoughtful Gifts for Every Occasion"
   },
   "productsPage": {
     "meta": {
       "title": "All Products | Ravio",
-      "description": "All of Ravio's personalized gifts — laser-engraved bracelets, prayer beads, dominoes, gift boxes. Free delivery across Azerbaijan, 1–3 business days."
+      "description": "Gift products from Ravio: bracelets, prayer beads, dominoes and more. Laser personalization is available on selected models. Free delivery across Azerbaijan."
     },
     "title": "All Products",
     "loading": "Loading...",
@@ -407,7 +407,7 @@
   },
   "audiencePage": {
     "metaTitleTemplate": "{{name}} — Gift Ideas | Ravio",
-    "metaDescriptionTemplate": "Personalized laser-engraved gifts for {{name}}. Free delivery across Azerbaijan, ready in 1–3 business days.",
+    "metaDescriptionTemplate": "Gift ideas for {{name}}. Personalization is available on selected models. Free delivery across Azerbaijan.",
     "notFoundTitle": "Section not found",
     "notFoundText": "The section you're looking for no longer exists or has been removed.",
     "notFoundCta": "Browse all products"
@@ -497,7 +497,7 @@
       },
       "s6": {
         "title": "Delivery and gift",
-        "body": "Delivery across Azerbaijan is free: courier in Baku and Sumgait, post or Expargo cargo to the regions (about 2–3 days) and metro meetup. Preparation takes 1–3 days. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
+        "body": "Delivery across Azerbaijan is free: courier in Baku and Sumgait, post or Expargo cargo to the regions (usually about 48 hours after handoff) and metro meetup. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
       },
       "s7": {
         "title": "Privacy",
