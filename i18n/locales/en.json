@@ -368,7 +368,7 @@
       },
       "engraving": {
         "title": "Personalization on selected gifts",
-        "desc": "Laser personalization is available on selected products"
+        "desc": "Name, date or message on selected models"
       }
     },
     "meta": {
@@ -387,8 +387,8 @@
       "desc": "Pick your favorite from the catalog and choose a variant"
     },
     "step2": {
-      "title": "Add a name or message",
-      "desc": "Tell us what you'd like laser-engraved"
+      "title": "Choose personalization",
+      "desc": "Add a name, date or message where available"
     },
     "step3": {
       "title": "We deliver",
