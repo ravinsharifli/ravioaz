@@ -34,10 +34,11 @@ assert.ok(config >= 0 && script > config && event > script, 'GA4 config is queue
 assert.ok(ga.includes("window.location.hostname === 'ravio.az'"), 'GA4 is restricted to the production hostname');
 assert.ok(ga.includes("window.location.hostname === 'www.ravio.az'"), 'GA4 supports the canonical www alias');
 assert.ok(ga.includes('window.gtag = function() {};'), 'GA4 calls are disabled outside production');
+assert.ok(ga.includes('window.trackEvent = function() {};'), 'GA4 custom events are disabled outside production');
 assert.ok(ga.indexOf('if (!gaProductionHost)') < ga.indexOf('window.dataLayer = window.dataLayer || [];'), 'GA4 blocks preview hosts before creating its data layer');
 assert.ok(pixel.includes("window.location.hostname === 'ravio.az'"), 'Meta Pixel is restricted to the production hostname');
 assert.ok(pixel.includes("window.location.hostname === 'www.ravio.az'"), 'Meta Pixel supports the canonical www alias');
 assert.ok(pixel.includes('window.fbq = function() {};'), 'Meta Pixel calls are disabled outside production');
-assert.ok(pixel.indexOf('if (!pixelProductionHost)') < pixel.indexOf("document.querySelector('meta[name=\\\"ravio-meta-pixel-id\\\"]')"), 'Meta Pixel blocks preview hosts before reading its ID');
+assert.ok(pixel.indexOf('if (!pixelProductionHost)') < pixel.indexOf('document.querySelector'), 'Meta Pixel blocks preview hosts before reading its ID');
 
-console.log('PASS  WhatsApp → GA4 generate_lead and production-only analytics: 19 yoxlama keçdi');
+console.log('PASS  WhatsApp → GA4 generate_lead and production-only analytics: 23 yoxlama keçdi');
