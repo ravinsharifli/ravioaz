@@ -122,8 +122,8 @@ export const PROMO_SLIDES: HeroSlide[] = [
   {
     type: 'promo',
     label: '🚀 Ödənişsiz çatdırılma',
-    title: '1–3 iş günündə qapınıza gəlir.',
-    subtitle: 'Bütün Azərbaycana çatdırılma tamamilə ödənişsizdir',
+    title: 'Bütün Azərbaycana ödənişsiz çatdırılma.',
+    subtitle: 'Kuryer, poçt, Expargo və metro görüşü — ödənişsiz.',
     ctaText: 'Sifarişə başla →',
     bg: 'linear-gradient(135deg, #111111 0%, #2a2a2a 100%)',
   },
