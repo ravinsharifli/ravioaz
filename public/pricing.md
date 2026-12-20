@@ -29,7 +29,7 @@ Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
 - Kuryer (Bakı və Sumqayıt): ödənişsiz
 - Metro görüşü (istənilən Bakı metro stansiyası): ödənişsiz
 - Poçt və ya Expargo kargo (Azərbaycanın bütün rayonları, təxminən 2–3 gün): ödənişsiz
-- Hazırlanma müddəti: 1–3 iş günü
+- Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
 
@@ -41,7 +41,7 @@ Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
 
 - Hər məhsulla kiçik ətir hədiyyə edilir
 - Hədiyyə qutusu və ya 3–4 məhsul sifarişində 20–30 ml ətir də hədiyyə olunur
-- Hər məhsul fərdi yazı ilə hazırlandığı üçün geri qaytarılmır; səhv bizdən olarsa yenidən hazırlanır (https://ravio.az/qaydalar)
+- Fərdi yazı ilə fərdiləşdirilmiş məhsulda Ravio səhvi, zədə və ya qüsur olarsa, məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
 - Aylıq gəlirin 5%-i küçə heyvanlarına yönəldilir
 
 ## Əlaqə
