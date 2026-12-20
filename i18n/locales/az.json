@@ -368,12 +368,12 @@
       },
       "engraving": {
         "title": "Seçilmiş modellərdə fərdiləşdirmə",
-        "desc": "Lazer yazı — dəyişilməz, unudulmaz"
+        "desc": "Ad, tarix və mesaj — uyğun modellərdə"
       }
     },
     "meta": {
       "title": "Hədiyyə Mağazası | Fərqli Hədiyyələr — Ravio",
-      "description": "Ravio-da qolbaq, boyunbağı, saat, təsbeh, foto çərçivə və hədiyyə dəstləri. Fərdi lazer yazısı seçimi və bütün Azərbaycana ödənişsiz çatdırılma."
+      "description": "Ravio-da qolbaq, boyunbağı, saat, təsbeh, foto çərçivə və hədiyyə dəstləri. Seçilmiş modellərdə lazer yazısı ilə fərdiləşdirmə və bütün Azərbaycana ödənişsiz çatdırılma."
     },
     "featuredBadge": "Seçilmiş məhsullar",
     "ourProducts": "Məhsullarımız",
@@ -387,8 +387,8 @@
       "desc": "Kataloqdan bəyəndiyini seç, variantı müəyyən et"
     },
     "step2": {
-      "title": "Ad / mesaj yaz",
-      "desc": "Lazer yazısı üçün istədiyini əlavə et"
+      "title": "Fərdiləşdirmə seç",
+      "desc": "Uyğun modeldə ad, tarix və ya mesaj əlavə et"
     },
     "step3": {
       "title": "Biz çatdırırıq",
