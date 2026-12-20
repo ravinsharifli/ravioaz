@@ -1,6 +1,6 @@
 # Ravio — Bakıda Onlayn Hədiyyə Mağazası
 
-> Ravio — lazer texnologiyası ilə hər məhsula ad, tarix, mesaj və şəkil həkk edən fərdi hədiyyə mağazasıdır. Bakıda yerləşir, yalnız onlayn satış edir (fiziki mağaza yoxdur) və bütün Azərbaycana ödənişsiz çatdırılma edir.
+> Ravio — Bakıda yerləşən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya şəkil əlavə etmək mümkündür. Bütün Azərbaycana ödənişsiz çatdırılma təqdim olunur.
 
 Ravio 2024-cü ildən Bakıda fəaliyyət göstərən onlayn hədiyyə mağazasıdır. Saytda 90-dan çox hədiyyəlik məhsul var. Seçilmiş modellərdə ad, tarix, mesaj və ya şəkil lazer texnologiyası ilə əlavə edilə bilər. Fərdiləşdirmə imkanı hər məhsulun səhifəsində göstərilir.
 
