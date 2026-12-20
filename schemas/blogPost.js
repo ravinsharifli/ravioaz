@@ -16,12 +16,6 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
-      name: 'titleEn',
-      title: '🇬🇧 Başlıq (İngiliscə)',
-      type: 'string',
-      description: 'Boş qalarsa, /en səhifəsində Azərbaycanca başlıq göstərilir.',
-    },
-    {
       name: 'slug',
       title: '🔗 URL',
       type: 'slug',
@@ -46,24 +40,11 @@ export default {
       validation: (Rule) => Rule.required().max(200),
     },
     {
-      name: 'excerptEn',
-      title: '🇬🇧 Qısa təsvir (İngiliscə)',
-      type: 'text',
-      rows: 3,
-    },
-    {
       name: 'body',
       title: '📄 Məzmun (Azərbaycanca)',
       type: 'array',
       of: [{ type: 'block' }, { type: 'image', options: { hotspot: true } }],
       validation: (Rule) => Rule.required(),
-    },
-    {
-      name: 'bodyEn',
-      title: '🇬🇧 Məzmun (İngiliscə)',
-      type: 'array',
-      of: [{ type: 'block' }, { type: 'image', options: { hotspot: true } }],
-      description: 'Boş qalarsa, /en səhifəsində Azərbaycanca məzmun göstərilir.',
     },
     {
       name: 'publishedAt',

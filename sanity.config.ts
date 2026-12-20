@@ -28,14 +28,6 @@ export default defineConfig({
               ),
 
             S.listItem()
-              .title('Sifarişlər')
-              .child(
-                S.documentTypeList('order')
-                  .title('Sifarişlər')
-                  .defaultOrdering([{ field: 'createdAt', direction: 'desc' }])
-              ),
-
-            S.listItem()
               .title('📰 Blog yazıları')
               .child(
                 S.documentTypeList('blogPost')
