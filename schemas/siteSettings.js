@@ -463,9 +463,7 @@ export default {
         { name: 'totalAmount', title: '💰 İndiyədək ayrılan məbləğ (₼)', type: 'number', validation: Rule => Rule.min(0) },
         { name: 'asOfDate', title: '📅 Son yenilənmə tarixi', type: 'date' },
         { name: 'recipient', title: '🏠 Kimə/hara verilib (AZ)', type: 'string', description: 'Məs: sığınacağın və ya təşkilatın real adı.' },
-        { name: 'recipientEn', title: '🏠 Kimə/hara verilib (EN)', type: 'string' },
         { name: 'note', title: '📝 Qısa qeyd (AZ)', type: 'text', rows: 2 },
-        { name: 'noteEn', title: '📝 Qısa qeyd (EN)', type: 'text', rows: 2 },
         {
           name: 'proofPhotos',
           title: '🧾 Qəbz / foto sübut (maks. 6)',
@@ -476,7 +474,6 @@ export default {
               options: { hotspot: true },
               fields: [
                 { name: 'caption', type: 'string', title: 'Şəkil altı yazı (AZ)' },
-                { name: 'captionEn', type: 'string', title: 'Şəkil altı yazı (EN)' },
               ],
             },
           ],
