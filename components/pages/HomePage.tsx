@@ -98,19 +98,7 @@ export default function HomePage({
 
       <InfoStrips />
 
-      <h1
-        style={{
-          position: 'absolute',
-          width: 1,
-          height: 1,
-          overflow: 'hidden',
-          clip: 'rect(0,0,0,0)',
-          whiteSpace: 'nowrap',
-          border: 0,
-        }}
-      >
-        {t('home.seoH1')}
-      </h1>
+
 
       {/*<UnifiedHeroCarousel
         reelPosts={reelPosts}
@@ -123,6 +111,23 @@ export default function HomePage({
         id="mehsullar"
         style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(32px,5vw,56px) clamp(16px,3vw,32px)' }}
       >
+        <div style={{ marginBottom: 28 }}>
+          <h1
+            style={{
+              fontSize: 'clamp(24px,4vw,36px)',
+              fontWeight: 800,
+              color: C.black,
+              margin: '0 0 10px',
+              letterSpacing: '-0.5px',
+              lineHeight: 1.15,
+            }}
+          >
+            {t('home.seoH1')}
+          </h1>
+          <p style={{ maxWidth: 760, fontSize: 14, color: C.textSec, lineHeight: 1.7, margin: 0 }}>
+            {t('home.meta.description')}
+          </p>
+        </div>
         <PromoRow
           campaignBanner={campaignBanner}
           featuredProduct={featuredProduct}
