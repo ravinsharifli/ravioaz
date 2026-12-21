@@ -118,7 +118,14 @@ const Navbar: React.FC<NavbarProps> = ({
             display: 'flex', alignItems: 'center',
             textDecoration: 'none',
           }}>
-            <span style={{ fontFamily: F.sans, fontSize: 23, fontWeight: 800, color: C.black, letterSpacing: '-0.5px' }}>
+            <img
+              src="https://cdn.sanity.io/images/w7scii42/production/6705d6d254ba74148d292448fd9341d9c4c2c9cd-2048x2048.png?w=160&h=160&fit=max"
+              alt="Ravio Yeni il loqosu"
+              width={48}
+              height={48}
+              style={{ display: 'block', objectFit: 'contain', borderRadius: 8 }}
+            />
+            <span style={{ fontFamily: F.sans, fontSize: 23, fontWeight: 800, color: C.black, letterSpacing: '-0.5px', marginLeft: 8 }}>
               Ravio
             </span>
           </Link>
