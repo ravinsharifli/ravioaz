@@ -27,7 +27,7 @@ export function buildHeroSlides(reelPosts: ReelPost[], heroSlides: any[]): HeroS
     label: p.label || '📸 Real iş',
     title: p.title,
     subtitle: p.subtitle,
-    ctaText: p.ctaText || 'Məhsula bax →',
+    ctaText: (p as any).slug ? p.ctaText || 'Məhsula bax →' : 'Bütün məhsullara bax →',
     slug: (p as any).slug || '',
   }));
   return [...campaigns, ...PROMO_SLIDES, ...works];
