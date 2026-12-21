@@ -626,7 +626,7 @@ async function run() {
   // dar mobil viewport) LCP elementi HƏMIŞƏ hero yox, ProductGrid-in İLK kartının
   // şəkli olaraq ölçülür. Ona görə HƏR İKİSİNİ preload edirik.
   const heroSettings = await client.fetch(`
-    *[_type == "siteSettings"][0]{
+    *[_type == "siteSettings" && _id == "siteSettings"][0]{
       "heroImage": heroSlides[isActive != false][0].image.asset->url
     }
   `);

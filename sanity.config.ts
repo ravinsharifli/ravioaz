@@ -41,6 +41,10 @@ export default defineConfig({
                 S.documentTypeList('audienceCategory').title('Kimə hədiyyə (kateqoriyalar)')
               ),
 
+            S.listItem()
+              .title('Müştəri rəyləri')
+              .child(S.documentTypeList('customerReview').title('Müştəri rəyləri')),
+
             S.divider(),
 
             S.listItem()
