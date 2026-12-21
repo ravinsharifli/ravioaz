@@ -59,7 +59,12 @@ let reviewsPromise: Promise<RawProductReviews[]> | null = null;
 
 export function fetchHomeReviews(): Promise<RawProductReviews[]> {
   if (!reviewsPromise) {
-    reviewsPromise = client.fetch(HOME_REVIEWS_QUERY).then((r: RawProductReviews[] | null) => r ?? []).catch(() => []);
+    reviewsPromise = Promise.all([
+      client.fetch(HOME_REVIEWS_QUERY).then((r: RawProductReviews[] | null) => r ?? []).catch(() => []),
+      client.fetch(`*[_type == "customerReview" && isActive != false && defined(name) && defined(text)] | order(order asc) {
+        "name": product, "slug": "", "reviews": [{"name": name, rating, text}]
+      }`).then((r: RawProductReviews[] | null) => r ?? []).catch(() => []),
+    ]).then(([products, legacy]) => [...products, ...legacy]);
   }
   return reviewsPromise;
 }
