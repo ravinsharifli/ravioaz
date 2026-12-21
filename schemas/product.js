@@ -126,6 +126,7 @@ export default {
                   { title: 'Ağ', value: 'Ağ' },
                   { title: 'Gümüşü', value: 'Gümüşü' },
                   { title: 'Qızılı', value: 'Qızılı' },
+                  { title: 'Qəhvəyi', value: 'Qəhvəyi' },
                   { title: 'Qırmızı', value: 'Qırmızı' },
                   { title: 'Mavi', value: 'Mavi' },
                   { title: 'Sarı', value: 'Sarı' },
