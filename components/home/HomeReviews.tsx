@@ -54,13 +54,14 @@ export default function HomeReviews() {
     const avg = all.reduce((sum, r) => sum + r.rating, 0) / all.length;
 
     const candidates = all
-      .filter((r) => r.rating >= 4 && r.text.length >= 15 && r.text.length <= 400)
+      .filter((r) => r.rating >= 4 && r.text.length >= 15)
       .sort((a, b) => Number(Boolean(b.photoUrl)) - Number(Boolean(a.photoUrl)));
     const seen = new Set<string>();
     const picked: typeof candidates = [];
     for (const r of candidates) {
-      if (seen.has(r.productSlug)) continue;
-      seen.add(r.productSlug);
+      const key = r.productSlug || `review:${r.name}:${r.text}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       picked.push(r);
       if (picked.length >= MAX_CARDS) break;
     }
@@ -85,7 +86,7 @@ export default function HomeReviews() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
           {view.picked.map((r) => (
-            <article key={`${r.productSlug}-${r.name}`} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <article key={`${r.productSlug}-${r.name}-${r.text}`} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <Stars rating={r.rating} />
               <p
                 style={{
@@ -108,12 +109,16 @@ export default function HomeReviews() {
                 )}
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 700, color: C.black }}>{r.name}</div>
-                  <Link
+                  {r.productSlug ? (
+                    <Link
                     to={withLangPrefix(`/mehsullar/${r.productSlug}`, lang)}
                     style={{ fontSize: 12, color: C.textSec, textDecoration: 'underline' }}
                   >
                     {t('homeReviews.forProduct', { name: r.productName })}
                   </Link>
+                  ) : (
+                    <span style={{ fontSize: 12, color: C.textSec }}>{r.productName}</span>
+                  )}
                 </div>
               </div>
             </article>
