@@ -40,6 +40,7 @@ export const COLOR_HEX_MAP: Record<string, string> = {
   'Ağ': '#ffffff',
   'Gümüşü': '#c0c0c0',
   'Qızılı': '#ffd700',
+  'Qəhvəyi': '#8b4513',
   'Qırmızı': '#b22222',
   'Mavi': '#1e3a8a',
   'Sarı': '#ffd400',
