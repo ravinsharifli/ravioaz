@@ -790,7 +790,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                 )}
                 <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <span>✓</span>
-                  <span>{!isExpressDelivery ? t('cartDrawer.freeDeliveryNote') : null}</span>
+                  <span>{isExpressDelivery ? 'Əlavə 9.90 ₼ ilə 48 saat ərzində təhvil.' : t('cartDrawer.freeDeliveryNote')}</span>
                 </div>
               </Section>
 
