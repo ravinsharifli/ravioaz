@@ -47,7 +47,7 @@
       "courier": {
         "title": "Courier delivery",
         "badge": "Free",
-        "desc": "Daytime route-based courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait. The day and time are agreed when ordering; if the recipient is unavailable, delivery may move to the next day."
+        "desc": "Courier delivery is available in Baku, nearby settlements, Masazir, Khirdalan and Sumgait. The day and time are agreed when ordering; if the recipient is unavailable, delivery may move to the next day."
       },
       "metro": {
         "title": "Metro station meetup",
@@ -87,7 +87,7 @@
       },
       "f2": {
         "q": "When does the courier deliver?",
-        "a": "Courier delivery operates during daytime on an agreed date and route. The exact time is confirmed when ordering. If the recipient is not available at the address, delivery may move to the next day."
+        "a": "Courier delivery takes place on a date agreed in advance. The exact time is confirmed when ordering. If the recipient is unavailable at the address, delivery may move to the next day."
       },
       "f3": {
         "q": "What is a metro station meetup?",
@@ -267,7 +267,7 @@
     "courierNote": "Baku and surroundings",
     "metroNote": "Any station",
     "postNote": "All of Azerbaijan",
-    "courierDesc": "🛵 Daytime route-based courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait. Free.",
+    "courierDesc": "🛵 Courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait.",
     "postDesc": "📮 Azərpoçt or Expargo delivery to regions and Nakhchivan; usually about 48 hours after carrier handoff. Free.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
@@ -285,9 +285,7 @@
     "customerNewLabel": "New customer (−10%)",
     "priceUpdated": "The product price has changed. Please review the updated cart total.",
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
-    "expressDelivery": "Express delivery — 9.90 AZN",
-    "expressDeliveryDesc": "For courier and metro handoff: delivered within 48 hours after Ravio confirms the order. Same-day delivery may be possible; next-day delivery is not guaranteed for orders confirmed late at night. Not available for postal delivery.",
-    "expressDeliverySelectedNote": "Standard delivery is free. Express delivery adds 9.90 AZN."
+    "expressDelivery": "Express delivery"
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
@@ -500,7 +498,7 @@
       },
       "s6": {
         "title": "Delivery and gift",
-        "body": "Delivery across Azerbaijan is free: daytime route-based courier in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; pre-arranged metro meetups in Baku; Azərpoçt or Expargo to the regions and Nakhchivan. Delivery usually takes about 48 hours after handoff to the carrier, and a tracking code is shared. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
+        "body": "Delivery across Azerbaijan is free: courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; pre-arranged metro meetups in Baku; Azərpoçt or Expargo to the regions and Nakhchivan. Delivery usually takes about 48 hours after handoff to the carrier, and a tracking code is shared. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
       },
       "s7": {
         "title": "Privacy",

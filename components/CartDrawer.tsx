@@ -422,7 +422,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     if (totalBulkDiscount > 0) priceLines.push(`- Toplu endirim: −${money(totalBulkDiscount)}`);
     if (totalCustomerDiscount > 0) priceLines.push(`- Müştəri endirimi${customerTypeLabel ? ` (${customerTypeLabel})` : ''}: −${money(totalCustomerDiscount)}`);
     if (totalCouponDiscount > 0) priceLines.push(`- Kupon endirimi${couponCodeLabel ? ` (${couponCodeLabel})` : ''}: −${money(totalCouponDiscount)}`);
-    if (deliveryFee > 0) priceLines.push(`- Təcili çatdırılma (48 saat ərzində): ${money(deliveryFee)}`);
+    if (deliveryFee > 0) priceLines.push(`- Təcili çatdırılma: ${money(deliveryFee)}`);
     priceLines.push(`- Yekun məbləğ: ${money(grandTotal)}`);
     priceLines.push(`- Beh (50%): ${money(deposit)}`);
     priceLines.push(`- Qalıq: ${money(remaining)}`);
@@ -434,7 +434,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       '',
       '═════ ÇATDIRILMA ═════',
       `- Metod: ${deliveryLabel}${isExpressDelivery && delivery !== 'post' ? ' — TƏCİLİ (48 saat ərzində)' : ''}`,
-      ...(isExpressDelivery && delivery !== 'post' ? ['- Təcili çatdırılma haqqı: 9,90 ₼', '- Müddət sifariş Ravio tərəfindən təsdiqləndikdən sonra hesablanır; eyni gün çatdırılma mümkün ola bilər, lakin sabaha zəmanət verilmir.'] : []),
+      ...(isExpressDelivery && delivery !== 'post' ? ['- Təcili çatdırılma haqqı: 9,90 ₼'] : []),
       `- Müştəri: ${custName}`,
       `- Əlaqə: ${phone}`,
       `- ${delivery === 'metro' ? 'Metro' : 'Ünvan'}: ${deliveryPlace}`,
@@ -784,13 +784,13 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     <input type="checkbox" checked={isExpressDelivery} onChange={(event) => { setIsExpressDelivery(event.target.checked); if (delivery === 'metro') { setMetroDate(''); setMetroTime(''); } }} style={{ marginTop: 3, accentColor: C.orange }} />
                     <span style={{ display: 'block', minWidth: 0 }}>
                       <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ {t('cartDrawer.expressDelivery')}</strong>
-                      <span style={{ display: 'block', fontSize: 12, color: C.gray, lineHeight: 1.5, marginTop: 3 }}>{t('cartDrawer.expressDeliveryDesc')}</span>
+                      
                     </span>
                   </label>
                 )}
                 <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <span>✓</span>
-                  <span>{isExpressDelivery ? t('cartDrawer.expressDeliverySelectedNote') : t('cartDrawer.freeDeliveryNote')}</span>
+                  <span>{!isExpressDelivery ? t('cartDrawer.freeDeliveryNote') : null}</span>
                 </div>
               </Section>
 
@@ -960,7 +960,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
 
                   {deliveryFee > 0 && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13 }}>
-                      <span style={{ color: C.gray }}>Təcili çatdırılma (48 saat ərzində)</span>
+                      <span style={{ color: C.gray }}>Təcili çatdırılma</span>
                       <span>{money(deliveryFee)}</span>
                     </div>
                   )}
@@ -1060,11 +1060,15 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
                   : 'Sifariş poçt və ya Expargo ilə göndərilir. Poçtla göndəriş adətən poçta təhvil verildikdən sonra 48 saat ərzində çatır; izləmə kodu təqdim edilir və bağlamanı poçt şöbəsindən götürməyiniz xahiş olunur.'}
             </p>
-            <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
-              {isExpressDelivery && delivery !== 'post'
-                ? 'Standart çatdırılma ödənişsizdir. Təcili çatdırılma üçün əlavə 9,90 ₼ hesablanır.'
-                : 'Bütün çatdırılmalar ödənişsizdir.'}
-            </p>
+            {isExpressDelivery && delivery !== 'post' ? (
+              <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
+                Sifariş verildikdən sonra məhsul 48 saat ərzində təhvil verilir. Rayonlara çatdırılma bu xidmətə aid deyil.
+              </p>
+            ) : (
+              <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
+                Bütün çatdırılmalar ödənişsizdir.
+              </p>
+            )}
 
             <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
             <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
