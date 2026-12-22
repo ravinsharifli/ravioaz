@@ -271,7 +271,7 @@
     "postDesc": "📮 Bütün rayonlara Azərpoçt və ya Expargo kargo şirkəti ilə göndərilir. 48 saat ərzində ünvana çatdırılır.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
-    "streetAddressPlaceholder": "Məhəllə, küçə, bina nömrəsi",
+    "streetAddressPlaceholder": "Küçə, bina və mənzil nömrəsi",
     "earliestDate": "Ən erkən çatdırılma tarixi: {{date}}",
     "earliestDateHint": "Ən erkən tarix: {{date}}",
     "saleDiscount": "− Satış endirimi",
