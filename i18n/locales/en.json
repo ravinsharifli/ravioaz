@@ -286,11 +286,8 @@
     "priceUpdated": "The product price has changed. Please review the updated cart total.",
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
     "expressDelivery": "Express delivery",
-    "courierArea": "City / district (required)",
-    "courierAreaPlaceholder": "Baku city, Surakhani district",
-    "courierSettlement": "Settlement / village (optional)",
-    "courierSettlementPlaceholder": "Garachukhur settlement",
-    "courierAreaHint": "Enter the city and district. Add the settlement or village if applicable. There is no fixed area list; the address will be confirmed with the order."
+    "courierArea": "City / district / settlement",
+    "courierAreaPlaceholder": "Baku city, Surakhani district, Garachukhur settlement"
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
