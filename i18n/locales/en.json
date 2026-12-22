@@ -271,7 +271,7 @@
     "postDesc": "📮 Delivery to all regions is available via Azərpoçt or Expargo. Orders are delivered to the address within 48 hours.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
-    "streetAddressPlaceholder": "Neighborhood, street, building number",
+    "streetAddressPlaceholder": "Street, building and apartment number",
     "earliestDate": "Earliest delivery date: {{date}}",
     "earliestDateHint": "Earliest date: {{date}}",
     "saleDiscount": "− Sale discount",
@@ -285,7 +285,10 @@
     "customerNewLabel": "New customer (−10%)",
     "priceUpdated": "The product price has changed. Please review the updated cart total.",
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
-    "expressDelivery": "Express delivery"
+    "expressDelivery": "Express delivery",
+    "courierArea": "Area / district",
+    "selectCourierArea": "Select area",
+    "courierAreaHint": "Courier delivery is available only in the main districts of Baku, Khirdalan, Masazir and Sumgait. Choose post/Expargo delivery for other cities and regions."
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
