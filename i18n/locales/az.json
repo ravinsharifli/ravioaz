@@ -267,7 +267,7 @@
     "courierNote": "Bakı və ətrafı",
     "metroNote": "İstənilən stansiya",
     "postNote": "Bütün Azərbaycan",
-    "courierDesc": "🛵 Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer çatdırılması.",
+    "courierDesc": "🛵 Bakı şəhərinin bütün rayonları və yaxın ətraf ərazilərə kuryer çatdırılması.",
     "postDesc": "📮 Bütün rayonlara Azərpoçt və ya Expargo kargo şirkəti ilə göndərilir. 48 saat ərzində ünvana çatdırılır.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
@@ -286,9 +286,9 @@
     "priceUpdated": "Məhsulun qiyməti yeniləndi. Səbətdəki yeni məbləği yoxlayın.",
     "itemUnavailable": "Bu məhsul və ya seçilmiş variant artıq mövcud deyil. Sifarişi davam etdirmək üçün məhsulu silin.",
     "expressDelivery": "Təcili çatdırılma",
-    "courierArea": "Ərazi / rayon",
-    "selectCourierArea": "Ərazi seçin",
-    "courierAreaHint": "Kuryer çatdırılması yalnız Bakı şəhərinin əsas rayonları, Xırdalan, Masazır və Sumqayıt üçün mümkündür. Digər şəhər və rayonlara poçt/Expargo ilə göndəriş seçin."
+    "courierArea": "Şəhər / rayon / qəsəbə",
+    "courierAreaPlaceholder": "Bakı şəhəri, Suraxanı rayonu, Qaraçuxur qəsəbəsi",
+    "courierAreaHint": "Şəhər və rayonu mütləq qeyd edin. Qəsəbə varsa, onu da yazın. Çatdırılma ünvanını sifariş təsdiqində dəqiqləşdirəcəyik."
   },
   "productPage": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
