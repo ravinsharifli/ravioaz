@@ -781,14 +781,14 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, marginTop: 10, border: `1px solid ${isExpressDelivery ? C.orange : C.border}`, borderRadius: 10, cursor: 'pointer', background: isExpressDelivery ? '#FFF7ED' : C.white }}>
                     <input type="checkbox" checked={isExpressDelivery} onChange={(event) => setIsExpressDelivery(event.target.checked)} style={{ marginTop: 3, accentColor: C.orange }} />
                     <span style={{ display: 'block', minWidth: 0 }}>
-                      <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ Təcili çatdırılma — 9,90 ₼</strong>
-                      <span style={{ display: 'block', fontSize: 12, color: C.gray, lineHeight: 1.5, marginTop: 3 }}>Sifariş Ravio tərəfindən təsdiqləndikdən sonra 48 saat ərzində çatdırılır. Eyni gün çatdırılma mümkün ola bilər; gec saatlarda təsdiqlənən sifarişlər üçün sabah çatdırılma zəmanəti yoxdur.</span>
+                      <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ {t('cartDrawer.expressDelivery')}</strong>
+                      <span style={{ display: 'block', fontSize: 12, color: C.gray, lineHeight: 1.5, marginTop: 3 }}>{t('cartDrawer.expressDeliveryDesc')}</span>
                     </span>
                   </label>
                 )}
                 <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <span>✓</span>
-                  <span>{t('cartDrawer.freeDeliveryNote')}</span>
+                  <span>{isExpressDelivery ? t('cartDrawer.expressDeliverySelectedNote') : t('cartDrawer.freeDeliveryNote')}</span>
                 </div>
               </Section>
 
