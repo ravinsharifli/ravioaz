@@ -56,10 +56,10 @@ const ORDER_YEARS = Array.from({ length: 3 }, (_, i) => String(new Date().getFul
 const currentYear = new Date().getFullYear();
 const BIRTH_YEARS = Array.from({ length: currentYear - 1969 }, (_, i) => String(1970 + i)).reverse();
 
-function getMinDeliveryDate(): Date {
+function getMinDeliveryDate(days = 3): Date {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 3);
+  d.setDate(d.getDate() + days);
   return d;
 }
 
@@ -268,6 +268,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const [bdYear, setBdYear] = useState('');
 
   const [delivery, setDelivery] = useState<'kuryer' | 'metro' | 'post'>('kuryer');
+  const [isExpressDelivery, setIsExpressDelivery] = useState(false);
   const [address, setAddress] = useState('');
   const [kurDay, setKurDay] = useState('');
   const [kurMonth, setKurMonth] = useState('');
@@ -294,8 +295,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     : selectedMetroSchedule?.timeSlots ?? [];
 
   const baseTotal = items.reduce((sum, item) => sum + getItemSubtotal(item), 0);
-  const deliveryFee = 0;
-  const grandTotal = baseTotal;
+  const deliveryFee = isExpressDelivery && delivery === 'kuryer' ? 9.9 : 0;
+  const grandTotal = baseTotal + deliveryFee;
   const deposit = Math.ceil(grandTotal * 0.5);
   const remaining = grandTotal - deposit;
 
@@ -326,7 +327,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const deliveryTime = delivery === 'metro' ? metroTime : 'Gün ərzində';
   const deliveryPlace = delivery === 'metro' ? metro : address;
 
-  const minDeliveryDate = getMinDeliveryDate();
+  const minDeliveryDate = getMinDeliveryDate(isExpressDelivery ? 1 : 3);
   const minDateDisplay = azDateStr(minDeliveryDate);
   const selectedDeliveryDate: Date | null = (() => {
     if (delivery === 'metro' || !kurDay || !kurMonth || !kurYear) return null;
@@ -419,6 +420,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     if (totalBulkDiscount > 0) priceLines.push(`- Toplu endirim: −${money(totalBulkDiscount)}`);
     if (totalCustomerDiscount > 0) priceLines.push(`- Müştəri endirimi${customerTypeLabel ? ` (${customerTypeLabel})` : ''}: −${money(totalCustomerDiscount)}`);
     if (totalCouponDiscount > 0) priceLines.push(`- Kupon endirimi${couponCodeLabel ? ` (${couponCodeLabel})` : ''}: −${money(totalCouponDiscount)}`);
+    if (deliveryFee > 0) priceLines.push(`- Təcili çatdırılma (48 saat ərzində): ${money(deliveryFee)}`);
     priceLines.push(`- Yekun məbləğ: ${money(grandTotal)}`);
     priceLines.push(`- Beh (50%): ${money(deposit)}`);
     priceLines.push(`- Qalıq: ${money(remaining)}`);
@@ -429,7 +431,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       producerItemsText,
       '',
       '═════ ÇATDIRILMA ═════',
-      `- Metod: ${deliveryLabel}`,
+      `- Metod: ${deliveryLabel}${isExpressDelivery ? ' — TƏCİLİ (48 saat ərzində)' : ''}`,
+      ...(isExpressDelivery ? ['- Təcili çatdırılma haqqı: 9,90 ₼', '- Müddət sifariş Ravio tərəfindən təsdiqləndikdən sonra hesablanır; eyni gün çatdırılma mümkün ola bilər, lakin sabaha zəmanət verilmir.'] : []),
       `- Müştəri: ${custName}`,
       `- Əlaqə: ${phone}`,
       `- ${delivery === 'metro' ? 'Metro' : 'Ünvan'}: ${deliveryPlace}`,
@@ -758,7 +761,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     return (
                       <button
                         key={opt.id}
-                        onClick={() => setDelivery(opt.id)}
+                        onClick={() => { setDelivery(opt.id); if (opt.id !== 'kuryer') setIsExpressDelivery(false); }}
                         style={{
                           flex: 1, padding: '10px 6px', borderRadius: 10,
                           border: active ? 'none' : `1px solid ${C.border}`,
@@ -774,9 +777,18 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     );
                   })}
                 </div>
+                {delivery === 'kuryer' && (
+                  <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, marginTop: 10, border: `1px solid ${isExpressDelivery ? C.orange : C.border}`, borderRadius: 10, cursor: 'pointer', background: isExpressDelivery ? '#FFF7ED' : C.white }}>
+                    <input type="checkbox" checked={isExpressDelivery} onChange={(event) => setIsExpressDelivery(event.target.checked)} style={{ marginTop: 3, accentColor: C.orange }} />
+                    <span style={{ display: 'block', minWidth: 0 }}>
+                      <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ {t('cartDrawer.expressDelivery')}</strong>
+                      <span style={{ display: 'block', fontSize: 12, color: C.gray, lineHeight: 1.5, marginTop: 3 }}>{t('cartDrawer.expressDeliveryDesc')}</span>
+                    </span>
+                  </label>
+                )}
                 <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <span>✓</span>
-                  <span>{t('cartDrawer.freeDeliveryNote')}</span>
+                  <span>{isExpressDelivery ? t('cartDrawer.expressDeliverySelectedNote') : t('cartDrawer.freeDeliveryNote')}</span>
                 </div>
               </Section>
 
@@ -803,7 +815,10 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   />
                   <Label>{t('cartDrawer.deliveryDay')}</Label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1.1fr)', gap: 6 }}>
-                    <Select value={kurDay} onChange={setKurDay} options={DAYS_LIST} placeholder={t('cartDrawer.day')} />
+                    <Select value={kurDay} onChange={setKurDay} options={DAYS_LIST.filter((day) => {
+                      const candidate = new Date(Number(kurYear), MONTHS_AZ.indexOf(kurMonth || MONTHS_AZ[new Date().getMonth()]), Number(day));
+                      return candidate >= minDeliveryDate;
+                    })} placeholder={t('cartDrawer.day')} />
                     <Select value={kurMonth} onChange={setKurMonth} options={MONTHS_AZ} getLabel={monthLabel} placeholder={t('cartDrawer.month')} />
                     <Select value={kurYear} onChange={setKurYear} options={ORDER_YEARS} placeholder={t('cartDrawer.year')} />
                   </div>
@@ -943,7 +958,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
 
                   {deliveryFee > 0 && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13 }}>
-                      <span style={{ color: C.gray }}>{t('cartDrawer.delivery')}</span>
+                      <span style={{ color: C.gray }}>Təcili çatdırılma (48 saat ərzində)</span>
                       <span>{money(deliveryFee)}</span>
                     </div>
                   )}
