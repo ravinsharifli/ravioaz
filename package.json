@@ -42,13 +42,11 @@
     "nanoid@3": "3.3.20",
     "nanoid@5": "5.1.16",
     "ws": "8.23.0",
-    "@vercel/frameworks": {
-      "js-yaml": "3.15.2",
-      "smol-toml": "1.9.1"
-    },
     "@oclif/core": {
       "minimatch": "11.0.8"
-    }
+    },
+    "js-yaml": "3.15.2",
+    "smol-toml": "1.9.1"
   },
   "engines": {
     "node": ">=22.21"
