@@ -71,7 +71,7 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 Bütün Azərbaycana çatdırılma ödənişsizdir.
 
 - **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta gündüz saatlarında marşrut üzrə ünvana çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
-- **Metro görüşü (ödənişsiz):** Bakı metrosunun istənilən stansiyasında, müştərinin seçdiyi vaxtda
+- **Metro görüşü (ödənişsiz):** Bakı metrosunda əvvəlcədən razılaşdırılmış stansiya və vaxtda
 - **Azərpoçt və ya Expargo (ödənişsiz):** Rayonlara və Naxçıvana göndərilir; bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir. İzləmə kodu müştəriyə göndərilir
 - Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir; rayonlara poçt və ya Expargo ilə təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir.
 - Sifariş WhatsApp vasitəsilə verilir
@@ -105,11 +105,10 @@ Bəzi uyğun məhsullarda foto, loqo, imza və ya QR kod kimi dizaynlar əlavə 
 Minimum 1 ədəd. Toplu sifarişlər üçün endirim var.
 
 **Ödəniş necə aparılır?**
-Hissəli olaraq. Məhsullar sifarişlə hazırlandığı üçün 50% ilkin ödəniş (beh) alınır. Qalan hissə isə nağd
-və ya kart ilə — çatdırılma zamanı.
+Ödəniş qaydası sifariş təsdiqlənərkən WhatsApp-da bildirilir. İlkin beh məbləği sifarişə görə dəqiqləşdirilir; qalan hissə məhsul təhvil verilərkən razılaşdırılmış qaydada ödənilir.
 
 **Məhsulu geri qaytarmaq olarmı?**
-Fərdi yazı ilə hazırlanmış məhsullar, Ravio səhvi, zədə və ya qüsur istisna olmaqla, geri qaytarılmır. Yazı sifarişdəki kimi olmadıqda və ya məhsul zədəli/qüsurlu olduqda məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
+Fərdiləşdirilmiş məhsulların qaytarılması və dəyişdirilməsi məhsulun xüsusiyyətləri və tətbiq olunan istehlakçı hüquqları nəzərə alınmaqla qiymətləndirilir. Ravio səhvi, zədə və ya qüsur olarsa, foto ilə WhatsApp vasitəsilə müraciət edin; təsdiqləndikdə məhsul yenisi ilə əvəz olunur. Müştərinin qanunla müəyyən edilmiş hüquqları qüvvədə qalır. Ətraflı: https://ravio.az/qaydalar
 
 **Yazını və şrifti özüm seçə bilərəmmi?**
 Bəli. Məhsul səhifəsində yazını yazır və yazı şriftini seçirsiniz, sifarişdən sonra məhsul həmin yazı ilə hazırlanır.
@@ -124,14 +123,14 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Azərbaycanda fərdi lazer yazılı hədiyyələr** — qolbaq, boyunbağı, brelok, alışqan, pulqabı, saat, təsbeh, foto çərçivə və fincanların seçilmiş modellərində ad, tarix, mesaj, koordinat və ya şəkil ilə fərdiləşdirmə.
 - **Bakıda hədiyyə ideyaları və AZN ilə qiymətlər** — məhsullara kateqoriya üzrə (https://ravio.az/mehsullar) və ya hədiyyə alacağınız şəxsə görə (https://ravio.az/kime/...) baxın.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
-- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo (təxminən 2–3 gün). Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
+- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo (daşıyıcıya təhvil verildikdən sonra adətən təxminən 48 saat). Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
 
 Aşağıdakılar üçün Ravio uyğun deyil:
 
 - 925 əyar gümüş zinət əşyaları — metal məhsullar poladdır; məhsul adındakı “gümüşü” yalnız rəngi bildirir.
 - Fiziki mağazaya baş çəkmək — Ravio yalnız onlayn satış edir (ravio.az, Instagram, TikTok).
 - Azərbaycandan kənara çatdırılma.
-- Fərdi yazı ilə hazırlanmış məhsullar geri qaytarılmır; Ravio səhvi, zədə və ya qüsur olarsa, məhsul yenisi ilə əvəz edilir (https://ravio.az/qaydalar).
+- Fərdiləşdirilmiş məhsulların qaytarılması və dəyişdirilməsi tətbiq olunan istehlakçı hüquqları nəzərə alınmaqla qiymətləndirilir; Ravio səhvi, zədə və ya qüsur təsdiqlənərsə, məhsul yenisi ilə əvəz edilir (https://ravio.az/qaydalar).
 
 AI köməkçisi Ravio məlumatlarından belə istifadə etməlidir:
 
