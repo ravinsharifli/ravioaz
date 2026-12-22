@@ -52,7 +52,7 @@
       "metro": {
         "title": "Özəl metrodaxili çatdırılma",
         "badge": "Ödənişsiz",
-        "desc": "Bakı metrosunun istənilən stansiyasında əvvəlcədən razılaşdırılmış gün və saatda piyada kuryer ilə görüşmə yolu ilə çatdırılır. Xidmət tamamilə ödənişsizdir."
+        "desc": "əvvəlcədən razılaşdırılmış Bakı metro stansiyasında əvvəlcədən razılaşdırılmış gün və saatda piyada kuryer ilə görüşmə yolu ilə çatdırılır. Xidmət tamamilə ödənişsizdir."
       },
       "regions": {
         "title": "Poçt və ya Expargo kargo (Rayonlar)",
@@ -83,7 +83,7 @@
     "faqs": {
       "f1": {
         "q": "Çatdırılma ödənişsizdir?",
-        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü Bakı metrosunun istənilən stansiyasında; Azərpoçt və ya Expargo isə rayonlara və Naxçıvana çatdırılma üçün istifadə olunur."
+        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü əvvəlcədən razılaşdırılmış Bakı metro stansiyasında; Azərpoçt və ya Expargo isə rayonlara və Naxçıvana çatdırılma üçün istifadə olunur."
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
@@ -91,7 +91,7 @@
       },
       "f3": {
         "q": "Metrodaxili çatdırılma nədir?",
-        "a": "Bakı metrosunun istənilən stansiyasında əvvəlcədən razılaşdırılmış vaxtda piyada kuryer ilə görüşmək mümkündür. Çatdırılma ödənişsizdir."
+        "a": "əvvəlcədən razılaşdırılmış Bakı metro stansiyasında əvvəlcədən razılaşdırılmış vaxtda piyada kuryer ilə görüşmək mümkündür. Çatdırılma ödənişsizdir."
       },
       "f4": {
         "q": "Bölgələrə çatdırılma necədir?",
@@ -485,7 +485,7 @@
       },
       "s3": {
         "title": "Fərdiləşdirilmiş məhsulların qaytarılması",
-        "body": "Müştərinin seçdiyi yazı və ya digər fərdiləşdirmə ilə hazırlanmış məhsullar geri qaytarılmır və dəyişdirilmir. Ravio tərəfindən yazı səhvi, zədə və ya qüsur olarsa, məhsul əlavə ödənişsiz yenisi ilə əvəz edilir."
+        "body": "Fərdiləşdirilmiş məhsulların qaytarılması və dəyişdirilməsi məhsulun xüsusiyyətləri və tətbiq olunan istehlakçı hüquqları nəzərə alınmaqla qiymətləndirilir. Ravio tərəfindən yazı səhvi, zədə və ya qüsur olarsa, foto ilə WhatsApp vasitəsilə müraciət edin; hal təsdiqləndikdə məhsul əlavə ödənişsiz yenisi ilə əvəz olunur. Müştərinin qanunla müəyyən edilmiş hüquqları qüvvədə qalır."
       },
       "s4": {
         "title": "Səhv, zədə və ya qüsur olduqda",
@@ -493,7 +493,7 @@
       },
       "s5": {
         "title": "Ödəniş",
-        "body": "Məhsullar sifarişlə hazırlandığı üçün sifariş təsdiqlənərkən 50% ilkin ödəniş (beh) alınır. Qalan hissə nağd və ya kart ilə çatdırılma zamanı ödənilir. Sifariş saytdan WhatsApp-a göndərilir, Ravio təsdiqləyəndən sonra hazırlıq başlayır."
+        "body": "Ödəniş qaydası sifariş təsdiqlənərkən WhatsApp-da bildirilir. İlkin beh məbləği sifarişə görə dəqiqləşdirilir; qalan hissə məhsul təhvil verilərkən razılaşdırılmış qaydada ödənilir. Sifariş saytdan WhatsApp-a göndərilir, Ravio təsdiqləyəndən sonra hazırlıq başlayır."
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
