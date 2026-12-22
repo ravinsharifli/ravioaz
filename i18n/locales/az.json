@@ -285,7 +285,10 @@
     "customerNewLabel": "Yeni müştəri (−10%)",
     "priceUpdated": "Məhsulun qiyməti yeniləndi. Səbətdəki yeni məbləği yoxlayın.",
     "itemUnavailable": "Bu məhsul və ya seçilmiş variant artıq mövcud deyil. Sifarişi davam etdirmək üçün məhsulu silin.",
-    "expressDelivery": "Təcili çatdırılma"
+    "expressDelivery": "Təcili çatdırılma",
+    "courierArea": "Ərazi / rayon",
+    "selectCourierArea": "Ərazi seçin",
+    "courierAreaHint": "Kuryer çatdırılması yalnız Bakı şəhərinin əsas rayonları, Xırdalan, Masazır və Sumqayıt üçün mümkündür. Digər şəhər və rayonlara poçt/Expargo ilə göndəriş seçin."
   },
   "productPage": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
