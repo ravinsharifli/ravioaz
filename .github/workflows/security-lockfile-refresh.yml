@@ -55,10 +55,10 @@ jobs:
         run: npm test
       - name: TypeScript check
         run: npm run typecheck
-      - name: Build Sanity Studio
-        run: npx sanity build
       - name: Build production website
         run: npm run build
+      - name: Build Sanity Studio
+        run: npx sanity build
       - name: Report full dependency audit
         run: |
           npm audit --json > /tmp/npm-audit-all.json || true
