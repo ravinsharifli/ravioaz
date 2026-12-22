@@ -1,0 +1,42 @@
+name: Security branch lockfile refresh
+
+on:
+  push:
+    branches:
+      - 'security/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: security-lockfile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: "!startsWith(github.event.head_commit.message, 'chore(security): regenerate package lock')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout security branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate package lock without running lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Commit lockfile changes to the same security branch
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore(security): regenerate package lock"
+            git push origin HEAD:${{ github.ref_name }}
+          else
+            echo "package-lock.json is already synchronized."
+          fi
