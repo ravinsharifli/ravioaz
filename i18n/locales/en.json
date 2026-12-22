@@ -267,7 +267,7 @@
     "courierNote": "Baku and surroundings",
     "metroNote": "Any station",
     "postNote": "All of Azerbaijan",
-    "courierDesc": "🛵 Courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait.",
+    "courierDesc": "🛵 Courier delivery across Baku districts and nearby areas.",
     "postDesc": "📮 Delivery to all regions is available via Azərpoçt or Expargo. Orders are delivered to the address within 48 hours.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
@@ -286,9 +286,11 @@
     "priceUpdated": "The product price has changed. Please review the updated cart total.",
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
     "expressDelivery": "Express delivery",
-    "courierArea": "Area / district",
-    "selectCourierArea": "Select area",
-    "courierAreaHint": "Courier delivery is available only in the main districts of Baku, Khirdalan, Masazir and Sumgait. Choose post/Expargo delivery for other cities and regions."
+    "courierArea": "City / district (required)",
+    "courierAreaPlaceholder": "Baku city, Surakhani district",
+    "courierSettlement": "Settlement / village (optional)",
+    "courierSettlementPlaceholder": "Garachukhur settlement",
+    "courierAreaHint": "Enter the city and district. Add the settlement or village if applicable. There is no fixed area list; the address will be confirmed with the order."
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",

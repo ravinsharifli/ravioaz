@@ -53,22 +53,6 @@ const MONTHS_EN = [
 
 const DAYS_LIST = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
 
-// Kuryer zonası: Bakı şəhərinin əsas rayonları və yaxın xidmət əraziləri.
-// Rayon/ərazi dropdown-u sərbəstdaxil edilən uzaq şəhərlərin (məs. Yevlax) seçilməsinin qarşısını alır.
-const COURIER_AREAS = [
-  'Bakı — Binəqədi rayonu',
-  'Bakı — Nərimanov rayonu',
-  'Bakı — Nəsimi rayonu',
-  'Bakı — Nizami rayonu',
-  'Bakı — Səbail rayonu',
-  'Bakı — Sabunçu rayonu',
-  'Bakı — Suraxanı rayonu',
-  'Bakı — Xətai rayonu',
-  'Bakı — Yasamal rayonu',
-  'Xırdalan',
-  'Masazır',
-  'Sumqayıt',
-];
 const ORDER_YEARS = Array.from({ length: 3 }, (_, i) => String(new Date().getFullYear() + i));
 const currentYear = new Date().getFullYear();
 const BIRTH_YEARS = Array.from({ length: currentYear - 1969 }, (_, i) => String(1970 + i)).reverse();
@@ -287,7 +271,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const [delivery, setDelivery] = useState<'kuryer' | 'metro' | 'post'>('kuryer');
   const [isExpressDelivery, setIsExpressDelivery] = useState(false);
   const [address, setAddress] = useState('');
-  const [courierArea, setCourierArea] = useState('');
+  const [courierLocation, setCourierLocation] = useState('');
+  const [courierSettlement, setCourierSettlement] = useState('');
   const [kurDay, setKurDay] = useState('');
   const [kurMonth, setKurMonth] = useState('');
   const [kurYear, setKurYear] = useState(String(new Date().getFullYear()));
@@ -343,7 +328,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     ? (selectedMetroDateObj ? azDateStr(selectedMetroDateObj) : '')
     : `${kurDay} ${kurMonth} ${kurYear}`;
   const deliveryTime = delivery === 'metro' ? metroTime : 'Gün ərzində';
-  const deliveryPlace = delivery === 'metro' ? metro : delivery === 'kuryer' ? `${courierArea}, ${address}` : address;
+  const deliveryPlace = delivery === 'metro' ? metro : delivery === 'kuryer' ? [courierLocation, courierSettlement, address].filter(Boolean).join(', ') : address;
 
   const minDeliveryDate = getMinDeliveryDate(isExpressDelivery ? 1 : 3);
   const minDateDisplay = azDateStr(minDeliveryDate);
@@ -368,7 +353,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     deliveryDateValid &&
     (delivery === 'metro'
       ? metro.trim().length > 0 && metroDate.trim().length > 0 && metroTime.trim().length > 0
-      : address.trim().length > 0 && (delivery !== 'kuryer' || courierArea.trim().length > 0) && kurDay.trim().length > 0 && kurMonth.trim().length > 0 && kurYear.trim().length > 0);
+      : address.trim().length > 0 && (delivery !== 'kuryer' || courierLocation.trim().length > 0) && kurDay.trim().length > 0 && kurMonth.trim().length > 0 && kurYear.trim().length > 0);
 
   function makeOrderNumber(date: Date) {
     return `RV-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}-${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}${String(date.getSeconds()).padStart(2, '0')}`;
@@ -827,13 +812,22 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   {delivery === 'kuryer' && (
                     <>
                       <Label>{t('cartDrawer.courierArea')}</Label>
-                      <Select
-                        value={courierArea}
-                        onChange={setCourierArea}
-                        options={COURIER_AREAS}
-                        placeholder={t('cartDrawer.selectCourierArea')}
+                      <Input
+                        value={courierLocation}
+                        onChange={(event) => setCourierLocation(event.target.value)}
+                        placeholder={t('cartDrawer.courierAreaPlaceholder')}
+                        autoComplete="address-level2"
+                        style={{ marginBottom: 10 }}
                       />
-                      <p style={{ fontSize: 11, color: C.grayLt, margin: '7px 0 12px', lineHeight: 1.5 }}>
+                      <Label>{t('cartDrawer.courierSettlement')}</Label>
+                      <Input
+                        value={courierSettlement}
+                        onChange={(event) => setCourierSettlement(event.target.value)}
+                        placeholder={t('cartDrawer.courierSettlementPlaceholder')}
+                        autoComplete="address-level3"
+                        style={{ marginBottom: 7 }}
+                      />
+                      <p style={{ fontSize: 11, color: C.grayLt, margin: '0 0 12px', lineHeight: 1.5 }}>
                         {t('cartDrawer.courierAreaHint')}
                       </p>
                     </>
