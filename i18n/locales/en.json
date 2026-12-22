@@ -271,7 +271,7 @@
     "postDesc": "📮 Delivery to all regions is available via Azərpoçt or Expargo. Orders are delivered to the address within 48 hours.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
-    "streetAddressPlaceholder": "Neighborhood, street, building number",
+    "streetAddressPlaceholder": "Street, building and apartment number",
     "earliestDate": "Earliest delivery date: {{date}}",
     "earliestDateHint": "Earliest date: {{date}}",
     "saleDiscount": "− Sale discount",
