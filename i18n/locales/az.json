@@ -286,9 +286,11 @@
     "priceUpdated": "Məhsulun qiyməti yeniləndi. Səbətdəki yeni məbləği yoxlayın.",
     "itemUnavailable": "Bu məhsul və ya seçilmiş variant artıq mövcud deyil. Sifarişi davam etdirmək üçün məhsulu silin.",
     "expressDelivery": "Təcili çatdırılma",
-    "courierArea": "Şəhər / rayon / qəsəbə",
-    "courierAreaPlaceholder": "Bakı şəhəri, Suraxanı rayonu, Qaraçuxur qəsəbəsi",
-    "courierAreaHint": "Şəhər və rayonu mütləq qeyd edin. Qəsəbə varsa, onu da yazın. Çatdırılma ünvanını sifariş təsdiqində dəqiqləşdirəcəyik."
+    "courierArea": "Şəhər / rayon (məcburi)",
+    "courierAreaPlaceholder": "Bakı şəhəri, Suraxanı rayonu",
+    "courierSettlement": "Qəsəbə / kənd (varsa)",
+    "courierSettlementPlaceholder": "Qaraçuxur qəsəbəsi",
+    "courierAreaHint": "Şəhər və rayonu mütləq qeyd edin. Qəsəbə və ya kənd varsa, əlavə edin. Ərazi siyahısı ilə məhdudiyyət qoyulmur; ünvan sifariş təsdiqində dəqiqləşdirilir."
   },
   "productPage": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
