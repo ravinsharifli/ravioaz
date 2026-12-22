@@ -47,7 +47,7 @@
       "courier": {
         "title": "Kuryer çatdırılması",
         "badge": "Ödənişsiz",
-        "desc": "Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta gündüz saatlarında marşrut üzrə kuryer çatdırılması təşkil olunur. Dəqiq gün və vaxt sifariş zamanı razılaşdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər."
+        "desc": "Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta kuryer çatdırılması təşkil olunur. Dəqiq gün və vaxt sifariş zamanı razılaşdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər."
       },
       "metro": {
         "title": "Özəl metrodaxili çatdırılma",
@@ -87,7 +87,7 @@
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
-        "a": "Kuryer çatdırılması gündüz saatlarında, əvvəlcədən razılaşdırılmış tarixdə və marşrut üzrə həyata keçirilir. Dəqiq vaxt sifariş zamanı bildirilir. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçirilə bilər."
+        "a": "Kuryer çatdırılması əvvəlcədən razılaşdırılmış tarixdə həyata keçirilir. Dəqiq vaxt sifariş zamanı bildirilir. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçirilə bilər."
       },
       "f3": {
         "q": "Metrodaxili çatdırılma nədir?",
@@ -267,7 +267,7 @@
     "courierNote": "Bakı və ətrafı",
     "metroNote": "İstənilən stansiya",
     "postNote": "Bütün Azərbaycan",
-    "courierDesc": "🛵 Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer çatdırılması. Ödənişsizdir.",
+    "courierDesc": "🛵 Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer çatdırılması.",
     "postDesc": "📮 Rayonlara və Naxçıvana Azərpoçt və ya Expargo ilə göndəriş. Daşıyıcıya təhvil verildikdən sonra adətən təxminən 48 saat. Ödənişsiz.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
@@ -500,7 +500,7 @@
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; rayonlara və Naxçıvana Azərpoçt və ya Expargo. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir və izləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; rayonlara və Naxçıvana Azərpoçt və ya Expargo. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir və izləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",
