@@ -285,9 +285,7 @@
     "customerNewLabel": "Yeni müştəri (−10%)",
     "priceUpdated": "Məhsulun qiyməti yeniləndi. Səbətdəki yeni məbləği yoxlayın.",
     "itemUnavailable": "Bu məhsul və ya seçilmiş variant artıq mövcud deyil. Sifarişi davam etdirmək üçün məhsulu silin.",
-    "expressDelivery": "Təcili çatdırılma — 9,90 ₼",
-    "expressDeliveryDesc": "Kuryer və metro təhvili üçün: sifariş Ravio tərəfindən təsdiqləndikdən sonra 48 saat ərzində çatdırılır. Eyni gün çatdırılma mümkün ola bilər; gec saatlarda təsdiqlənən sifarişlər üçün sabah çatdırılma zəmanəti yoxdur. Poçt göndərişinə aid deyil.",
-    "expressDeliverySelectedNote": "Standart çatdırılma ödənişsizdir. Təcili çatdırılma üçün əlavə 9,90 ₼ hesablanır."
+    "expressDelivery": "Təcili çatdırılma"
   },
   "productPage": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
