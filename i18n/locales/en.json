@@ -285,9 +285,7 @@
     "customerNewLabel": "New customer (−10%)",
     "priceUpdated": "The product price has changed. Please review the updated cart total.",
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
-    "expressDelivery": "Express delivery — 9.90 AZN",
-    "expressDeliveryDesc": "For courier and metro handoff: delivered within 48 hours after Ravio confirms the order. Same-day delivery may be possible; next-day delivery is not guaranteed for orders confirmed late at night. Not available for postal delivery.",
-    "expressDeliverySelectedNote": "Standard delivery is free. Express delivery adds 9.90 AZN."
+    "expressDelivery": "Express delivery"
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
