@@ -779,7 +779,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     );
                   })}
                 </div>
-                {delivery === 'kuryer' && (
+                {delivery !== 'post' && (
                   <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, marginTop: 10, border: `1px solid ${isExpressDelivery ? C.orange : C.border}`, borderRadius: 10, cursor: 'pointer', background: isExpressDelivery ? '#FFF7ED' : C.white }}>
                     <input type="checkbox" checked={isExpressDelivery} onChange={(event) => { setIsExpressDelivery(event.target.checked); if (delivery === 'metro') { setMetroDate(''); setMetroTime(''); } }} style={{ marginTop: 3, accentColor: C.orange }} />
                     <span style={{ display: 'block', minWidth: 0 }}>
