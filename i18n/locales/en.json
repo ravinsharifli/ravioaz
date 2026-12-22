@@ -29,7 +29,7 @@
     "linksTitle": "Links",
     "deliveryTitle": "Delivery",
     "deliveryMetro": "Metro station meetup — Free",
-    "deliveryCity": "Baku & Sumgait (courier) — Free",
+    "deliveryCity": "Baku, nearby settlements, Masazir, Khirdalan & Sumgait (courier) — Free",
     "deliveryRegions": "Regions via post or Expargo cargo — Free",
     "deliverySpeed": "Preparation time is confirmed when ordering",
     "contactTitle": "Contact",
@@ -39,7 +39,7 @@
   },
   "delivery": {
     "seoTitle": "Delivery | Ravio",
-    "seoDesc": "Ravio delivery: free delivery across Azerbaijan. Courier in Baku and Sumgait, post or Expargo cargo to the regions (2–3 days), metro meetup — delivery is completely free.",
+    "seoDesc": "Free delivery across Azerbaijan: courier in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; metro meetup in Baku; Azərpoçt or Expargo to regions and Nakhchivan.",
     "eyebrow": "Delivery",
     "title": "Across Azerbaijan. Free.",
     "intro": "Delivery anywhere in Azerbaijan is completely free. Courier, post or Expargo cargo, metro meetup — it doesn't matter, there's never an extra charge. Because your gift should arrive on time.",
@@ -47,59 +47,59 @@
       "courier": {
         "title": "Courier delivery",
         "badge": "Free",
-        "desc": "Courier delivery to Baku and Sumgait. Preparation and delivery timing is confirmed when ordering."
+        "desc": "Daytime route-based courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait. The day and time are agreed when ordering; if the recipient is unavailable, delivery may move to the next day."
       },
       "metro": {
         "title": "Metro station meetup",
         "badge": "Free",
-        "desc": "Delivered to any Baku metro station — completely free. A dedicated time slot is arranged for you, on the day and hour that suits you."
+        "desc": "Free handoff with a walking courier at any Baku metro station, at a time agreed in advance."
       },
       "regions": {
         "title": "Post or Expargo cargo (Regions)",
         "badge": "Free",
-        "desc": "Sent to any region of Azerbaijan by post or the Expargo cargo company and arrives in about 2–3 days — completely free."
+        "desc": "Sent to regions and Nakhchivan by Azərpoçt or Expargo. Delivery usually takes about 48 hours after handoff to the carrier. A tracking code is shared with the customer; delivery is free."
       }
     },
     "processTitle": "How we prepare your order",
     "steps": {
       "s1": {
         "title": "Order received",
-        "desc": "Confirmed within 24 hours"
+        "desc": "Order details are confirmed on WhatsApp"
       },
       "s2": {
-        "title": "Laser engraving",
-        "desc": "Precise, high-quality work"
+        "title": "Preparation and personalization",
+        "desc": "Laser engraving or other personalization is available on selected models"
       },
       "s3": {
         "title": "Quality check",
-        "desc": "Every item is checked before shipping"
+        "desc": "Each product is checked against the order details"
       },
       "s4": {
         "title": "Delivery",
-        "desc": "Preparation time is confirmed when ordering"
+        "desc": "Dispatched using the agreed delivery method"
       }
     },
     "faqTitle": "Frequently asked questions",
     "faqs": {
       "f1": {
         "q": "Is delivery free?",
-        "a": "Yes, every delivery method is completely free. Courier (Baku and Sumgait), metro station meetup (any station), and post or Expargo cargo to the regions — all free of charge."
+        "a": "Yes, all delivery methods are free. Couriers serve Baku, nearby settlements, Masazir, Khirdalan and Sumgait; metro meetups are available at any Baku metro station; Azərpoçt or Expargo serves the regions and Nakhchivan."
       },
       "f2": {
         "q": "When does the courier deliver?",
-        "a": "The courier delivers your order on your chosen day. The exact time is set based on order sequence for that day. For example, if you choose August 12th, it will be delivered that same day."
+        "a": "Courier delivery operates during daytime on an agreed date and route. The exact time is confirmed when ordering. If the recipient is not available at the address, delivery may move to the next day."
       },
       "f3": {
         "q": "What is a metro station meetup?",
-        "a": "Delivery to any Baku metro station — completely free. A dedicated time slot is arranged for you, on the day and hour that suits you."
+        "a": "A free handoff with a walking courier can be arranged at any Baku metro station at a time agreed in advance."
       },
       "f4": {
         "q": "How does delivery to the regions work?",
-        "a": "Everything outside Baku and Sumgait is shipped by post or the Expargo cargo company. Delivery is completely free and takes about 2–3 days."
+        "a": "Shipments to regions outside the courier route, including Nakhchivan, are sent by Azərpoçt or Expargo. Delivery usually takes about 48 hours after handoff to the carrier. A tracking code is shared; delivery is free."
       },
       "f5": {
         "q": "How long does an order take to prepare?",
-        "a": "Preparation takes 1 business day. On day 2 it's packaged and handed to the courier. Delivery happens on day 3, or on the day you choose. You'll be notified once your order is ready."
+        "a": "Preparation time depends on the selected product and order details. The confirmed timeframe is shared when the order is approved. For regional shipments, the approximate 48-hour delivery period starts after handoff to the carrier."
       },
       "f6": {
         "q": "Can I cancel my order?",
@@ -219,7 +219,7 @@
     "total": "Total"
   },
   "cartDrawer": {
-    "returnNote": "Made to order, so products cannot be returned. If the mistake is ours, we remake it.",
+    "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
     "returnLink": "Terms",
     "ariaLabel": "Shopping cart",
     "back": "Go back",
@@ -267,8 +267,8 @@
     "courierNote": "Baku and surroundings",
     "metroNote": "Any station",
     "postNote": "All of Azerbaijan",
-    "courierDesc": "🛵 Delivered by courier to Baku and Sumgait. Completely free.",
-    "postDesc": "📮 Sent anywhere in Azerbaijan by post or Expargo cargo (2–3 days). Free.",
+    "courierDesc": "🛵 Daytime route-based courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait. Free.",
+    "postDesc": "📮 Azərpoçt or Expargo delivery to regions and Nakhchivan; usually about 48 hours after carrier handoff. Free.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
     "streetAddressPlaceholder": "Neighborhood, street, building number",
@@ -287,7 +287,7 @@
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue."
   },
   "productPage": {
-    "returnNote": "Made to order, so products cannot be returned. If the mistake is ours, we remake it.",
+    "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
     "returnLink": "Terms",
     "prevImage": "Previous image",
     "nextImage": "Next image",
@@ -497,7 +497,7 @@
       },
       "s6": {
         "title": "Delivery and gift",
-        "body": "Delivery across Azerbaijan is free: courier in Baku and Sumgait, post or Expargo cargo to the regions (usually about 48 hours after handoff) and metro meetup. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
+        "body": "Delivery across Azerbaijan is free: daytime route-based courier in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; pre-arranged metro meetups in Baku; Azərpoçt or Expargo to the regions and Nakhchivan. Delivery usually takes about 48 hours after handoff to the carrier, and a tracking code is shared. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
       },
       "s7": {
         "title": "Privacy",
