@@ -4,24 +4,31 @@ on:
   push:
     branches:
       - 'security/**'
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
 
 permissions:
   contents: write
 
 concurrency:
-  group: security-lockfile-${{ github.ref }}
+  group: security-lockfile-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: false
 
 jobs:
   refresh:
-    if: "!startsWith(github.event.head_commit.message, 'chore(security): regenerate package lock')"
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'security/') && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout security branch
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -30,13 +37,29 @@ jobs:
       - name: Regenerate package lock without running lifecycle scripts
         run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Commit lockfile changes to the same security branch
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
         run: |
           if ! git diff --quiet -- package-lock.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add package-lock.json
             git commit -m "chore(security): regenerate package lock"
-            git push origin HEAD:${{ github.ref_name }}
+            git push origin "HEAD:${TARGET_BRANCH}"
           else
             echo "package-lock.json is already synchronized."
           fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit
+      - name: Build Sanity Studio
+        run: npx sanity build
+      - name: Run application tests
+        run: npm test
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Build production website
+        run: npm run build
+      - name: Report full dependency audit
+        run: |
+          npm audit --json > /tmp/npm-audit-all.json || true
+          node --input-type=commonjs -e "const a=require('/tmp/npm-audit-all.json'); console.log('All dependency vulnerability counts:', JSON.stringify(a.metadata?.vulnerabilities||{}));"

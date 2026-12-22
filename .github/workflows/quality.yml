@@ -25,8 +25,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Regenerate lockfile for isolated security branches
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'security/')
+        run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Install normalized locked dependencies
         run: npm ci --no-audit
+      - name: Build Sanity Studio
+        run: npx sanity build
       - name: Run automated tests
         run: npm test
       - name: TypeScript check
