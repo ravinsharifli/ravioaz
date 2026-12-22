@@ -30,12 +30,12 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Install normalized locked dependencies
         run: npm ci --no-audit
-      - name: Build Sanity Studio
-        run: npx sanity build
       - name: Run automated tests
         run: npm test
       - name: TypeScript check
         run: npm run typecheck
+      - name: Build Sanity Studio
+        run: npx sanity build
       - name: Production build
         run: npm run build
       - name: Report production dependency audit
