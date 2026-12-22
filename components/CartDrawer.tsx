@@ -335,7 +335,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     if (mi === -1) return null;
     return new Date(parseInt(kurYear), mi, parseInt(kurDay));
   })();
-  const deliveryDateValid = delivery === 'metro'\n    ? (selectedMetroDateObj !== null && selectedMetroDateObj >= minDeliveryDate)\n    : (selectedDeliveryDate !== null && selectedDeliveryDate >= minDeliveryDate);
+  const deliveryDateValid = delivery === 'metro'
+    ? (selectedMetroDateObj !== null && selectedMetroDateObj >= minDeliveryDate)
+    : (selectedDeliveryDate !== null && selectedDeliveryDate >= minDeliveryDate);
 
   // Yalnız +994XXXXXXXXX (13 simvol) və ya 0XXXXXXXXX (10 rəqəm); boşluq/tire yoxdur
   const phoneValid = /^(\+994\d{9}|0\d{9})$/.test(phone);
@@ -1059,7 +1061,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   : 'Sifariş poçt və ya Expargo ilə göndərilir. Poçtla göndəriş adətən poçta təhvil verildikdən sonra 48 saat ərzində çatır; izləmə kodu təqdim edilir və bağlamanı poçt şöbəsindən götürməyiniz xahiş olunur.'}
             </p>
             <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
-              {isExpressDelivery && delivery !== 'post'\n                ? 'Standart çatdırılma ödənişsizdir. Təcili çatdırılma üçün əlavə 9,90 ₼ hesablanır.'\n                : 'Bütün çatdırılmalar ödənişsizdir.'}
+              {isExpressDelivery && delivery !== 'post'
+                ? 'Standart çatdırılma ödənişsizdir. Təcili çatdırılma üçün əlavə 9,90 ₼ hesablanır.'
+                : 'Bütün çatdırılmalar ödənişsizdir.'}
             </p>
 
             <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
