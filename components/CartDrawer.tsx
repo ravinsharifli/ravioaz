@@ -82,10 +82,10 @@ const WEEKDAY_NAMES_BY_INDEX = ['Bazar', 'Bazar ertəsi', 'Çərşənbə axşam�
 const METRO_DATES_PER_WEEKDAY = 4;
 
 // Verilmiş həftə günü üçün ən yaxın tarixləri qaytarır (minimum tarixdən başlayaraq).
-function getUpcomingDatesForWeekday(weekdayName: string, count: number): Date[] {
+function getUpcomingDatesForWeekday(weekdayName: string, count: number, minDays = 3): Date[] {
   const target = WEEKDAY_INDEX[weekdayName];
   if (target === undefined) return [];
-  const first = getMinDeliveryDate();
+  const first = getMinDeliveryDate(minDays);
   while (first.getDay() !== target) first.setDate(first.getDate() + 1);
   return Array.from({ length: count }, (_, i) => {
     const d = new Date(first);
@@ -283,7 +283,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const selectedStation = stations.find((station) => station.name === metro);
   // Stansiyanın hər aktiv həftə günü üçün real tarixlər, tarix sırası ilə
   const metroDateOptions = (selectedStation?.daySchedules ?? [])
-    .flatMap((day) => getUpcomingDatesForWeekday(day.day, METRO_DATES_PER_WEEKDAY))
+    .flatMap((day) => getUpcomingDatesForWeekday(day.day, METRO_DATES_PER_WEEKDAY, isExpressDelivery ? 1 : 3))
     .sort((a, b) => a.getTime() - b.getTime())
     .map((date) => ({ key: toDateKey(date), label: azDateStr(date), date }));
   const selectedMetroDateObj = metroDate ? fromDateKey(metroDate) : null;
@@ -295,7 +295,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     : selectedMetroSchedule?.timeSlots ?? [];
 
   const baseTotal = items.reduce((sum, item) => sum + getItemSubtotal(item), 0);
-  const deliveryFee = isExpressDelivery && delivery === 'kuryer' ? 9.9 : 0;
+  const deliveryFee = isExpressDelivery && delivery !== 'post' ? 9.9 : 0;
   const grandTotal = baseTotal + deliveryFee;
   const deposit = Math.ceil(grandTotal * 0.5);
   const remaining = grandTotal - deposit;
@@ -335,7 +335,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     if (mi === -1) return null;
     return new Date(parseInt(kurYear), mi, parseInt(kurDay));
   })();
-  const deliveryDateValid = delivery === 'metro' || (selectedDeliveryDate !== null && selectedDeliveryDate >= minDeliveryDate);
+  const deliveryDateValid = delivery === 'metro'
+    ? (selectedMetroDateObj !== null && selectedMetroDateObj >= minDeliveryDate)
+    : (selectedDeliveryDate !== null && selectedDeliveryDate >= minDeliveryDate);
 
   // Yalnız +994XXXXXXXXX (13 simvol) və ya 0XXXXXXXXX (10 rəqəm); boşluq/tire yoxdur
   const phoneValid = /^(\+994\d{9}|0\d{9})$/.test(phone);
@@ -431,8 +433,8 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       producerItemsText,
       '',
       '═════ ÇATDIRILMA ═════',
-      `- Metod: ${deliveryLabel}${isExpressDelivery ? ' — TƏCİLİ (48 saat ərzində)' : ''}`,
-      ...(isExpressDelivery ? ['- Təcili çatdırılma haqqı: 9,90 ₼', '- Müddət sifariş Ravio tərəfindən təsdiqləndikdən sonra hesablanır; eyni gün çatdırılma mümkün ola bilər, lakin sabaha zəmanət verilmir.'] : []),
+      `- Metod: ${deliveryLabel}${isExpressDelivery && delivery !== 'post' ? ' — TƏCİLİ (48 saat ərzində)' : ''}`,
+      ...(isExpressDelivery && delivery !== 'post' ? ['- Təcili çatdırılma haqqı: 9,90 ₼', '- Müddət sifariş Ravio tərəfindən təsdiqləndikdən sonra hesablanır; eyni gün çatdırılma mümkün ola bilər, lakin sabaha zəmanət verilmir.'] : []),
       `- Müştəri: ${custName}`,
       `- Əlaqə: ${phone}`,
       `- ${delivery === 'metro' ? 'Metro' : 'Ünvan'}: ${deliveryPlace}`,
@@ -761,7 +763,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     return (
                       <button
                         key={opt.id}
-                        onClick={() => { setDelivery(opt.id); if (opt.id !== 'kuryer') setIsExpressDelivery(false); }}
+                        onClick={() => { setDelivery(opt.id); if (opt.id === 'post') setIsExpressDelivery(false); if (opt.id === 'metro') { setMetroDate(''); setMetroTime(''); } }}
                         style={{
                           flex: 1, padding: '10px 6px', borderRadius: 10,
                           border: active ? 'none' : `1px solid ${C.border}`,
@@ -777,9 +779,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     );
                   })}
                 </div>
-                {delivery === 'kuryer' && (
+                {delivery !== 'post' && (
                   <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, marginTop: 10, border: `1px solid ${isExpressDelivery ? C.orange : C.border}`, borderRadius: 10, cursor: 'pointer', background: isExpressDelivery ? '#FFF7ED' : C.white }}>
-                    <input type="checkbox" checked={isExpressDelivery} onChange={(event) => setIsExpressDelivery(event.target.checked)} style={{ marginTop: 3, accentColor: C.orange }} />
+                    <input type="checkbox" checked={isExpressDelivery} onChange={(event) => { setIsExpressDelivery(event.target.checked); if (delivery === 'metro') { setMetroDate(''); setMetroTime(''); } }} style={{ marginTop: 3, accentColor: C.orange }} />
                     <span style={{ display: 'block', minWidth: 0 }}>
                       <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ {t('cartDrawer.expressDelivery')}</strong>
                       <span style={{ display: 'block', fontSize: 12, color: C.gray, lineHeight: 1.5, marginTop: 3 }}>{t('cartDrawer.expressDeliveryDesc')}</span>
@@ -1059,7 +1061,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   : 'Sifariş poçt və ya Expargo ilə göndərilir. Poçtla göndəriş adətən poçta təhvil verildikdən sonra 48 saat ərzində çatır; izləmə kodu təqdim edilir və bağlamanı poçt şöbəsindən götürməyiniz xahiş olunur.'}
             </p>
             <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
-              Bütün çatdırılmalar ödənişsizdir.
+              {isExpressDelivery && delivery !== 'post'
+                ? 'Standart çatdırılma ödənişsizdir. Təcili çatdırılma üçün əlavə 9,90 ₼ hesablanır.'
+                : 'Bütün çatdırılmalar ödənişsizdir.'}
             </p>
 
             <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
