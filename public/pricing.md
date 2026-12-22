@@ -24,11 +24,11 @@ Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesabla
 
 ## Çatdırılma
 
-Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
+Bütün Azərbaycana çatdırılma Ravio tərəfindən ödənişsiz təklif olunur.
 
-- Kuryer (Bakı və Sumqayıt): ödənişsiz
-- Metro görüşü (istənilən Bakı metro stansiyası): ödənişsiz
-- Poçt və ya Expargo kargo (Azərbaycanın bütün rayonları, təxminən 2–3 gün): ödənişsiz
+- Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
+- Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.
+- Rayonlara, o cümlədən Naxçıvana: Azərpoçt və ya Expargo ilə; daşıyıcıya təhvil verildikdən sonra adətən təxminən 48 saat. İzləmə kodu müştəriyə göndərilir.
 - Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
@@ -41,7 +41,9 @@ Bütün çatdırılma növləri ödənişsizdir, Bütün Azərbaycana.
 
 - Hər məhsulla kiçik ətir hədiyyə edilir
 - Hədiyyə qutusu və ya 3–4 məhsul sifarişində 20–30 ml ətir də hədiyyə olunur
-- Fərdi yazı ilə hazırlanmış məhsullar, Ravio səhvi, zədə və ya qüsur istisna olmaqla, geri qaytarılmır. Belə hal olduqda məhsul yenisi ilə əvəz edilir. Ətraflı: https://ravio.az/qaydalar
+- Fərdiləşdirilmiş məhsulların qaytarılması və dəyişdirilməsi məhsulun xüsusiyyətləri və tətbiq olunan istehlakçı hüquqları nəzərə alınmaqla qiymətləndirilir.
+- Ravio tərəfindən yazı səhvi, zədə və ya qüsur olarsa, WhatsApp vasitəsilə müraciət edin; hal təsdiqləndikdə məhsul əlavə ödənişsiz yenisi ilə əvəz olunur. Müştərinin qanunla müəyyən edilmiş hüquqları qüvvədə qalır.
+- Ətraflı: https://ravio.az/qaydalar
 - Aylıq gəlirin 5%-i küçə heyvanlarına yönəldilir
 
 ## Əlaqə
