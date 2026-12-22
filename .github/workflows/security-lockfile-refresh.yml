@@ -51,12 +51,12 @@ jobs:
           fi
       - name: Install exact locked dependencies
         run: npm ci --no-audit
-      - name: Build Sanity Studio
-        run: npx sanity build
       - name: Run application tests
         run: npm test
       - name: TypeScript check
         run: npm run typecheck
+      - name: Build Sanity Studio
+        run: npx sanity build
       - name: Build production website
         run: npm run build
       - name: Report full dependency audit
