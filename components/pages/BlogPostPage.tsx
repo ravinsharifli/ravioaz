@@ -11,6 +11,29 @@ import { toWebP } from '../../lib/image';
 import { getLangFromPath, withLangPrefix } from '../../i18n/useLocalizedNav';
 import { SITE_URL, OG_IMAGE } from '../../constants/seo';
 
+const relatedLinksBySlug: Record<string, { path: string; az: string; en: string }[]> = {
+  'ad-gunune-ne-hediyye-almaq-olar': [
+    { path: '/mehsullar/saatlar', az: 'Saatlar', en: 'Watches' },
+    { path: '/mehsullar/qolbaqlar', az: 'Qolbaqlar', en: 'Bracelets' },
+    { path: '/mehsullar/dest-hediyyeler', az: 'Hədiyyə dəstləri', en: 'Gift sets' },
+  ],
+  'qolbaga-ne-yazdirmaq-olar': [
+    { path: '/mehsullar/qolbaqlar', az: 'Qolbaqlar', en: 'Bracelets' },
+    { path: '/mehsullar/boyunbagilar', az: 'Boyunbağılar', en: 'Necklaces' },
+    { path: '/mehsullar/tesbehler', az: 'Təsbehlər', en: 'Prayer beads' },
+  ],
+  'sevgiliye-ne-hediyye-almaq-olar': [
+    { path: '/mehsullar/qolbaqlar', az: 'Cüt qolbaqlar', en: 'Couple bracelets' },
+    { path: '/mehsullar/boyunbagilar', az: 'Boyunbağılar', en: 'Necklaces' },
+    { path: '/mehsullar/dest-hediyyeler', az: 'Hədiyyə dəstləri', en: 'Gift sets' },
+  ],
+  'telebeler-ucun-hediyye-metro-catdirilma': [
+    { path: '/mehsullar/breloklar', az: 'Breloklar', en: 'Keychains' },
+    { path: '/mehsullar/qolbaqlar', az: 'Qolbaqlar', en: 'Bracelets' },
+    { path: '/mehsullar/diger-hediyyeler', az: 'Digər hədiyyələr', en: 'Other gifts' },
+  ],
+};
+
 const portableTextComponents: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
@@ -162,6 +185,7 @@ export default function BlogPostPage() {
   // EN nüsxə AZ yazının dublikatıdır (canonical AZ-ə baxır) — yalnız o indekslənmir.
   // AZ yazılar MÜTLƏQ indekslənməlidir (əvvəl noindex bütün yazılara şərtsiz qoyulmuşdu).
   const noindexThisCopy = lang === 'en';
+  const relatedLinks = relatedLinksBySlug[post.slug] || [];
 
   return (
     <>
@@ -209,6 +233,39 @@ export default function BlogPostPage() {
         <div>
           <PortableText value={body} components={portableTextComponents} />
         </div>
+
+        {relatedLinks.length > 0 && (
+          <section
+            aria-label={lang === 'en' ? 'Related gift categories' : 'Əlaqəli hədiyyə kateqoriyaları'}
+            style={{ borderTop: '1px solid #EDEBE7', marginTop: 36, paddingTop: 24 }}
+          >
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: C.black, fontFamily: F.sans, margin: '0 0 14px' }}>
+              {lang === 'en' ? 'Explore related gift categories' : 'Uyğun hədiyyələrə baxın'}
+            </h2>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', margin: 0, padding: 0 }}>
+              {relatedLinks.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={withLangPrefix(item.path, lang)}
+                    style={{
+                      display: 'inline-block',
+                      padding: '9px 13px',
+                      border: '1px solid #EDEBE7',
+                      borderRadius: 9,
+                      color: C.primary,
+                      fontSize: 14,
+                      fontWeight: 700,
+                      fontFamily: F.sans,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {lang === 'en' ? item.en : item.az}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </>
   );

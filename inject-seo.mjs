@@ -88,8 +88,40 @@ function portableTextFlowHtml(blocks = []) {
   return html;
 }
 
+const BLOG_RELATED_LINKS = {
+  'ad-gunune-ne-hediyye-almaq-olar': [
+    { href: '/mehsullar/saatlar', label: 'Saatlar' },
+    { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
+    { href: '/mehsullar/dest-hediyyeler', label: 'Hədiyyə dəstləri' },
+  ],
+  'qolbaga-ne-yazdirmaq-olar': [
+    { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
+    { href: '/mehsullar/boyunbagilar', label: 'Boyunbağılar' },
+    { href: '/mehsullar/tesbehler', label: 'Təsbehlər' },
+  ],
+  'sevgiliye-ne-hediyye-almaq-olar': [
+    { href: '/mehsullar/qolbaqlar', label: 'Cüt qolbaqlar' },
+    { href: '/mehsullar/boyunbagilar', label: 'Boyunbağılar' },
+    { href: '/mehsullar/dest-hediyyeler', label: 'Hədiyyə dəstləri' },
+  ],
+  'telebeler-ucun-hediyye-metro-catdirilma': [
+    { href: '/mehsullar/breloklar', label: 'Breloklar' },
+    { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
+    { href: '/mehsullar/diger-hediyyeler', label: 'Digər hədiyyələr' },
+  ],
+};
+
 function blogPostFlowShellHtml(post) {
   const date = blogDateLabel(post.publishedAt, 'az');
+  const relatedLinks = BLOG_RELATED_LINKS[post.slug] || [];
+  const relatedHtml = relatedLinks.length
+    ? `<nav aria-label="Əlaqəli hədiyyə kateqoriyaları" style="border-top:1px solid #EDEBE7;margin-top:36px;padding-top:24px">
+        <h2 style="font-size:20px;font-weight:800;margin:0 0 14px">Uyğun hədiyyələrə baxın</h2>
+        <ul style="display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0">
+          ${relatedLinks.map((item) => `<li><a href="${esc(item.href)}" style="display:inline-block;padding:9px 13px;border:1px solid #EDEBE7;border-radius:9px;color:#D66A24;font-size:14px;font-weight:700;text-decoration:none">${esc(item.label)}</a></li>`).join('')}
+        </ul>
+      </nav>`
+    : '';
   return `<main style="max-width:760px;margin:0 auto;padding:32px 24px 64px;font-family:Inter,Arial,sans-serif">
     <article>
       <a href="/blog" style="font-size:13px;font-weight:600;color:#777;text-decoration:none;display:inline-block;margin-bottom:20px">← Bloga qayıt</a>
@@ -97,6 +129,7 @@ function blogPostFlowShellHtml(post) {
       <h1 style="font-size:clamp(24px,4vw,36px);font-weight:800;margin:0 0 24px;line-height:1.25">${esc(post.title)}</h1>
       ${post.coverImageUrl ? '<div aria-hidden="true" style="width:100%;aspect-ratio:3/2;background:#F5F2EC;border-radius:14px;margin-bottom:28px"></div>' : ''}
       <div>${portableTextFlowHtml(post.body)}</div>
+      ${relatedHtml}
     </article>
   </main>`;
 }
