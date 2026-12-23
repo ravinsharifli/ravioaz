@@ -55,9 +55,9 @@ const Footer: React.FC = () => {
 
           {/* Links */}
           <div>
-            <h4 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
+            <h2 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
               {t('footer.linksTitle')}
-            </h4>
+            </h2>
             {[
               { label: t('nav.products'),  href: withLangPrefix('/mehsullar', lang) },
               { label: t('nav.delivery'), href: withLangPrefix('/catdirilma', lang) },
@@ -81,9 +81,9 @@ const Footer: React.FC = () => {
 
           {/* Delivery info */}
           <div>
-            <h4 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
+            <h2 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
               {t('footer.deliveryTitle')}
-            </h4>
+            </h2>
             {[
               { icon: '🚇', text: t('footer.deliveryMetro') },
               { icon: '🛵', text: t('footer.deliveryCity') },
@@ -99,9 +99,9 @@ const Footer: React.FC = () => {
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
+            <h2 style={{ fontSize: 11, fontWeight: 700, color: C.primary, letterSpacing: 1.5, textTransform: 'uppercase' as const, margin: '0 0 20px' }}>
               {t('footer.contactTitle')}
-            </h4>
+            </h2>
             {[
               { icon: <Phone size={13} />, text: PHONE_DISPLAY },
               { icon: <MapPin size={13} />, text: t('footer.contactAddress') },
