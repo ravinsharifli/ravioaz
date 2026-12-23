@@ -24,11 +24,11 @@ Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesabla
 
 ## Çatdırılma
 
-Bütün Azərbaycana çatdırılma Ravio tərəfindən ödənişsiz təklif olunur.
+Standart kuryer və metro çatdırılması 3 gün ərzində, rayonlara Expargo çatdırılması ödənişsizdir. 48 saat ərzində təcili kuryer və metro çatdırılması +9.90 ₼ təşkil edir. Təcili xidmət Expargo göndərişinə aid deyil.
 
 - Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
 - Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.
-- Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu müştəriyə göndərilir.
+- Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu müştəriyə göndərilir; rayon çatdırılması ödənişsizdir.
 - Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
