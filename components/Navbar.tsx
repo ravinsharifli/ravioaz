@@ -112,15 +112,15 @@ const Navbar: React.FC<NavbarProps> = ({
           justifyContent: 'space-between', gap: 16,
         }}>
           {/* Logo — yalnız mətn, saytın öz rəngləri (C.black) */}
-          <Link to={withLangPrefix('/', lang)} aria-label={t('nav.homeAriaLabel')} style={{
+          <Link to={withLangPrefix('/', lang)} aria-label={`Ravio — ${t('nav.homeAriaLabel')}`} style={{
             background: 'none', border: 'none', cursor: 'pointer',
             padding: 0, flexShrink: 0,
             display: 'flex', alignItems: 'center',
             textDecoration: 'none',
           }}>
             <img
-              src="https://cdn.sanity.io/images/w7scii42/production/6705d6d254ba74148d292448fd9341d9c4c2c9cd-2048x2048.png?w=160&h=160&fit=max"
-              alt="Ravio Yeni il loqosu"
+              src={toWebP("https://cdn.sanity.io/images/w7scii42/production/6705d6d254ba74148d292448fd9341d9c4c2c9cd-2048x2048.png", 160, 70)}
+              alt="Ravio"
               width={48}
               height={48}
               style={{ display: 'block', objectFit: 'contain', borderRadius: 8 }}
