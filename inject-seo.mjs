@@ -878,7 +878,7 @@ async function run() {
         simpleSeoContent({
           h1: lang === 'en'
             ? 'Personalized Gifts and Laser-Engraved Products'
-            : 'Fərdi Hədiyyələr və Lazer Yazılı Məhsullar',
+            : 'Hədiyyəlik Məhsullar və Fərdi Seçimlər',
           desc,
           lang,
           items: allItems,
