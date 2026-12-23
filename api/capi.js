@@ -39,10 +39,14 @@ export default async function handler(req, res) {
       extra.contentIds = contentIds.slice(0, 30).map((x) => String(x).slice(0, 100)).filter(Boolean)
     }
 
-    await sendMetaEvent(String(event), req, cleanPhone(phone), extra)
-    res.status(200).json({ ok: true })
+    const result = await sendMetaEvent(String(event), req, cleanPhone(phone), extra)
+    if (!result || result.error) {
+      console.error('Meta CAPI hadisəsi qəbul edilmədi')
+      return res.status(502).json({ ok: false, error: 'Event delivery failed' })
+    }
+    return res.status(200).json({ ok: true })
   } catch (error) {
     console.error('CAPI endpoint xətası:', error)
-    res.status(200).json({ ok: false })
+    return res.status(502).json({ ok: false, error: 'Event delivery failed' })
   }
 }
