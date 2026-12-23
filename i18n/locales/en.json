@@ -420,10 +420,12 @@
       "title": "Blog | Ravio",
       "description": "Gift ideas, personalization tips, and updates from Ravio."
     },
-    "title": "Blog",
+    "title": "Ravio Blog — Gift ideas and personalization",
     "loading": "Loading...",
     "empty": "No posts yet. Check back soon!",
-    "readMore": "Read →"
+    "readMore": "Read →",
+    "intro1": "Find practical gift-selection advice for birthdays, partners, family members and friends. Our articles cover personalized gift ideas, short engraving-message examples and details to consider when choosing a product.",
+    "intro2": "We help you think of a gift as a personal choice for its recipient, not just an item. Visit each product page for its materials, variants and available personalization options."
   },
   "blogPostPage": {
     "backToBlog": "← Back to Blog",

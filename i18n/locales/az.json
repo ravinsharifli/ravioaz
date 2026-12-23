@@ -420,10 +420,12 @@
       "title": "Blog | Ravio",
       "description": "Ravio blogunda hədiyyə ideyaları, fərdiləşdirmə məsləhətləri və yeniliklər."
     },
-    "title": "Blog",
+    "title": "Ravio Blog — Hədiyyə ideyaları və fərdiləşdirmə",
     "loading": "Yüklənir...",
     "empty": "Hələ heç bir yazı yoxdur. Tezliklə burda olacaq!",
-    "readMore": "Oxu →"
+    "readMore": "Oxu →",
+    "intro1": "Ravio blogunda ad günü, sevgili, ailə üzvləri və dostlar üçün hədiyyə seçimi barədə praktik məsləhətlər tapa bilərsiniz. Yazılarda fərdi hədiyyə ideyaları, lazer yazısı üçün qısa mətn nümunələri və məhsul seçərkən diqqət edilməli məqamlar izah olunur.",
+    "intro2": "Məqsədimiz hədiyyəni yalnız məhsul kimi deyil, alıcıya uyğun şəxsi seçim kimi düşünməyə kömək etməkdir. Konkret məhsulun materialı, variantları və fərdiləşdirmə imkanları üçün həmin məhsulun səhifəsinə keçin."
   },
   "blogPostPage": {
     "backToBlog": "← Bloga qayıt",
