@@ -24,7 +24,7 @@ Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesabla
 
 ## Çatdırılma
 
-Standart kuryer və metro çatdırılması 3 gün ərzində, rayonlara Expargo çatdırılması ödənişsizdir. 48 saat ərzində təcili kuryer və metro çatdırılması +9.90 ₼ təşkil edir. Təcili xidmət Expargo göndərişinə aid deyil.
+Standart kuryer və metro çatdırılması 3 gün ərzində, rayonlara Expargo çatdırılması ödənişsizdir. 48 saat ərzində təcili kuryer və metro çatdırılması +9,90 ₼ təşkil edir. Təcili xidmət Expargo göndərişinə aid deyil.
 
 - Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
 - Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.
