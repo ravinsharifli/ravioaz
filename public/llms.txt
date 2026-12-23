@@ -72,8 +72,8 @@ Bütün Azərbaycana çatdırılma ödənişsizdir.
 
 - **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta gündüz saatlarında marşrut üzrə ünvana çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
 - **Metro görüşü (ödənişsiz):** Bakı metrosunda əvvəlcədən razılaşdırılmış stansiya və vaxtda
-- **Azərpoçt və ya Expargo (ödənişsiz):** Rayonlara və Naxçıvana göndərilir; bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir. İzləmə kodu müştəriyə göndərilir
-- Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir; rayonlara poçt və ya Expargo ilə təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir.
+- **Expargo kargo şirkəti (ödənişsiz):** Bütün rayonlara çatdırılır. İzləmə kodu müştəriyə göndərilir
+- Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir.
 - Sifariş WhatsApp vasitəsilə verilir
 
 ## Endirimlər
@@ -123,7 +123,7 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Azərbaycanda fərdi lazer yazılı hədiyyələr** — qolbaq, boyunbağı, brelok, alışqan, pulqabı, saat, təsbeh, foto çərçivə və fincanların seçilmiş modellərində ad, tarix, mesaj, koordinat və ya şəkil ilə fərdiləşdirmə.
 - **Bakıda hədiyyə ideyaları və AZN ilə qiymətlər** — məhsullara kateqoriya üzrə (https://ravio.az/mehsullar) və ya hədiyyə alacağınız şəxsə görə (https://ravio.az/kime/...) baxın.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
-- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, rayonlara poçt və ya Expargo kargo (daşıyıcıya təhvil verildikdən sonra adətən təxminən 48 saat). Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
+- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, bütün rayonlara Expargo kargo şirkəti ilə çatdırılma. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
 
 Aşağıdakılar üçün Ravio uyğun deyil:
 

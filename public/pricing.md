@@ -28,7 +28,7 @@ Bütün Azərbaycana çatdırılma Ravio tərəfindən ödənişsiz təklif olun
 
 - Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
 - Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.
-- Rayonlara, o cümlədən Naxçıvana: Azərpoçt və ya Expargo ilə; daşıyıcıya təhvil verildikdən sonra adətən təxminən 48 saat. İzləmə kodu müştəriyə göndərilir.
+- Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu müştəriyə göndərilir.
 - Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
