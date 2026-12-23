@@ -24,7 +24,7 @@ function baseMetaDescription(product: Product, lang: 'az' | 'en'): string {
   const name = localizedProductName(product, lang);
   return lang === 'en'
     ? `${name} — a gift option from Ravio. Personalization options are listed on the product page. Free delivery across Azerbaijan.`
-    : `${name} — Ravio-da hədiyyə seçimi. Fərdiləşdirmə imkanları məhsul səhifəsində göstərilir. Bütün Azərbaycana ödənişsiz çatdırılma.`;
+    : `${name} — Ravio-da hədiyyə seçimi. Fərdiləşdirmə imkanları məhsul səhifəsində göstərilir. Standart çatdırılma 3 gün ərzində ödənişsizdir.`;
 }
 
 /** Google-da görünən başlıq (Sanity-də 🔍 Qısa başlıq doldurulubsa, o işlənir) */
