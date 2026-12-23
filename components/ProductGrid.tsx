@@ -162,6 +162,8 @@ const Card: React.FC<CardProps> = ({
           <img
            src={toWebP(images[imgIdx], 480, 80)}
            srcSet={toSrcSet(images[imgIdx], [240, 480, 720], 80)}
+           width={480}
+           height={480}
            sizes="(max-width: 400px) 45vw, (max-width: 900px) 45vw, (max-width: 1200px) 30vw, 25vw"
            alt={`${displayName} — ${t('productGrid.altSuffix')} | Ravio`}
            loading={cardIndex < 4 ? 'eager' : 'lazy'}
