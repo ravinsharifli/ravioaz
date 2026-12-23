@@ -30,7 +30,7 @@
     "deliveryTitle": "Çatdırılma",
     "deliveryMetro": "Metrodaxili — Ödənişsiz",
     "deliveryCity": "Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıt (kuryer) — Ödənişsiz",
-    "deliveryRegions": "Rayonlara poçt və ya Expargo kargo ilə — Ödənişsiz",
+    "deliveryRegions": "Rayonlara Expargo kargo şirkəti ilə — Ödənişsiz",
     "deliverySpeed": "Hazırlıq müddəti məhsula görə sifariş zamanı dəqiqləşdirilir",
     "contactTitle": "Əlaqə",
     "contactAddress": "Bakı, Azərbaycan",
@@ -39,10 +39,10 @@
   },
   "delivery": {
     "seoTitle": "Çatdırılma | Ravio",
-    "seoDesc": "Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; rayonlara və Naxçıvana Azərpoçt və ya Expargo, Bakı metrosunda görüş. Bütün Azərbaycana ödənişsiz çatdırılma.",
+    "seoDesc": "Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; bütün rayonlara Expargo kargo şirkəti, Bakı metrosunda görüş. Bütün Azərbaycana ödənişsiz çatdırılma.",
     "eyebrow": "Çatdırılma",
     "title": "Bütün Azərbaycana. Ödənişsiz.",
-    "intro": "Bütün Azərbaycana çatdırılma tamamilə ödənişsizdir. Kuryer, poçt və ya Expargo kargo, metrodaxili çatdırılma — fərqi yoxdur, heç bir əlavə ödəniş tutulmur. Çünki hədiyyəniz zamanında çatmalıdır.",
+    "intro": "Bütün Azərbaycana çatdırılma tamamilə ödənişsizdir. Kuryer, Expargo kargo şirkəti, metrodaxili çatdırılma — fərqi yoxdur, heç bir əlavə ödəniş tutulmur. Çünki hədiyyəniz zamanında çatmalıdır.",
     "options": {
       "courier": {
         "title": "Kuryer çatdırılması",
@@ -57,7 +57,7 @@
       "regions": {
         "title": "Poçt və ya Expargo kargo (Rayonlar)",
         "badge": "Ödənişsiz",
-        "desc": "Rayonlara və Naxçıvana Azərpoçt və ya Expargo ilə göndərilir. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir. İzləmə kodu müştəriyə göndərilir; çatdırılma ödənişsizdir."
+        "desc": "Rayonlara və Naxçıvana Expargo kargo şirkəti ilə göndərilir. İzləmə kodu müştəriyə göndərilir; çatdırılma ödənişsizdir."
       }
     },
     "processTitle": "Hazırlıq prosesi",
@@ -83,7 +83,7 @@
     "faqs": {
       "f1": {
         "q": "Çatdırılma ödənişsizdir?",
-        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü əvvəlcədən razılaşdırılmış Bakı metro stansiyasında; Azərpoçt və ya Expargo isə rayonlara və Naxçıvana çatdırılma üçün istifadə olunur."
+        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü əvvəlcədən razılaşdırılmış Bakı metro stansiyasında; Expargo kargo şirkəti isə rayonlara və Naxçıvana çatdırılma üçün istifadə olunur."
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
@@ -95,7 +95,7 @@
       },
       "f4": {
         "q": "Bölgələrə çatdırılma necədir?",
-        "a": "Kuryer marşrutundan kənar rayon və şəhərlərə, o cümlədən Naxçıvana, Azərpoçt və ya Expargo ilə göndəriş edilir. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir. İzləmə kodu sizə göndərilir və çatdırılma ödənişsizdir."
+        "a": "Kuryer marşrutundan kənar rayon və şəhərlərə, Expargo kargo şirkəti ilə göndəriş edilir. İzləmə kodu sizə göndərilir və çatdırılma ödənişsizdir."
       },
       "f5": {
         "q": "Sifariş nə qədər müddətdə hazır olur?",
@@ -149,7 +149,7 @@
       "p1": {
         "label": "Çatdırılma strategiyası",
         "title": "Bütün Azərbaycana ödənişsiz",
-        "body": "Çatdırılma haqqı almırıq — nə Bakıda, nə Sumqayıtda, nə də ölkənin hər hansı guşəsində. Kuryer, metro görüşü, poçt və ya Expargo kargo — hamısı ödənişsiz. Çünki bir hədiyyə seçib sonra çatdırılma haqqıyla üzləşmək həmin hədiyyənin sevincini əlindən alır.",
+        "body": "Çatdırılma haqqı almırıq — nə Bakıda, nə Sumqayıtda, nə də ölkənin hər hansı guşəsində. Kuryer, metro görüşü, Expargo kargo şirkəti — hamısı ödənişsiz. Çünki bir hədiyyə seçib sonra çatdırılma haqqıyla üzləşmək həmin hədiyyənin sevincini əlindən alır.",
         "stat1": "çatdırılma kanalı",
         "stat2": "çatdırılma haqqı"
       },
@@ -189,7 +189,7 @@
       },
       "s5": {
         "title": "Qapınıza gəlir",
-        "desc": "Kuryer, metro, poçt və ya Expargo kargo — tamamilə ödənişsiz."
+        "desc": "Kuryer, metro, Expargo kargo şirkəti — tamamilə ödənişsiz."
       }
     },
     "ctaTitle": "İlk hədiyyəni sifariş et",
@@ -268,7 +268,7 @@
     "metroNote": "İstənilən stansiya",
     "postNote": "Bütün Azərbaycan",
     "courierDesc": "🛵 Bakı şəhərinin bütün rayonları və yaxın ətraf ərazilərə kuryer çatdırılması.",
-    "postDesc": "📮 Bütün rayonlara Azərpoçt və ya Expargo kargo şirkəti ilə göndərilir. 48 saat ərzində ünvana çatdırılır.",
+    "postDesc": "📮 Bütün rayonlara AzərExpargo kargo şirkəti şirkəti ilə göndərilir. 48 saat ərzində ünvana çatdırılır.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
     "streetAddressPlaceholder": "Küçə, bina və mənzil nömrəsi",
@@ -500,7 +500,7 @@
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; rayonlara və Naxçıvana Azərpoçt və ya Expargo. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir və izləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; bütün rayonlara Expargo kargo şirkəti. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir və izləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",
