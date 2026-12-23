@@ -57,10 +57,12 @@ export default function BlogListPage() {
         <link rel="canonical" href={`${SITE_URL}${withLangPrefix('/blog', lang)}`} />
       </Helmet>
 
-      <div style={{ padding: '32px 24px 8px', maxWidth: 1120, margin: '0 auto' }}>
-        <h1 style={{ fontSize: 30, fontWeight: 800, margin: 0, fontFamily: F.sans, color: C.black, letterSpacing: '-0.3px' }}>
+      <div style={{ padding: '32px 24px 0', maxWidth: 1120, margin: '0 auto' }}>
+        <h1 style={{ fontSize: 30, fontWeight: 800, margin: '0 0 12px', fontFamily: F.sans, color: C.black, letterSpacing: '-0.3px' }}>
           {t('blogListPage.title')}
         </h1>
+        <p style={{ fontSize: 15, lineHeight: 1.8, color: '#555', maxWidth: 850, margin: '0 0 10px' }}>{t('blogListPage.intro1')}</p>
+        <p style={{ fontSize: 15, lineHeight: 1.8, color: '#555', maxWidth: 850, margin: 0 }}>{t('blogListPage.intro2')}</p>
       </div>
 
       <div style={{ padding: '24px 24px 56px', maxWidth: 1120, margin: '0 auto', minHeight: '100vh' }}>
