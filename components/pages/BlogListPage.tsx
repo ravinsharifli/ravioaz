@@ -152,7 +152,7 @@ function BlogCard({
       </div>
       <div style={{ padding: 18, display: 'flex', flexDirection: 'column', flex: 1 }}>
         {date && (
-          <span style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: C.textSec, letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>
             {date}
           </span>
         )}
