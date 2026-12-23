@@ -155,7 +155,8 @@ function inlineWindowData(name, value) {
 const client = createClient({
   projectId: 'w7scii42',
   dataset: 'production',
-  useCdn: true,
+  // Build-time SEO must read the latest published CMS content, not a stale CDN cache.
+  useCdn: false,
   apiVersion: '2026-02-09',
 });
 
