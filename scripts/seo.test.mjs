@@ -66,7 +66,7 @@ ok('FAQ: inject-seo /catdirilma-ya sxemi əlavə edir', inject.includes('faqPage
 // ── OAI-SearchBot robots.txt ──────────────────────────────────────
 {
   const robots = read('public/robots.txt');
-  const oai = robots.match(/User-agent: OAI-SearchBot\n([\s\S]*?)(?=\n\s*\n|$)/)?.[1] || '';
+  const oai = robots.replace(/\r\n/g, '\n').match(/User-agent: OAI-SearchBot\n([\s\S]*?)(?=\n\s*\n|$)/)?.[1] || '';
   ok('Robots: OAI-SearchBot ayrıca və açıq Allow: / qrupundadır', !!oai && /^Allow: \/$/m.test(oai));
   ok('Robots: OAI-SearchBot üçün daxili Studio/API yolları bağlı qalır', /Disallow: \/studio/.test(oai) && /Disallow: \/api\//.test(oai));
   ok('Robots: OAI-SearchBot GPTBot təlim qrupundan ayrıdır', !oai.includes('User-agent: GPTBot'));
