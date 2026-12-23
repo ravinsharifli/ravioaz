@@ -68,10 +68,12 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 
 ## Çatdırılma
 
-Bütün Azərbaycana çatdırılma ödənişsizdir.
+Standart kuryer və metro çatdırılması 3 gün ərzində, rayonlara Expargo çatdırılması ödənişsizdir. 48 saat ərzində təcili kuryer və metro çatdırılması +9,90 ₼ təşkil edir; təcili xidmət Expargo-ya aid deyil.
 
-- **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta gündüz saatlarında marşrut üzrə ünvana çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
-- **Metro görüşü (ödənişsiz):** Bakı metrosunda əvvəlcədən razılaşdırılmış stansiya və vaxtda
+- **Standart kuryer (ödənişsiz, 3 gün ərzində):** Bakı, ətraf qəsəbə və yaşayış massivləri, Masazır, Xırdalan və Sumqayıta gündüz saatlarında marşrut üzrə ünvana çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
+- **Təcili kuryer (+9,90 ₼):** 48 saat ərzində çatdırılma
+- **Standart metro görüşü (ödənişsiz, 3 gün ərzində):** Bakı metrosunda 11:00–20:00 aralığında əvvəlcədən razılaşdırılmış stansiya və 15 dəqiqəlik vaxt intervalında
+- **Təcili metro çatdırılması (+9,90 ₼):** 48 saat ərzində
 - **Expargo kargo şirkəti (ödənişsiz):** Bütün rayonlara çatdırılır. İzləmə kodu müştəriyə göndərilir
 - Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir.
 - Sifariş WhatsApp vasitəsilə verilir
@@ -123,7 +125,7 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Azərbaycanda fərdi lazer yazılı hədiyyələr** — qolbaq, boyunbağı, brelok, alışqan, pulqabı, saat, təsbeh, foto çərçivə və fincanların seçilmiş modellərində ad, tarix, mesaj, koordinat və ya şəkil ilə fərdiləşdirmə.
 - **Bakıda hədiyyə ideyaları və AZN ilə qiymətlər** — məhsullara kateqoriya üzrə (https://ravio.az/mehsullar) və ya hədiyyə alacağınız şəxsə görə (https://ravio.az/kime/...) baxın.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
-- **Azərbaycanda çatdırılma** — Bakı və Sumqayıta ödənişsiz kuryer, Bakı metrosunda görüş, bütün rayonlara Expargo kargo şirkəti ilə çatdırılma. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
+- **Azərbaycanda çatdırılma** — Standart kuryer və metro çatdırılması 3 gün ərzində ödənişsiz, 48 saatlıq təcili kuryer və metro xidməti +9,90 ₼, bütün rayonlara Expargo ilə ödənişsiz çatdırılma. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
 
 Aşağıdakılar üçün Ravio uyğun deyil:
 
