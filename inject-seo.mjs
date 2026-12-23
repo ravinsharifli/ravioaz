@@ -271,7 +271,7 @@ const SHELL_TEXT = {
     viewAll: 'Bütün məhsullara bax',
     price: 'Qiymət',
     orderCta: 'Məhsula bax və sifariş et',
-    madeToOrder: 'Ravio-da fərdi sifarişlə hazırlanır. Bütün Azərbaycana ödənişsiz çatdırılma.',
+    madeToOrder: 'Ravio-da fərdi sifarişlə hazırlanır. Standart çatdırılma 3 gün ərzində ödənişsizdir.',
     altSuffix: 'fərdi hədiyyə, Bakı',
   },
   en: {
@@ -810,7 +810,7 @@ async function run() {
             ? shortDescription(rawSource)
             : lang === 'en'
               ? `${cleanName} — personalized gift from Ravio. Free delivery across Azerbaijan.`
-              : `${cleanName} — Ravio-dan fərdi hədiyyə. Bütün Azərbaycana ödənişsiz çatdırılma.`);
+              : `${cleanName} — Ravio-dan fərdi hədiyyə. Standart çatdırılma 3 gün ərzində ödənişsizdir.`);
         const pathAz = `/mehsullar/${p.slug}`;
         const pageUrl = urlFor(pathAz, lang);
         const image = ogImage(p.firstImageUrl);
