@@ -57,7 +57,7 @@
       "regions": {
         "title": "Poçt və ya Expargo kargo (Rayonlar)",
         "badge": "Ödənişsiz",
-        "desc": "Rayonlara və Naxçıvana Expargo kargo şirkəti ilə göndərilir. İzləmə kodu müştəriyə göndərilir; çatdırılma ödənişsizdir."
+        "desc": "Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu müştəriyə göndərilir; çatdırılma ödənişsizdir."
       }
     },
     "processTitle": "Hazırlıq prosesi",
@@ -83,7 +83,7 @@
     "faqs": {
       "f1": {
         "q": "Çatdırılma ödənişsizdir?",
-        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü əvvəlcədən razılaşdırılmış Bakı metro stansiyasında; Expargo kargo şirkəti isə rayonlara və Naxçıvana çatdırılma üçün istifadə olunur."
+        "a": "Bəli, bütün çatdırılma növləri ödənişsizdir. Kuryer Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta; metro görüşü əvvəlcədən razılaşdırılmış Bakı metro stansiyasında; Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır."
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
@@ -99,7 +99,7 @@
       },
       "f5": {
         "q": "Sifariş nə qədər müddətdə hazır olur?",
-        "a": "Hazırlıq müddəti seçilən məhsuldan və sifariş detallarından asılıdır. Dəqiq müddət sifariş təsdiqlənərkən bildirilir. Rayonlara göndərişdə təxminən 48 saatlıq çatdırılma müddəti bağlama daşıyıcıya təhvil verildikdən sonra hesablanır."
+        "a": "Hazırlıq müddəti seçilən məhsuldan və sifariş detallarından asılıdır. Dəqiq müddət sifariş təsdiqlənərkən bildirilir."
       },
       "f6": {
         "q": "Sifarişi ləğv etmək olurmu?",
@@ -268,7 +268,7 @@
     "metroNote": "İstənilən stansiya",
     "postNote": "Bütün Azərbaycan",
     "courierDesc": "🛵 Bakı şəhərinin bütün rayonları və yaxın ətraf ərazilərə kuryer çatdırılması.",
-    "postDesc": "📮 Bütün rayonlara AzərExpargo kargo şirkəti şirkəti ilə göndərilir. 48 saat ərzində ünvana çatdırılır.",
+    "postDesc": "📮 Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. Ödənişsiz.",
     "cityAndAddress": "Şəhər və ünvan",
     "postAddressPlaceholder": "Şəhər, poçt indeksi, ünvan",
     "streetAddressPlaceholder": "Küçə, bina və mənzil nömrəsi",
@@ -500,7 +500,7 @@
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; bütün rayonlara Expargo kargo şirkəti. Bağlama daşıyıcıya təhvil verildikdən sonra çatdırılma adətən təxminən 48 saat çəkir və izləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş; Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu müştəriyə göndərilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",
