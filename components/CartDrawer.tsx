@@ -269,7 +269,6 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const [bdYear, setBdYear] = useState('');
 
   const [delivery, setDelivery] = useState<'kuryer' | 'metro' | 'post'>('kuryer');
-  const [isExpressDelivery, setIsExpressDelivery] = useState(false);
   const [address, setAddress] = useState('');
   const [courierLocation, setCourierLocation] = useState('');
   const [kurDay, setKurDay] = useState('');
@@ -285,7 +284,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const selectedStation = stations.find((station) => station.name === metro);
   // Stansiyanın hər aktiv həftə günü üçün real tarixlər, tarix sırası ilə
   const metroDateOptions = (selectedStation?.daySchedules ?? [])
-    .flatMap((day) => getUpcomingDatesForWeekday(day.day, METRO_DATES_PER_WEEKDAY, isExpressDelivery ? 1 : 3))
+    .flatMap((day) => getUpcomingDatesForWeekday(day.day, METRO_DATES_PER_WEEKDAY, 3))
     .sort((a, b) => a.getTime() - b.getTime())
     .map((date) => ({ key: toDateKey(date), label: azDateStr(date), date }));
   const selectedMetroDateObj = metroDate ? fromDateKey(metroDate) : null;
@@ -297,7 +296,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     : selectedMetroSchedule?.timeSlots ?? [];
 
   const baseTotal = items.reduce((sum, item) => sum + getItemSubtotal(item), 0);
-  const deliveryFee = isExpressDelivery && delivery !== 'post' ? 9.9 : 0;
+  const deliveryFee = 0;
   const grandTotal = baseTotal + deliveryFee;
   const deposit = Math.ceil(grandTotal * 0.5);
   const remaining = grandTotal - deposit;
@@ -329,7 +328,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const deliveryTime = delivery === 'metro' ? metroTime : 'Gün ərzində';
   const deliveryPlace = delivery === 'metro' ? metro : delivery === 'kuryer' ? [courierLocation, address].filter(Boolean).join(', ') : address;
 
-  const minDeliveryDate = getMinDeliveryDate(isExpressDelivery ? 1 : 3);
+  const minDeliveryDate = getMinDeliveryDate(3);
   const minDateDisplay = azDateStr(minDeliveryDate);
   const selectedDeliveryDate: Date | null = (() => {
     if (delivery === 'metro' || !kurDay || !kurMonth || !kurYear) return null;
@@ -424,7 +423,6 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
     if (totalBulkDiscount > 0) priceLines.push(`- Toplu endirim: −${money(totalBulkDiscount)}`);
     if (totalCustomerDiscount > 0) priceLines.push(`- Müştəri endirimi${customerTypeLabel ? ` (${customerTypeLabel})` : ''}: −${money(totalCustomerDiscount)}`);
     if (totalCouponDiscount > 0) priceLines.push(`- Kupon endirimi${couponCodeLabel ? ` (${couponCodeLabel})` : ''}: −${money(totalCouponDiscount)}`);
-    if (deliveryFee > 0) priceLines.push(`- Təcili çatdırılma: ${money(deliveryFee)}`);
     priceLines.push(`- Yekun məbləğ: ${money(grandTotal)}`);
     priceLines.push(`- Beh (50%): ${money(deposit)}`);
     priceLines.push(`- Qalıq: ${money(remaining)}`);
@@ -435,8 +433,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
       producerItemsText,
       '',
       '═════ ÇATDIRILMA ═════',
-      `- Metod: ${deliveryLabel}${isExpressDelivery && delivery !== 'post' ? ' — TƏCİLİ (48 saat ərzində)' : ''}`,
-      ...(isExpressDelivery && delivery !== 'post' ? ['- Təcili çatdırılma haqqı: 9,90 ₼'] : []),
+      `- Metod: ${deliveryLabel}`,
       `- Müştəri: ${custName}`,
       `- Əlaqə: ${phone}`,
       `- ${delivery === 'metro' ? 'Metro' : 'Ünvan'}: ${deliveryPlace}`,
@@ -765,7 +762,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     return (
                       <button
                         key={opt.id}
-                        onClick={() => { setDelivery(opt.id); if (opt.id === 'post') setIsExpressDelivery(false); if (opt.id === 'metro') { setMetroDate(''); setMetroTime(''); } }}
+                        onClick={() => { setDelivery(opt.id); if (opt.id === 'metro') { setMetroDate(''); setMetroTime(''); } }}
                         style={{
                           flex: 1, padding: '10px 6px', borderRadius: 10,
                           border: active ? 'none' : `1px solid ${C.border}`,
@@ -781,21 +778,10 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     );
                   })}
                 </div>
-                {delivery !== 'post' && (
-                  <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, marginTop: 10, border: `1px solid ${isExpressDelivery ? C.orange : C.border}`, borderRadius: 10, cursor: 'pointer', background: isExpressDelivery ? '#FFF7ED' : C.white }}>
-                    <input type="checkbox" checked={isExpressDelivery} onChange={(event) => { setIsExpressDelivery(event.target.checked); if (delivery === 'metro') { setMetroDate(''); setMetroTime(''); } }} style={{ marginTop: 3, accentColor: C.orange }} />
-                    <span style={{ display: 'block', minWidth: 0 }}>
-                      <strong style={{ display: 'block', fontSize: 13, color: C.black }}>⚡ {t('cartDrawer.expressDelivery')}</strong>
-                      
-                    </span>
-                  </label>
-                )}
-                {delivery !== 'post' && (
-                  <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
-                    <span>✓</span>
-                    <span>{isExpressDelivery ? 'Əlavə 9.90 ₼ ilə 48 saat ərzində təhvil.' : t('cartDrawer.freeDeliveryNote')}</span>
-                  </div>
-                )}
+                <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <span>✓</span>
+                  <span>{t('cartDrawer.freeDeliveryNote')}</span>
+                </div>
               </Section>
 
               {delivery !== 'metro' && (
@@ -1076,15 +1062,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                   ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
                   : 'Bütün rayonlara Expargo və Azərpoçt vasitəsilə göndərilir. İzləmə kodu təqdim edilir.'}
             </p>
-            {delivery === 'post' ? null : isExpressDelivery ? (
-              <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-                Təcili çatdırılma seçildikdə sifariş 48 saat ərzində təhvil verilir. Bu müddət yalnız Bakı üzrə kuryer və metro çatdırılmasına aiddir; bölgələrə göndərişə şamil edilmir.
-              </p>
-            ) : (
-              <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
-                Bütün çatdırılmalar ödənişsizdir.
-              </p>
-            )}
+            <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
+              Bütün çatdırılmalar ödənişsizdir.
+            </p>
 
             <h4 style={{ fontSize: 14, margin: '16px 0 6px' }}>Qaytarılma və əvəzlənmə</h4>
             <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
