@@ -322,7 +322,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const couponCodeLabel = items.map(i => i.couponCode).filter(Boolean).join(', ');
 
   const birthDate = bdDay && bdMonth && bdYear ? `${bdDay} ${bdMonth} ${bdYear}` : 'Bildirilməyib';
-  const deliveryLabel = delivery === 'metro' ? 'Metro' : delivery === 'post' ? 'Poçt' : 'Ünvana çatdırılma';
+  const deliveryLabel = delivery === 'metro' ? 'Metro' : delivery === 'post' ? 'Bölgələrə çatdırılma' : 'Ünvana çatdırılma';
   const deliveryDate = delivery === 'metro'
     ? (selectedMetroDateObj ? azDateStr(selectedMetroDateObj) : '')
     : `${kurDay} ${kurMonth} ${kurYear}`;
