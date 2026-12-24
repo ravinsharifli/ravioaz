@@ -322,7 +322,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const couponCodeLabel = items.map(i => i.couponCode).filter(Boolean).join(', ');
 
   const birthDate = bdDay && bdMonth && bdYear ? `${bdDay} ${bdMonth} ${bdYear}` : 'Bildirilməyib';
-  const deliveryLabel = delivery === 'metro' ? 'Metro' : delivery === 'post' ? 'Poçt' : 'Ünvana çatdırılma';
+  const deliveryLabel = delivery === 'metro' ? 'Metro' : delivery === 'post' ? 'Bölgələrə çatdırılma' : 'Ünvana çatdırılma';
   const deliveryDate = delivery === 'metro'
     ? (selectedMetroDateObj ? azDateStr(selectedMetroDateObj) : '')
     : `${kurDay} ${kurMonth} ${kurYear}`;
@@ -790,10 +790,12 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     </span>
                   </label>
                 )}
-                <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <span>✓</span>
-                  <span>{isExpressDelivery ? 'Əlavə 9.90 ₼ ilə 48 saat ərzində təhvil.' : t('cartDrawer.freeDeliveryNote')}</span>
-                </div>
+                {delivery !== 'post' && (
+                  <div style={{ fontSize: 12, color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <span>✓</span>
+                    <span>{isExpressDelivery ? 'Əlavə 9.90 ₼ ilə 48 saat ərzində təhvil.' : t('cartDrawer.freeDeliveryNote')}</span>
+                  </div>
+                )}
               </Section>
 
               {delivery !== 'metro' && (
@@ -1076,7 +1078,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
             </p>
             {isExpressDelivery && delivery !== 'post' ? (
               <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
-                Sifariş verildikdən sonra məhsul 48 saat ərzində təhvil verilir. Rayonlara çatdırılma bu xidmətə aid deyil.
+                Təcili çatdırılma seçildikdə sifariş 48 saat ərzində təhvil verilir. Bu müddət yalnız Bakı üzrə kuryer və metro çatdırılmasına aiddir; bölgələrə göndərişə şamil edilmir.
               </p>
             ) : (
               <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
