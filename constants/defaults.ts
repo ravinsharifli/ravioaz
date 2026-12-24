@@ -122,9 +122,9 @@ export const PROMO_SLIDES: HeroSlide[] = [
   },
   {
     type: 'promo',
-    label: '🚀 Standart çatdırılma pulsuz',
-    title: 'Standart çatdırılma 3 gün ərzində pulsuzdur.',
-    subtitle: 'Təcili kuryer və metro çatdırılması 48 saat ərzində +9,90 ₼. Rayonlara Expargo ilə ödənişsiz.',
+    label: '🚚 Bütün Azərbaycana ödənişsiz çatdırılma',
+    title: 'Bütün Azərbaycana çatdırılma ödənişsizdir.',
+    subtitle: 'Bakı və ətraf ərazilərə kuryer və metro ilə, bölgələrə Expargo kargo şirkəti ilə.',
     ctaText: 'Sifarişə başla →',
     bg: 'linear-gradient(135deg, #111111 0%, #2a2a2a 100%)',
   },
