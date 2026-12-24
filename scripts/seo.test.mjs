@@ -127,4 +127,5 @@ ok('Feed: uzun təsvir 5000 simvola kəsilir', buildMerchantFeed([{ name: 'A', s
   ok('SEO delivery: köhnə 3 günlük, 48 saatlıq və ödənişli çatdırılma iddiaları saytda və SEO mətnlərində yoxdur', !/3 gün ərzində|48 saat|\+9,90\s*₼|Azərpoçt/.test(sources));
   ok('SEO delivery: bütün Azərbaycan üzrə ödənişsiz çatdırılma qeyd olunur', /Bütün Azərbaycana ödənişsiz çatdırılma|Bütün Azərbaycana çatdırılma ödənişsizdir/.test(sources));
 }
+ok('Checkout: çatdırılma haqqı sıfırdır və ödənişli express seçimi yoxdur', /const deliveryFee = 0;/.test(read('components/CartDrawer.tsx')) && !/isExpressDelivery|9\\.9/.test(read('components/CartDrawer.tsx')));
 console.log(`\n✅ seo.test.mjs: ${pass} yoxlama keçdi`);
