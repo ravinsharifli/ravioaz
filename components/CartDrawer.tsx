@@ -1074,9 +1074,9 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                 ? 'Bakı və ətraf kənd-qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində çatdırılır. Kuryer marşrut üzrə işləyir; ünvanda olmadıqda çatdırılma növbəti günə qala bilər.'
                 : delivery === 'metro'
                   ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
-                  : 'Bütün rayonlara Expargo kargo şirkəti ilə çatdırılır. İzləmə kodu təqdim edilir.'}
+                  : 'Bütün rayonlara Expargo və Azərpoçt vasitəsilə göndərilir. İzləmə kodu təqdim edilir.'}
             </p>
-            {isExpressDelivery && delivery !== 'post' ? (
+            {delivery === 'post' ? null : isExpressDelivery ? (
               <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 8px' }}>
                 Təcili çatdırılma seçildikdə sifariş 48 saat ərzində təhvil verilir. Bu müddət yalnız Bakı üzrə kuryer və metro çatdırılmasına aiddir; bölgələrə göndərişə şamil edilmir.
               </p>
