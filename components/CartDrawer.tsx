@@ -1060,7 +1060,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                 ? 'Bakı və ətraf kənd-qəsəbələr, Masazır, Xırdalan və Sumqayıta avtomobil kuryeri ilə gün ərzində çatdırılır. Kuryer marşrut üzrə işləyir; ünvanda olmadıqda çatdırılma növbəti günə qala bilər.'
                 : delivery === 'metro'
                   ? 'Sifariş seçdiyiniz metro stansiyasında piyada kuryer vasitəsilə təhvil verilir.'
-                  : 'Bütün rayonlara Expargo və Azərpoçt vasitəsilə göndərilir. İzləmə kodu təqdim edilir.'}
+                  : 'Bütün rayonlara Expargo kargo şirkəti ilə ödənişsiz çatdırılır. Göndərişdən sonra izləmə kodu təqdim edilir.'}
             </p>
             <p style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 8px', color: C.green, fontWeight: 600 }}>
               Bütün çatdırılmalar ödənişsizdir.
