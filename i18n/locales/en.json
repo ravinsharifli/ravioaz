@@ -30,7 +30,7 @@
     "deliveryTitle": "Delivery",
     "deliveryMetro": "Metro station meetup — Free",
     "deliveryCity": "Baku, nearby settlements, Masazir, Khirdalan & Sumgait (courier) — Free",
-    "deliveryRegions": "Regions via post or Expargo cargo — Free",
+    "deliveryRegions": "Regional shipments via Expargo or Azərpoçt",
     "deliverySpeed": "Preparation time is confirmed when ordering",
     "contactTitle": "Contact",
     "contactAddress": "Baku, Azerbaijan",
@@ -39,10 +39,10 @@
   },
   "delivery": {
     "seoTitle": "Delivery | Ravio",
-    "seoDesc": "Free delivery across Azerbaijan: courier in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; metro meetup in Baku; Azərpoçt or Expargo to regions and Nakhchivan.",
+    "seoDesc": "Standard courier and metro delivery in Baku and nearby areas; regional shipments via Expargo or Azərpoçt. Express courier and metro delivery is available within 48 hours for +9.90 AZN.",
     "eyebrow": "Delivery",
     "title": "Across Azerbaijan. Free.",
-    "intro": "Delivery anywhere in Azerbaijan is completely free. Courier, post or Expargo cargo, metro meetup — it doesn't matter, there's never an extra charge. Because your gift should arrive on time.",
+    "intro": "Standard courier and metro delivery in Baku and nearby areas is free within 3 days. Express courier and metro delivery is available within 48 hours for +9.90 AZN. Regional shipments are sent via Expargo or Azərpoçt.",
     "options": {
       "courier": {
         "title": "Courier delivery",
@@ -55,9 +55,9 @@
         "desc": "Free handoff with a walking courier at any Baku metro station, at a time agreed in advance."
       },
       "regions": {
-        "title": "Post or Expargo cargo (Regions)",
-        "badge": "Free",
-        "desc": "Sent to regions and Nakhchivan by Azərpoçt or Expargo. Delivery usually takes about 48 hours after handoff to the carrier. A tracking code is shared with the customer; delivery is free."
+        "title": "Delivery to regions",
+        "badge": "Tracking code",
+        "desc": "Regional shipments are sent via Expargo or Azərpoçt. A tracking code is provided to the customer."
       }
     },
     "processTitle": "How we prepare your order",
@@ -83,7 +83,7 @@
     "faqs": {
       "f1": {
         "q": "Is delivery free?",
-        "a": "Yes, all delivery methods are free. Couriers serve Baku, nearby settlements, Masazir, Khirdalan and Sumgait; metro meetups are available at any Baku metro station; Azərpoçt or Expargo serves the regions and Nakhchivan."
+        "a": "Standard courier and metro delivery is free within 3 days. Express courier and metro delivery is available within 48 hours for +9.90 AZN. Regional shipments are sent via Expargo or Azərpoçt."
       },
       "f2": {
         "q": "When does the courier deliver?",
@@ -95,7 +95,7 @@
       },
       "f4": {
         "q": "How does delivery to the regions work?",
-        "a": "Shipments to regions outside the courier route, including Nakhchivan, are sent by Azərpoçt or Expargo. Delivery usually takes about 48 hours after handoff to the carrier. A tracking code is shared; delivery is free."
+        "a": "Regional shipments are sent via Expargo or Azərpoçt cargo services. A tracking code is provided."
       },
       "f5": {
         "q": "How long does an order take to prepare?",
@@ -241,7 +241,7 @@
     "freeDeliveryNote": "Free delivery — regardless of address",
     "courier": "Courier",
     "metro": "Metro",
-    "post": "Post",
+    "post": "Delivery to regions",
     "deliveryAddress": "Delivery address",
     "addressPlaceholder": "Your address",
     "day": "Day",
@@ -266,9 +266,9 @@
     "grandTotal": "Grand total",
     "courierNote": "Baku and surroundings",
     "metroNote": "Any station",
-    "postNote": "All of Azerbaijan",
+    "postNote": "All regions",
     "courierDesc": "🛵 Courier delivery across Baku districts and nearby areas.",
-    "postDesc": "📮 Delivery to all regions is available via Azərpoçt or Expargo. Orders are delivered to the address within 48 hours.",
+    "postDesc": "📮 Regional shipments are sent via Expargo or Azərpoçt. A tracking code is provided.",
     "cityAndAddress": "City and address",
     "postAddressPlaceholder": "City, postal code, address",
     "streetAddressPlaceholder": "Street, building and apartment number",
@@ -287,7 +287,7 @@
     "itemUnavailable": "This product or selected variant is no longer available. Remove it to continue.",
     "expressDelivery": "Express delivery",
     "courierArea": "City / district / settlement",
-    "courierAreaPlaceholder": "Baku city, Surakhani district, Garachukhur settlement"
+    "courierAreaPlaceholder": "Enter your city, district or settlement"
   },
   "productPage": {
     "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
@@ -502,7 +502,7 @@
       },
       "s6": {
         "title": "Delivery and gift",
-        "body": "Delivery across Azerbaijan is free: courier delivery in Baku, nearby settlements, Masazir, Khirdalan and Sumgait; pre-arranged metro meetups in Baku; Azərpoçt or Expargo to the regions and Nakhchivan. Delivery usually takes about 48 hours after handoff to the carrier, and a tracking code is shared. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
+        "body": "Standard courier and metro delivery is free within 3 days in Baku and nearby areas, with pre-arranged metro meetups in Baku. When express delivery is selected, courier and metro delivery is provided within 48 hours for +9.90 AZN. This express service does not apply to regional shipments. Regional shipments are sent via Expargo or Azərpoçt, and a tracking code is provided. Preparation time depends on the selected product and is confirmed when ordering. Every product comes with a small perfume as a gift. If you order a gift box or buy 3–4 products at once, you also receive a 20–30 ml perfume as a gift."
       },
       "s7": {
         "title": "Privacy",
