@@ -1,6 +1,6 @@
 # Ravio — Bakıda Onlayn Hədiyyə Mağazası
 
-> Ravio — Bakıda yerləşən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya şəkil əlavə etmək mümkündür. Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir.
+> Ravio — Bakıda yerləşən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya şəkil əlavə etmək mümkündür. Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Azərpoçt və Expargo kargo şirkətləri ilə göndəriş edilir.
 
 Ravio 2024-cü ildən Bakıda fəaliyyət göstərən onlayn hədiyyə mağazasıdır. Saytda 90-dan çox hədiyyəlik məhsul var. Seçilmiş modellərdə ad, tarix, mesaj və ya şəkil lazer texnologiyası ilə əlavə edilə bilər. Fərdiləşdirmə imkanı hər məhsulun səhifəsində göstərilir.
 
@@ -68,11 +68,11 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 
 ## Çatdırılma
 
-Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir.
+Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Azərpoçt və Expargo kargo şirkətləri ilə göndəriş edilir.
 
 - **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
 - **Metro görüşü (ödənişsiz):** Bakı metrosunda əvvəlcədən razılaşdırılmış stansiya və vaxtda
-- **Bölgələrə çatdırılma:** Expargo kargo şirkəti ilə göndəriş edilir. İzləmə kodu müştəriyə təqdim olunur.
+- **Bölgələrə çatdırılma:** Azərpoçt və Expargo kargo şirkətləri ilə göndəriş edilir. İzləmə kodu müştəriyə təqdim olunur.
 - Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir.
 - Sifariş WhatsApp vasitəsilə verilir
 
@@ -124,7 +124,7 @@ Saytda məhsulu seçib səbətə əlavə edin, sifariş WhatsApp-a göndərilir.
 - **Fərdi lazer yazılı hədiyyələr** — seçilmiş modellərdə ad, tarix, mesaj, koordinat və ya şəkil ilə fərdiləşdirmə.
 - **Bakıda hədiyyə ideyaları və AZN ilə qiymətlər** — məhsullara kateqoriya üzrə (https://ravio.az/mehsullar) və ya hədiyyə alacağınız şəxsə görə (https://ravio.az/kime/...) baxın.
 - **Toplu və qrup sifarişləri** — məzun lentləri, korporativ, toy, nişan və ad günü sifarişləri; 10 və daha çox ədəd üçün xüsusi endirim mövcuddur.
-- **Azərbaycanda çatdırılma** — Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
+- **Azərbaycanda çatdırılma** — Bütün Azərbaycana çatdırılma ödənişsizdir: Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Azərpoçt və Expargo kargo şirkətləri ilə. Standart çatdırılma 3 gün ərzində ödənişsizdir; Bakı üzrə təcili kuryer və metro çatdırılması 48 saat ərzində əlavə 9,90 AZN-dir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir.
 
 Aşağıdakılar üçün Ravio uyğun deyil:
 
