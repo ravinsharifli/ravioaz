@@ -28,7 +28,7 @@ Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilər�
 
 - Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
 - Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.
-- Bölgələrə Expargo və Azərpoçt kargo xidmətləri ilə göndəriş edilir. İzləmə kodu müştəriyə təqdim olunur.
+- Bütün rayonlara Expargo kargo şirkəti ilə ödənişsiz çatdırılma edilir. İzləmə kodu müştəriyə təqdim olunur.
 - Hazırlanma müddəti məhsula və sifarişə görə dəyişir; dəqiq müddət sifariş zamanı bildirilir.
 
 ## Endirimlər
