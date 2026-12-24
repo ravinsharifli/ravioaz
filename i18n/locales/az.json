@@ -113,7 +113,7 @@
   },
   "contact": {
     "seoTitle": "Əlaqə | Ravio",
-    "seoDesc": "Ravio ilə WhatsApp, Instagram və ya telefonla əlaqə saxlayın. Standart çatdırılma 3 gün ərzində ödənişsiz; təcili kuryer və metro +9,90 ₼.",
+    "seoDesc": "Ravio ilə WhatsApp, Instagram və ya telefonla əlaqə saxlayın. Bütün Azərbaycana ödənişsiz çatdırılma.",
     "eyebrow": "Əlaqə",
     "title": "Bizimlə əlaqə",
     "intro": "Sual, sifariş və ya məlumat üçün WhatsApp, Instagram və ya TikTok üzərindən yazın.",
@@ -216,7 +216,9 @@
     "title": "Səbət",
     "empty": "Səbətiniz boşdur",
     "checkout": "Sifarişi tamamla",
-    "total": "Cəmi"
+    "total": "Cəmi",
+    "freeDeliveryNote": "Bütün Azərbaycana çatdırılma ödənişsizdir",
+    "postDesc": "📮 Bütün rayonlara Expargo kargo şirkəti ilə ödənişsiz çatdırılır. İzləmə kodu təqdim edilir."
   },
   "cartDrawer": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
