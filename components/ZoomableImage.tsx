@@ -1,5 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react';
-import { ZoomIn } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ZoomIn, X } from 'lucide-react';
 
 interface ZoomableImageProps {
   src: string;
@@ -15,18 +15,24 @@ interface ZoomableImageProps {
   zoom?: number;
   /** Lupa dairəsinin diametri (px) */
   lensSize?: number;
+  /** Lupa düyməsinin mətni (ekran oxuyucular üçün) */
+  zoomLabel: string;
+  closeLabel: string;
+  /** Lupa sönülü olanda barmaqla sola/sağa sürüşdürmə */
+  onSwipeLeft?: () => void;
+  onSwipeRight?: () => void;
 }
 
 /**
- * Masaüstündə: siçanı şəklin üzərində gəzdirdikdə dairəvi lupa o nöqtəni
- * böyüdülmüş göstərir (cursor mövqeyinə görə background-position hesablanır).
- * Mobil/toxunma: barmaqla şəklin üzərində sürüşdürdükdə eyni lupa
- * barmağı izləyir (touch-action:none — səhifə scroll-u ilə qarışmasın deyə).
+ * Lupa susmaya görə SÖNÜLÜDÜR: küncdəki düyməyə klik edəndə aktivləşir, yenə klik edəndə bağlanır.
+ * Sönülü olanda barmaqla sürüşdürmə şəkli dəyişir və səhifə normal scroll olunur.
+ * Aktiv olanda lupa siçanı / barmağı izləyir.
  */
 const ZoomableImage: React.FC<ZoomableImageProps> = ({
   src, srcSet, sizes, zoomSrc, alt,
   loading = 'eager', fetchPriority = 'auto', onError,
   zoom = 2.4, lensSize = 150,
+  zoomLabel, closeLabel, onSwipeLeft, onSwipeRight,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -43,24 +49,44 @@ const ZoomableImage: React.FC<ZoomableImageProps> = ({
     setBox({ w: rect.width, h: rect.height });
   }, []);
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length !== 1) return;
-    e.preventDefault();
-    updatePos(e.touches[0].clientX, e.touches[0].clientY);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  // Şəkil dəyişəndə lupa bağlanır.
+  useEffect(() => setActive(false), [src]);
+
+  const toggle = () => {
+    const el = containerRef.current;
+    if (!active && el) {
+      const r = el.getBoundingClientRect();
+      updatePos(r.left + r.width / 2, r.top + r.height / 2); // ortadan başlayır
+    }
+    setActive(!active);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    swipeStart.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+    if (active) updatePos(t.clientX, t.clientY);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (active || !start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    (dx < 0 ? onSwipeLeft : onSwipeRight)?.();
   };
 
   return (
     <div
       ref={containerRef}
-      style={{ position: 'relative', width: '100%', height: '100%', touchAction: 'none' }}
-      onMouseEnter={(e) => { updatePos(e.clientX, e.clientY); setActive(true); }}
-      onMouseMove={(e) => updatePos(e.clientX, e.clientY)}
-      onMouseLeave={() => setActive(false)}
-      onTouchStart={(e) => {
-        if (e.touches.length === 1) { updatePos(e.touches[0].clientX, e.touches[0].clientY); setActive(true); }
-      }}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={() => setActive(false)}
+      style={{ position: 'relative', width: '100%', height: '100%', touchAction: active ? 'none' : 'pan-y pinch-zoom' }}
+      onMouseMove={(e) => { if (active) updatePos(e.clientX, e.clientY); }}
+      onTouchStart={handleTouchStart}
+      onTouchMove={(e) => { if (active && e.touches.length === 1) updatePos(e.touches[0].clientX, e.touches[0].clientY); }}
+      onTouchEnd={handleTouchEnd}
     >
       <img
         src={src}
@@ -75,21 +101,24 @@ const ZoomableImage: React.FC<ZoomableImageProps> = ({
         style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
       />
 
-      {/* Sabit ipucu nişanı — aktiv olanda solur. Sağ-üst küncdə: sol-üst endirim
-          nişanı, sağ-alt şəkil sayğacı ilə üst-üstə düşməsin deyə bura qoyulub. */}
-      <div
-        aria-hidden="true"
+      {/* Lupa düyməsi — sağ-üst küncdə: endirim nişanı və şəkil sayğacı ilə üst-üstə düşmür. */}
+      <button
+        type="button"
+        onClick={toggle}
+        onTouchStart={(e) => e.stopPropagation()}
+        onTouchEnd={(e) => e.stopPropagation()}
+        onMouseMove={(e) => e.stopPropagation()}
+        aria-label={active ? closeLabel : zoomLabel}
+        aria-pressed={active}
         style={{
-          position: 'absolute', top: 16, right: 16,
-          width: 32, height: 32, borderRadius: '50%',
-          background: 'rgba(0,0,0,0.5)', color: '#fff',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          opacity: active ? 0 : 1, transition: 'opacity 0.2s',
-          pointerEvents: 'none', zIndex: 3,
+          position: 'absolute', top: 12, right: 12,
+          width: 40, height: 40, borderRadius: '50%', border: 'none', cursor: 'pointer',
+          background: active ? 'rgba(0,0,0,0.85)' : 'rgba(0,0,0,0.5)', color: '#fff',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 7,
         }}
       >
-        <ZoomIn size={16} />
-      </div>
+        {active ? <X size={18} /> : <ZoomIn size={18} />}
+      </button>
 
       {active && box.w > 0 && (
         <div
