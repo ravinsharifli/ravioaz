@@ -536,6 +536,10 @@ const ProductPage: React.FC<ProductPageProps> = ({
                     alt={localizedProductName(product, lang)}
                     loading="eager"
                     fetchPriority="high"
+                    zoomLabel={t('productPage.zoomIn')}
+                    closeLabel={t('productPage.zoomOut')}
+                    onSwipeLeft={totalImgs > 1 ? nextImg : undefined}
+                    onSwipeRight={totalImgs > 1 ? prevImg : undefined}
                     onError={e => { (e.target as HTMLImageElement).src = 'https://placehold.co/600x600/F5F2EC/AAAAAA?text=Şəkil+yoxdur'; }}
                   />
 
