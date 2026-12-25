@@ -1,10 +1,11 @@
 // Variantın içindəki qiymət kalkulyatoru (Sanity Studio).
 // Alış qiyməti və xalis qazancı yazırsan → "Əsas qiymət" (price) və "Endirimli qiymət" (discountPrice)
-// avtomatik doldurulur. Alış qiyməti, qazanc və əlavə xərc heç yerdə SAXLANMIR (dataset açıqdır) —
-// yalnız hesablanmış satış qiymətləri yazılır.
+// avtomatik doldurulur. Alış qiyməti, qazanc və əlavə xərc məhsul sənədinə yazılmır (dataset açıqdır) —
+// ayrıca gizli qeyddə saxlanır (bax priceNote.js).
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {set, useClient} from 'sanity'
+import {set, useClient, useFormValue} from 'sanity'
 import {calcPrice, DEFAULTS} from './pricingFormula'
+import {addToHistory, noteId, saveNote} from './priceNote'
 
 const SETTINGS_QUERY = `coalesce(*[_id == "drafts.siteSettings"][0], *[_id == "siteSettings"][0]){
   pricingCourier, pricingPackaging, pricingAidPct, pricingCustomerPct,
@@ -77,6 +78,36 @@ function Field({label, value, onChange, disabled, placeholder}) {
   )
 }
 
+const fmtDate = (d) => d.split('-').reverse().join('.')
+const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, yerli vaxtla
+
+function SavedNote({history, currentPrice}) {
+  const [last, ...older] = history
+  const line = (h) => `Alış ${fmt(h.cost)} ₼ · qazanc ${fmt(h.profit)} ₼${h.extra ? ` · əlavə ${fmt(h.extra)} ₼` : ''}`
+  return (
+    <div style={{...box, marginBottom: 12, padding: 10}}>
+      <div style={muted}>🔒 Sənin gizli qeydin ({fmtDate(last.date)}) — müştəri görmür</div>
+      <div style={{fontSize: 18, fontWeight: 800, margin: '4px 0'}}>{line(last)}</div>
+      <div style={muted}>Satış: {fmt(last.discountPrice)} ₼ (cızılmış {fmt(last.price)} ₼)</div>
+      {currentPrice !== undefined && currentPrice !== last.discountPrice && (
+        <div style={{fontSize: 13, fontWeight: 600, marginTop: 4}}>
+          ⚠️ Məhsuldakı hazırkı endirimli qiymət fərqlidir: {fmt(currentPrice)} ₼
+        </div>
+      )}
+      {older.length > 0 && (
+        <details style={{marginTop: 6}}>
+          <summary style={{...muted, cursor: 'pointer'}}>Əvvəlki qiymətlər ({older.length})</summary>
+          {older.map((h) => (
+            <div key={h.date} style={{...muted, marginTop: 4}}>
+              {fmtDate(h.date)}: {line(h)} · satış {fmt(h.discountPrice)} ₼
+            </div>
+          ))}
+        </details>
+      )}
+    </div>
+  )
+}
+
 export function VariantPricingInput(props) {
   const {value, onChange, renderDefault, readOnly} = props
   const client = useClient({apiVersion: '2024-01-01'})
@@ -89,6 +120,32 @@ export function VariantPricingInput(props) {
   latest.current = {value, onChange}
   const clientRef = useRef(client)
   clientRef.current = client
+
+  const documentId = useFormValue(['_id'])
+  const id = noteId(documentId, value?._key)
+  const [history, setHistory] = useState([])
+  const [noteError, setNoteError] = useState('')
+
+  // Gizli qeydi yüklə və xanaları son rəqəmlərlə doldur (qiymətləri dəyişmir).
+  useEffect(() => {
+    if (!id) return undefined
+    let alive = true
+    clientRef.current
+      .getDocument(id)
+      .then((doc) => {
+        if (!alive || !doc?.history?.length) return
+        setHistory(doc.history)
+        if (touched.current) return
+        const last = doc.history[0]
+        setCost(String(last.cost))
+        setProfit(String(last.profit))
+        setExtra(last.extra ? String(last.extra) : '')
+      })
+      .catch(() => alive && setNoteError('Gizli qeyd yüklənmədi. Səhifəni yenilə.'))
+    return () => {
+      alive = false
+    }
+  }, [id])
 
   // Tənzimləmələr yalnız panel açılanda bir dəfə yüklənir (client-in kimliyindən asılı olmayaraq).
   useEffect(() => {
@@ -121,6 +178,21 @@ export function VariantPricingInput(props) {
     return () => clearTimeout(t)
   }, [price, discountPrice, readOnly])
 
+  // Rəqəmləri dəyişəndə gizli qeydi yadda saxla.
+  useEffect(() => {
+    if (!touched.current || readOnly || price === null || !id) return undefined
+    const t = setTimeout(() => {
+      const entry = {date: today(), cost: costN, profit: profitN, extra: extraN, price, discountPrice}
+      saveNote(clientRef.current, id, entry)
+        .then(() => {
+          setNoteError('')
+          setHistory((h) => addToHistory(h, entry))
+        })
+        .catch(() => setNoteError('⚠️ Gizli qeyd saxlanmadı. İnterneti yoxla və rəqəmi yenidən yaz.'))
+    }, 700)
+    return () => clearTimeout(t)
+  }, [costN, profitN, extraN, price, discountPrice, readOnly, id])
+
   const edit = (setter) => (v) => {
     touched.current = true
     setter(v)
@@ -134,6 +206,8 @@ export function VariantPricingInput(props) {
     <div>
       <div style={box}>
         <div style={{fontWeight: 700, marginBottom: 10}}>🧮 Qiymət kalkulyatoru</div>
+        {history.length > 0 && <SavedNote history={history} currentPrice={value?.discountPrice} />}
+        {noteError && <p style={{fontSize: 13, fontWeight: 600, margin: '0 0 10px'}}>{noteError}</p>}
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10}}>
           <Field label="Alış qiyməti (₼)" value={cost} onChange={edit(setCost)} disabled={readOnly} placeholder="məs. 5" />
           <Field label="Xalis qazanc (₼)" value={profit} onChange={edit(setProfit)} disabled={readOnly} placeholder="məs. 3" />
@@ -144,7 +218,7 @@ export function VariantPricingInput(props) {
         {cfg && !result && (
           <p style={{...muted, margin: '10px 0 0'}}>
             Alış qiymətini və qalmasını istədiyin xalis qazancı yaz. Əsas qiymət və Endirimli qiymət aşağıda avtomatik
-            doldurulacaq. Bu rəqəmlər heç yerdə saxlanmır, yalnız hesablanmış qiymətlər yazılır.
+            doldurulacaq. Alış və qazanc gizli qeyddə saxlanır, müştəri görmür.
           </p>
         )}
         {result && (
