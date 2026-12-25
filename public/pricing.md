@@ -24,7 +24,7 @@ Qiymətlər AZN ilə, Sanity-dəki cari satış qiymətlərinə əsasən hesabla
 
 ## Çatdırılma
 
-Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir.
+Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur.
 
 - Kuryer: Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıtda gündüz marşrutu üzrə.
 - Metro görüşü: əvvəlcədən razılaşdırılmış Bakı metro stansiyası və vaxtında.

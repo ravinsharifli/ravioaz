@@ -1,6 +1,6 @@
 # Ravio — Bakıda Onlayn Hədiyyə Mağazası
 
-> Ravio — Bakıda yerləşən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya şəkil əlavə etmək mümkündür. Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir.
+> Ravio — Bakıda yerləşən onlayn hədiyyə mağazasıdır. Seçilmiş modellərdə lazer texnologiyası ilə ad, tarix, mesaj və ya şəkil əlavə etmək mümkündür. Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Expargo kargo şirkəti ilə göndəriş edilir. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur.
 
 Ravio 2024-cü ildən Bakıda fəaliyyət göstərən onlayn hədiyyə mağazasıdır. Saytda 90-dan çox hədiyyəlik məhsul var. Seçilmiş modellərdə ad, tarix, mesaj və ya şəkil lazer texnologiyası ilə əlavə edilə bilər. Fərdiləşdirmə imkanı hər məhsulun səhifəsində göstərilir.
 

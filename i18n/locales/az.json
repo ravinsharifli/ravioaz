@@ -39,10 +39,10 @@
   },
   "delivery": {
     "seoTitle": "Çatdırılma | Ravio",
-    "seoDesc": "Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Expargo kargo şirkəti ilə ödənişsiz çatdırılma.",
+    "seoDesc": "Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Expargo kargo şirkəti ilə ödənişsiz çatdırılma. Bakıda təcili çatdırılma: 48 saat, əlavə 9,90 ₼.",
     "eyebrow": "Çatdırılma",
     "title": "Bütün Azərbaycana ödənişsiz çatdırılma.",
-    "intro": "Ravio bütün Azərbaycana ödənişsiz çatdırılma təqdim edir. Bakı və ətraf ərazilərə kuryer və metro ilə, bölgələrə isə Expargo kargo şirkəti ilə göndəriş həyata keçirilir. Çatdırılma üsulu sifariş zamanı razılaşdırılır.",
+    "intro": "Ravio bütün Azərbaycana ödənişsiz çatdırılma təqdim edir. Bakı və ətraf ərazilərə kuryer və metro ilə, bölgələrə isə Expargo kargo şirkəti ilə göndəriş həyata keçirilir. Çatdırılma üsulu sifariş zamanı razılaşdırılır. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur.",
     "options": {
       "courier": {
         "title": "Kuryer çatdırılması",
@@ -83,7 +83,7 @@
     "faqs": {
       "f1": {
         "q": "Çatdırılma ödənişsizdir?",
-        "a": "Bəli. Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Expargo kargo şirkəti ilə çatdırılma ödənişsizdir."
+        "a": "Bəli. Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Expargo kargo şirkəti ilə çatdırılma ödənişsizdir. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur."
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
@@ -504,7 +504,7 @@
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Çatdırılma bütün Azərbaycana ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş. Bütün rayonlara Expargo kargo şirkəti ilə çatdırılma həyata keçirilir. Göndərişdən sonra izləmə kodu təqdim edilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Çatdırılma bütün Azərbaycana ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur. Bütün rayonlara Expargo kargo şirkəti ilə çatdırılma həyata keçirilir. Göndərişdən sonra izləmə kodu təqdim edilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",

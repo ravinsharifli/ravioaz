@@ -782,7 +782,7 @@ async function run() {
       });
     } else {
       // AZ ana səhifə: meta index.html template-indən gəlir, yalnız hreflang əlavə olunur
-      homeHtml = homeHtml.replace('</head>', `  ${hreflangTags('/')}\n</head>`);
+      homeHtml = injectMetaPixelId(homeHtml).replace('</head>', `  ${hreflangTags('/')}\n</head>`);
     }
 
     const homeFile = distFile(homeLang);
@@ -1150,6 +1150,7 @@ async function run() {
     if (homeLen < 500) problems.push(`dist/index.html: JS olmadan mətn yalnız ${homeLen} simvoldur (≥500 olmalıdır)`);
   }
   mustContain('dist/index.html', 'hreflang="az"');
+  mustNotContain('dist/index.html', '__META_PIXEL_ID__');
   if (ENGLISH_ENABLED) {
     mustContain('dist/index.html', 'hreflang="en"');
     mustContain('dist/en/index.html', '<html lang="en">');
