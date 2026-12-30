@@ -294,6 +294,8 @@
   "productPage": {
     "returnNote": "Fərdiləşdirilmiş məhsullara aid qaydalar sifarişdən əvvəl Qaydalar bölməsində göstərilib. Ravio səhvi, zədə və ya qüsur olarsa, bizimlə əlaqə saxlayın.",
     "returnLink": "Qaydalar",
+    "zoomIn": "Şəkli böyüt",
+    "zoomOut": "Böyüdücünü bağla",
     "prevImage": "Əvvəlki şəkil",
     "nextImage": "Növbəti şəkil",
     "noImage": "Şəkil yoxdur",
