@@ -149,7 +149,7 @@
       "p1": {
         "label": "Delivery philosophy",
         "title": "Free across Azerbaijan",
-        "body": "We don't charge for delivery — not in Baku, not in Sumgait, not anywhere in the country. Courier, metro meetup, post or Expargo cargo — all free. Because choosing a gift and then facing a delivery fee takes away the joy of that gift.",
+        "body": "We don't charge for delivery — not in Baku, not in Sumgait, not anywhere in the country. Courier, metro meetup, Azerpost or Expargo cargo — all free. Because choosing a gift and then facing a delivery fee takes away the joy of that gift.",
         "stat1": "delivery channels",
         "stat2": "delivery fee"
       },
@@ -189,7 +189,7 @@
       },
       "s5": {
         "title": "It reaches your door",
-        "desc": "Courier, metro, post or Expargo cargo — all completely free."
+        "desc": "Courier, metro, Azerpost or Expargo cargo — all completely free."
       }
     },
     "ctaTitle": "Order your first gift",
@@ -219,8 +219,6 @@
     "total": "Total"
   },
   "cartDrawer": {
-    "returnNote": "Special terms apply to personalized products. Please review the Terms section before ordering. Contact us if there is an error, damage or defect.",
-    "returnLink": "Terms",
     "ariaLabel": "Shopping cart",
     "back": "Go back",
     "close": "Close cart",
