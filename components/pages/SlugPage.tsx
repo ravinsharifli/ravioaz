@@ -223,6 +223,7 @@ export default function SlugPage({
 
       <Suspense fallback={<LoadingGrid />}>
         <ProductPage
+          key={`${currentProduct.id}:${location.key}`}
           product={currentProduct}
           initialData={editItem?.productId === currentProduct.id ? editItem : undefined}
           coupons={currentProduct.coupons || []}
