@@ -8,7 +8,7 @@ export const CATEGORY_PAGES = [
   {
     slug: 'qolbaqlar',
     title: 'Qolbaqlar və Lazer Yazılı Bilərziklər | Ravio',
-    desc: 'Polad və dəri qolbaqlar, cüt bilərziklər. Uyğun modellərdə ad, tarix, mesaj və dizayn lazerlə əlavə olunur. Sevgiliyə və yaxınlara fərdi hədiyyə; Azərbaycana ödənişsiz çatdırılma.',
+    desc: 'Polad və dəri qolbaqlar: uyğun modellərə ad, tarix, mesaj, şəkil və ya QR kod lazerlə əlavə olunur. Bütün Azərbaycana ödənişsiz çatdırılma.',
     h1: 'Qolbaqlar və Bilərziklər',
     intro: "Ravio qolbaq kolleksiyasında qadınlar, kişilər və cütlüklər üçün polad və dəri modellər təqdim olunur. Uyğun modellərdə ad, tarix, qısa mesaj, şəkil və ya QR kod lazerlə əlavə edilə bilər. Fərdiləşdirmə imkanı məhsuldan asılıdır və hər məhsulun səhifəsində göstərilir. Ad və ya xüsusi tarix yazılmış qolbaq sevgiliyə, həyat yoldaşına, dosta və ailə üzvünə şəxsi məna daşıyan hədiyyədir.",
     intro2: "Seçimlər arasında İtalyan üslublu cüt qolbaqlar, Nomi qolbaqlar, hərfli zəncir modelləri, düyün və göz formalı dizaynlar, eləcə də klassik polad bilərziklər var. Gümüşü və qızılı rənglər, tək və cüt seçimlər məhsula görə dəyişir. Model və rəng variantlarını məhsul səhifəsindəki real foto və məlumatlara əsasən müqayisə edin.",
