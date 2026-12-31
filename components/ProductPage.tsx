@@ -122,13 +122,17 @@ const ProductPage: React.FC<ProductPageProps> = ({
   const [addedToCart,        setAddedToCart]        = useState(false);
 
   // ── Endirim seçimləri ──────────────────────────────────────────
-  const [customerType,  setCustomerType]  = useState<'new' | 'loyal' | null>(null);
+  const [customerType,  setCustomerType]  = useState<'new' | 'loyal' | null>(initialData?.customerType ?? null);
 
-  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(
+    () => coupons.find(c => c.code === initialData?.couponCode) ?? null
+  );
   const [couponInput,   setCouponInput]   = useState('');
   const [couponError,   setCouponError]   = useState('');
   const [couponFocused, setCouponFocused] = useState(false);
   const [bulkNoticeDismissed, setBulkNoticeDismissed] = useState(false);
+  // Redaktə olunan səbət sətri yalnız BİR dəfə əvəz olunur; sonrakı "Səbətə at" yeni sətir yaradır
+  const editingCartId = useRef(initialData?.cartId);
 
   // YALNIZ bu məhsula Sanity-də əlavə olunmuş qutular istifadə olunur.
   // Ümumi/default qutu siyahısına HEÇ VAXT geri qayıtmır — konkret məhsulda
@@ -401,7 +405,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
         }))
       : undefined;
     const item: CartItem = {
-      cartId:               initialData?.cartId || Math.random().toString(36).substr(2, 9),
+      cartId:               editingCartId.current || Math.random().toString(36).substr(2, 9),
       productId:            product.id,
       productName:          product.name,
       variantIndex:         variantIdx,
@@ -437,6 +441,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
       behAmount:            Math.ceil(finalPrice * 0.5),
     };
     onAddToCart(item);
+    editingCartId.current = undefined;
 
     // GA4 add_to_cart
     if (typeof (window as any).trackEvent !== 'undefined') {
