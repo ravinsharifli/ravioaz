@@ -8,11 +8,11 @@ export const CATEGORY_PAGES = [
   {
     slug: 'qolbaqlar',
     title: 'Qolbaqlar və Lazer Yazılı Bilərziklər | Ravio',
-    desc: 'Polad və dəri qolbaq modelləri. Uyğun modellərdə ad, tarix və qısa mesaj lazerlə həkk olunur. Sevgiliyə və yaxınlara hədiyyə. Azərbaycana ödənişsiz çatdırılma.',
+    desc: 'Polad və dəri qolbaqlar, cüt bilərziklər. Uyğun modellərdə ad, tarix, mesaj və dizayn lazerlə əlavə olunur. Sevgiliyə və yaxınlara fərdi hədiyyə; Azərbaycana ödənişsiz çatdırılma.',
     h1: 'Qolbaqlar və Bilərziklər',
-    intro: "Ravio-nun qolbaq kolleksiyasında gündəlik taxmaq və hədiyyə etmək üçün müxtəlif üslublu modellər var. Seçilmiş polad qolbaqlara ad, tarix, qısa mesaj və ya sizin üçün mənalı başqa mətn lazerlə həkk oluna bilər. Fərdiləşdirmə imkanı məhsuldan asılı olduğu üçün sifarişdən əvvəl konkret modelin təsvirini yoxlayın. Ad yazılı qolbaq sevgiliyə, həyat yoldaşına, dostunuza və ya ailə üzvünüzə şəxsi məna daşıyan hədiyyə seçimi ola bilər.",
-    intro2: "Kolleksiyada İtalyan üslublu zərif qolbaqlar, Nomi cüt qolbaqları, hərfli zəncir modelləri, düyün və göz formalı dizaynlar, eləcə də Roleks üslubundan ilhamlanan polad modellər mövcuddur. Bəzi modellər gümüşü və qızılı rəng variantlarında, bəziləri isə cütlük üçün dəst şəklində təqdim olunur. Model, rəng və ölçü seçimini hər məhsulun öz səhifəsindəki real variantlara əsasən edin.",
-    intro3: "Lazer yazısı olan qolbaq sifariş edərkən əvvəlcə uyğun modeli və mövcud variantı seçin. Sonra yazılacaq adın, tarixin və ya mesajın düzgünlüyünü yoxlayın, məhsul səhifəsində təqdim olunan şrift və fərdiləşdirmə seçimlərini tamamlayın. Kiçik yazı sahələrində qısa mətn daha rahat oxunur. Standart çatdırılma 3 gün ərzində ödənişsizdir; hazırlıq müddəti və sifariş detalları məhsul səhifəsində göstərilir.",
+    intro: "Ravio qolbaq kolleksiyasında qadınlar, kişilər və cütlüklər üçün polad və dəri modellər təqdim olunur. Uyğun modellərdə ad, tarix, qısa mesaj, şəkil və ya QR kod lazerlə əlavə edilə bilər. Fərdiləşdirmə imkanı məhsuldan asılıdır və hər məhsulun səhifəsində göstərilir. Ad və ya xüsusi tarix yazılmış qolbaq sevgiliyə, həyat yoldaşına, dosta və ailə üzvünə şəxsi məna daşıyan hədiyyədir.",
+    intro2: "Seçimlər arasında İtalyan üslublu cüt qolbaqlar, Nomi qolbaqlar, hərfli zəncir modelləri, düyün və göz formalı dizaynlar, eləcə də klassik polad bilərziklər var. Gümüşü və qızılı rənglər, tək və cüt seçimlər məhsula görə dəyişir. Model və rəng variantlarını məhsul səhifəsindəki real foto və məlumatlara əsasən müqayisə edin.",
+    intro3: "Sifariş zamanı əvvəlcə qolbağın modelini və rəngini seçin, sonra yazılacaq adın, tarixin və ya mesajın düzgünlüyünü yoxlayın. Şəkil və ya QR kod əlavə etmək istəyirsinizsə, məhsul səhifəsindəki fərdiləşdirmə seçimlərindən istifadə edin. Kiçik səthlərdə qısa mətn daha rahat oxunur. Bütün Azərbaycana ödənişsiz çatdırılma təqdim olunur; hazırlıq müddəti sifariş təsdiqlənərkən bildirilir.",
   },
   {
     slug: 'boyunbagilar',
@@ -42,7 +42,7 @@ export const CATEGORY_PAGES = [
     title: 'Hədiyyə Dəstləri — Hazır Hədiyyələr | Ravio',
     desc: 'Kişi və qadınlar üçün hazır hədiyyə dəstləri: saat, pulqabı, Zipo alışqan, Swan boyunbağı və fincan kombinasiyaları. Fərdiləşdirmə seçilmiş modellərdə var.',
     h1: 'Kişi və Qadın üçün Hədiyyə Dəstləri',
-    intro: "Ravio-da hədiyyə dəstləri bir neçə uyğun məhsulu bir seçimdə birləşdirir. Kişilər üçün Kasio saat və pulqabı, saat və Zipo alışqan, pulqabı və fincan, pulqabı və kəmər kimi kombinasiyalar; qadınlar üçün Swan boyunbağı, saat, güzgü, üzük və fincan dəstləri mövcuddur. Dəstin tərkibi və cari qiyməti məhsul səhifəsində göstərilir. Fərdiləşdirmə yalnız bu imkan göstərilən modellərdə mümkündür; yazı əlavə etmək istədikdə konkret dəstin təsvirini yoxlayın. Ad günü, ildönümü, Yeni il və digər xüsusi günlər üçün alıcının zövqünə və büdcənizə uyğun dəst seçin. Standart çatdırılma 3 gün ərzində ödənişsizdir.",
+    intro: "Ravio-da hədiyyə dəstləri bir neçə uyğun məhsulu bir seçimdə birləşdirir. Kişilər üçün Kasio saat və pulqabı, saat və Zipo alışqan, pulqabı və fincan, pulqabı və kəmər kimi kombinasiyalar; qadınlar üçün Swan boyunbağı, saat, güzgü, üzük və fincan dəstləri mövcuddur. Dəstin tərkibi və cari qiyməti məhsul səhifəsində göstərilir. Fərdiləşdirmə yalnız bu imkan göstərilən modellərdə mümkündür; yazı əlavə etmək istədikdə konkret dəstin təsvirini yoxlayın. Ad günü, ildönümü, Yeni il və digər xüsusi günlər üçün alıcının zövqünə və büdcənizə uyğun dəst seçin. Bütün Azərbaycana ödənişsiz çatdırılma təqdim olunur.",
   },
   {
     slug: 'saatlar',
