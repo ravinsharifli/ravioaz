@@ -45,6 +45,20 @@ export default {
       title: 'Məhsul haqqında',
       type: 'text',
     },
+    {
+      name: 'fulfillmentType',
+      title: 'Məhsulun təqdimat forması',
+      type: 'string',
+      initialValue: 'madeToOrder',
+      options: {
+        layout: 'radio',
+        list: [
+          { title: 'Sifarişlə hazırlanır', value: 'madeToOrder' },
+          { title: 'Hazır məhsul', value: 'readyStock' },
+        ],
+      },
+      description: 'Sifarişlə hazırlanan məhsullarda standart seçimi saxlayın. Hazır məhsul olanlarda “Hazır məhsul” seçin.',
+    },
 
     // 🔍 SEO — doldurmasan da sayt işləyir, avtomatik yaranır
     {
