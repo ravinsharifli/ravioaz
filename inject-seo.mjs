@@ -49,6 +49,10 @@ function blogListFlowShellHtml(posts, lang) {
     <h1 style="font-size:30px;font-weight:800;margin:0 0 12px;letter-spacing:-.3px">Ravio Blog — Hədiyyə ideyaları və fərdiləşdirmə</h1>
     <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0 0 10px">Ravio blogunda ad günü, sevgili, ailə üzvləri və dostlar üçün hədiyyə seçimi barədə praktik məsləhətlər tapa bilərsiniz. Yazılarda fərdi hədiyyə ideyaları, lazer yazısı üçün qısa mətn nümunələri və məhsul seçərkən diqqət edilməli məqamlar izah olunur.</p>
     <p style="font-size:15px;line-height:1.8;color:#555;max-width:850px;margin:0">Məqsədimiz hədiyyəni yalnız məhsul kimi deyil, alıcıya uyğun şəxsi seçim kimi düşünməyə kömək etməkdir. Konkret məhsulun materialı, variantları və fərdiləşdirmə imkanları üçün həmin məhsulun səhifəsinə keçin.</p>
+    <nav aria-label="Blogdan alışa keçid" style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0">
+      <a href="${esc(pathFor('/mehsullar', lang))}" style="padding:9px 13px;border:1px solid #EDEBE7;border-radius:9px;color:#D66A24;font-size:14px;font-weight:700;text-decoration:none">${lang === 'en' ? 'All gifts' : 'Bütün hədiyyələr'}</a>
+      <a href="${esc(pathFor('/catdirilma', lang))}" style="padding:9px 13px;border:1px solid #EDEBE7;border-radius:9px;color:#D66A24;font-size:14px;font-weight:700;text-decoration:none">${lang === 'en' ? 'Delivery' : 'Çatdırılma'}</a>
+    </nav>
     <div style="padding-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">${cards}</div>
   </main>`;
 }
@@ -93,21 +97,29 @@ const BLOG_RELATED_LINKS = {
     { href: '/mehsullar/saatlar', label: 'Saatlar' },
     { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
     { href: '/mehsullar/dest-hediyyeler', label: 'Hədiyyə dəstləri' },
+    { href: '/mehsullar', label: 'Bütün hədiyyələr' },
+    { href: '/catdirilma', label: 'Çatdırılma' },
   ],
   'qolbaga-ne-yazdirmaq-olar': [
     { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
     { href: '/mehsullar/boyunbagilar', label: 'Boyunbağılar' },
     { href: '/mehsullar/tesbehler', label: 'Təsbehlər' },
+    { href: '/mehsullar', label: 'Bütün hədiyyələr' },
+    { href: '/catdirilma', label: 'Çatdırılma' },
   ],
   'sevgiliye-ne-hediyye-almaq-olar': [
     { href: '/mehsullar/qolbaqlar', label: 'Cüt qolbaqlar' },
     { href: '/mehsullar/boyunbagilar', label: 'Boyunbağılar' },
     { href: '/mehsullar/dest-hediyyeler', label: 'Hədiyyə dəstləri' },
+    { href: '/mehsullar', label: 'Bütün hədiyyələr' },
+    { href: '/catdirilma', label: 'Çatdırılma' },
   ],
   'telebeler-ucun-hediyye-metro-catdirilma': [
     { href: '/mehsullar/breloklar', label: 'Breloklar' },
     { href: '/mehsullar/qolbaqlar', label: 'Qolbaqlar' },
     { href: '/mehsullar/diger-hediyyeler', label: 'Digər hədiyyələr' },
+    { href: '/mehsullar', label: 'Bütün hədiyyələr' },
+    { href: '/catdirilma', label: 'Çatdırılma' },
   ],
 };
 
@@ -1027,6 +1039,18 @@ async function run() {
         if (sp.pathAz === '/blog') html = reserveHiddenShellFlow(html);
         html = finalizePage(html, { lang, pathAz: sp.pathAz, title, desc });
         if (sp.pathAz === '/blog') {
+          const blogListSchema = {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: lang === 'en' ? 'Ravio Blog' : 'Ravio blog — hədiyyə ideyaları',
+            itemListElement: blogPosts.map((post, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              url: `${SITE}${pathFor(`/blog/${post.slug}`, lang)}`,
+              name: lang === 'en' && post.titleEn ? post.titleEn : post.title,
+            })),
+          };
+          html = html.replace('</head>', `${jsonLdTag(blogListSchema)}\n</head>`);
           const initialBlogList = blogPosts.map(({ _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt }) => ({
             _id, title, titleEn, slug, excerpt, excerptEn, coverImageUrl, publishedAt,
           }));
@@ -1086,7 +1110,16 @@ async function run() {
         publisher: { '@type': 'Organization', name: 'Ravio', logo: { '@type': 'ImageObject', url: 'https://ravio.az/og-ravio.png' } },
         mainEntityOfPage: postUrl,
       };
-      html = html.replace('</head>', `${jsonLdTag(schema)}\n</head>`);
+      const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Ana səhifə', item: SITE },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: postUrl },
+        ],
+      };
+      html = html.replace('</head>', `${jsonLdTag(schema)}\n${jsonLdTag(breadcrumbSchema)}\n</head>`);
 
       mkdirSync(`dist/blog/${post.slug}`, { recursive: true });
       writeFileSync(`dist/blog/${post.slug}/index.html`, html, 'utf-8');
