@@ -194,7 +194,11 @@ export default function BlogPostPage() {
   // EN nüsxə AZ yazının dublikatıdır (canonical AZ-ə baxır) — yalnız o indekslənmir.
   // AZ yazılar MÜTLƏQ indekslənməlidir (əvvəl noindex bütün yazılara şərtsiz qoyulmuşdu).
   const noindexThisCopy = lang === 'en';
-  const relatedLinks = relatedLinksBySlug[post.slug] || [];
+  const relatedLinks = [
+    ...(relatedLinksBySlug[post.slug] || []),
+    { path: '/mehsullar', az: 'Bütün hədiyyələr', en: 'All gifts' },
+    { path: '/catdirilma', az: 'Çatdırılma', en: 'Delivery' },
+  ];
 
   return (
     <>
