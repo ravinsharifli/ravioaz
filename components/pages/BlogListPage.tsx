@@ -66,7 +66,7 @@ export default function BlogListPage() {
       <style>{`
         .ravio-blog-card {
           border: 1px solid ${C.border};
-          border-radius: ${R.lg}px;
+          border-radius: ${R.lg};
           overflow: hidden;
           background: ${C.white};
           transition: border-color .2s, box-shadow .2s, transform .2s;
@@ -108,13 +108,7 @@ export default function BlogListPage() {
         ) : posts.length === 0 ? (
           <p style={{ color: C.textSec, fontSize: 14, padding: '32px 0' }}>{t('blogListPage.empty')}</p>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-              gap: 24,
-            }}
-          >
+          <div className="ravio-blog-grid">
             {posts.map((post, index) => {
               const title = lang === 'en' && post.titleEn ? post.titleEn : post.title;
               const excerpt = lang === 'en' && post.excerptEn ? post.excerptEn : post.excerpt;
