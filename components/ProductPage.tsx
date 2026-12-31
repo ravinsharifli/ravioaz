@@ -11,7 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { getLangFromPath } from '../i18n/useLocalizedNav';
 import { localizedProductDescription, localizedColorName, localizedProductName } from '../lib/productLocale';
 import { getProductH1 } from '../lib/productMeta';
-import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
+import { calculateDeposit, computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../constants/contact';
 import { toCategorySlug } from '../lib/categorySlug';
 
@@ -438,7 +438,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
       hasQrCode:            readyImageUrls.length > 0,
       deliveryMethod:       'kuryer' as any,
       finalTotal:           finalPrice,
-      behAmount:            Math.ceil(finalPrice * 0.5),
+      behAmount:            calculateDeposit(finalPrice),
     };
     onAddToCart(item);
     editingCartId.current = undefined;
@@ -643,6 +643,11 @@ const ProductPage: React.FC<ProductPageProps> = ({
               <h1 style={{ margin: '0 0 8px', fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: C.black, lineHeight: 1.25, letterSpacing: '-0.3px' }}>
                 {getProductH1(product, lang)}
               </h1>
+              {!variants.every(v => v.inStock === false) && (
+                <p style={{ margin: '0 0 12px', fontSize: 12, fontWeight: 700, color: product.fulfillmentType === 'readyStock' ? '#2563EB' : C.gray, letterSpacing: 0.1 }}>
+                  {t(product.fulfillmentType === 'readyStock' ? 'productGrid.readyStock' : 'productGrid.madeToOrder')}
+                </p>
+              )}
             </div>
 
             {(displayDescription || product.material || product.giftOccasion?.length) && (

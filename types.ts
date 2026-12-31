@@ -41,6 +41,7 @@ export interface Product {
   h1Override?: string;
   material?: string;
   giftOccasion?: string[];
+  fulfillmentType?: 'madeToOrder' | 'readyStock';
   variants: Variant[];
   allowBoxSelection?: boolean;
   customBoxOptions?: BoxOption[];

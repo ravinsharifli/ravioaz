@@ -2,7 +2,7 @@ import { Product } from '../types';
 import { getEffectiveDiscountPrice } from './orderPricing.js';
 
 export const PRODUCTS_QUERY = `*[_type == "product"] | order(name asc) {
-  _id, name, nameEn, "slug": slug.current, description, descriptionEn, material, giftOccasion,
+  _id, name, nameEn, "slug": slug.current, description, descriptionEn, material, giftOccasion, fulfillmentType,
   category->{ name },
   "audienceCategories": audienceCategories[]->slug.current,
   variants[] {
@@ -16,7 +16,7 @@ export const PRODUCTS_QUERY = `*[_type == "product"] | order(name asc) {
 
 export const SINGLE_PRODUCT_QUERY = `*[_type == "product" && slug.current == $slug][0]{
   _id, name, nameEn, "slug": slug.current, description, descriptionEn,
-  seoTitle, seoDescription, h1Override, material, giftOccasion,
+  seoTitle, seoDescription, h1Override, material, giftOccasion, fulfillmentType,
   category->{ name },
   "audienceCategories": audienceCategories[]->slug.current,
   variants[] {
@@ -92,6 +92,7 @@ export function mapSanityProduct(raw: any): Product {
     h1Override: raw.h1Override || undefined,
     material: raw.material || undefined,
     giftOccasion: (raw.giftOccasion || []).filter(Boolean),
+    fulfillmentType: raw.fulfillmentType === 'readyStock' ? 'readyStock' : 'madeToOrder',
     variants,
     allowBoxSelection: raw.allowBoxSelection !== false,
     customBoxOptions: (raw.customBoxOptions || [])

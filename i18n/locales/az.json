@@ -39,7 +39,7 @@
   },
   "delivery": {
     "seoTitle": "Çatdırılma | Ravio",
-    "seoDesc": "Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Azərpoçt və ya Expargo kargo ilə ödənişsiz çatdırılma. Bakıda təcili çatdırılma: 48 saat, əlavə 9,90 ₼.",
+    "seoDesc": "Bakıya kuryer və metro, bölgələrə Azərpoçt və Expargo ilə ödənişsiz çatdırılma. Təcili çatdırılma: 48 saat, +9,90 ₼.",
     "eyebrow": "Çatdırılma",
     "title": "Bütün Azərbaycana ödənişsiz çatdırılma.",
     "intro": "Ravio bütün Azərbaycana ödənişsiz çatdırılma təqdim edir. Bakı və ətraf ərazilərə kuryer və metro ilə, bölgələrə isə Azərpoçt və ya Expargo kargo ilə göndəriş həyata keçirilir. Çatdırılma üsulu sifariş zamanı razılaşdırılır. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur.",
@@ -47,7 +47,7 @@
       "courier": {
         "title": "Kuryer çatdırılması",
         "badge": "Ödənişsiz",
-        "desc": "Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer ilə ödənişsiz çatdırılır. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər."
+        "desc": "Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer ilə ödənişsiz çatdırılır. Dəqiq gün və vaxt sifariş zamanı razılaşdırılır. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər."
       },
       "metro": {
         "title": "Özəl metrodaxili çatdırılma",
@@ -57,7 +57,7 @@
       "regions": {
         "title": "Bölgələrə çatdırılma",
         "badge": "İzləmə kodu",
-        "desc": "Bütün rayonlara Azərpoçt və ya Expargo kargo ilə ödənişsiz çatdırılır. Göndərişdən sonra izləmə kodu təqdim olunur."
+        "desc": "Bütün rayonlara Azərpoçt və Expargo daşıyıcıları ilə ödənişsiz çatdırılma edilir. Göndərişdən sonra izləmə kodu təqdim olunur."
       }
     },
     "processTitle": "Hazırlıq prosesi",
@@ -83,11 +83,11 @@
     "faqs": {
       "f1": {
         "q": "Çatdırılma ödənişsizdir?",
-        "a": "Bəli. Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Azərpoçt və ya Expargo kargo ilə çatdırılma ödənişsizdir. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur."
+        "a": "Bəli. Bakı və ətraf ərazilərə kuryer və metro ilə, bütün rayonlara isə Azərpoçt və Expargo daşıyıcıları ilə çatdırılma ödənişsizdir. Bakı üzrə təcili kuryer və metro çatdırılması əlavə 9,90 ₼ ödənişlə 48 saat ərzində həyata keçirilir. Rayonlara təcili çatdırılma yoxdur."
       },
       "f2": {
         "q": "Kuryer nə vaxt çatdırır?",
-        "a": "Kuryer gündüz marşrutu üzrə çatdırır. Dəqiq gün və vaxt sifariş zamanı razılaşdırılır. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər."
+        "a": "Dəqiq çatdırılma günü və vaxtı sifariş zamanı razılaşdırılır. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçirilə bilər."
       },
       "f3": {
         "q": "Metrodaxili çatdırılma nədir?",
@@ -95,7 +95,7 @@
       },
       "f4": {
         "q": "Bölgələrə çatdırılma necədir?",
-        "a": "Bütün rayonlara Azərpoçt və ya Expargo kargo ilə ödənişsiz çatdırılma həyata keçirilir. Göndərişdən sonra izləmə kodu təqdim olunur."
+        "a": "Bütün rayonlara Azərpoçt və Expargo daşıyıcıları ilə ödənişsiz çatdırılma həyata keçirilir. Göndərişdən sonra izləmə kodu təqdim olunur."
       },
       "f5": {
         "q": "Sifariş nə qədər müddətdə hazır olur?",
@@ -444,9 +444,10 @@
     "noProducts": "Bu kateqoriyada məhsul yoxdur",
     "outOfStock": "STOKDA YOX",
     "orderNow": "Sifariş et",
-    "variantsShort": "var.",
     "freeDelivery": "Bütün Azərbaycana ödənişsiz çatdırılma",
-    "altSuffix": "fərdi hədiyyə, Bakı"
+    "altSuffix": "fərdi hədiyyə, Bakı",
+    "madeToOrder": "Sifarişlə hazırlanır",
+    "readyStock": "Hazır məhsul"
   },
   "slugPage": {
     "breadcrumbHome": "Ana Səhifə",
@@ -500,11 +501,11 @@
       },
       "s5": {
         "title": "Ödəniş",
-        "body": "Ödəniş qaydası sifariş təsdiqlənərkən WhatsApp-da bildirilir. İlkin beh məbləği sifarişə görə dəqiqləşdirilir; qalan hissə məhsul təhvil verilərkən razılaşdırılmış qaydada ödənilir. Sifariş saytdan WhatsApp-a göndərilir, Ravio təsdiqləyəndən sonra hazırlıq başlayır."
+        "body": "Bütün fərdi və korporativ sifarişlərdə sifarişin ümumi məbləğinin 50%-i beh kimi ödənilir. Sifariş WhatsApp vasitəsilə təsdiqləndikdən sonra beh ödənilir və məhsulun hazırlanmasına başlanılır. Qalan 50% məhsul təhvil verilərkən müştərinin seçiminə uyğun olaraq karta və ya kuryerə nağd ödənilir."
       },
       "s6": {
         "title": "Çatdırılma və hədiyyə",
-        "body": "Çatdırılma bütün Azərbaycana ödənişsizdir: Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə kuryer; Bakı metrosunda əvvəlcədən razılaşdırılmış görüş. Bakı üzrə təcili kuryer və metro çatdırılması da var: əlavə 9,90 ₼ ödənişlə sifariş 48 saat ərzində hazırlanıb çatdırılır. Rayonlara təcili çatdırılma yoxdur. Bütün rayonlara Azərpoçt və ya Expargo kargo ilə çatdırılma həyata keçirilir. Göndərişdən sonra izləmə kodu təqdim edilir. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
+        "body": "Çatdırılma bütün Azərbaycana ödənişsizdir. Bakı və ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta kuryer ilə, Bakı metrosunun əvvəlcədən razılaşdırılmış stansiyasında görüş yolu ilə çatdırılma mümkündür. Bütün rayonlara Azərpoçt və Expargo daşıyıcıları ilə göndəriş edilir və izləmə kodu təqdim olunur. Bakı üzrə təcili kuryer və metro çatdırılması əlavə 9,90 ₼ ödənişlə 48 saat ərzində həyata keçirilir; bölgələrə təcili çatdırılma yoxdur. Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı bildirilir. Hər məhsulla kiçik ətir hədiyyə edilir. Hədiyyə qutusu sifariş etdikdə və ya 3–4 məhsulu eyni anda aldıqda 20–30 ml ətir də hədiyyə olunur."
       },
       "s7": {
         "title": "Məxfilik",

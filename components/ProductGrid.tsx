@@ -285,6 +285,11 @@ const Card: React.FC<CardProps> = ({
           overflow: 'hidden',
         }}>{displayName}</h3>
 
+        {!outOfStock && (
+          <div style={{ margin: '0 0 7px', fontSize: 10, fontWeight: 700, color: product.fulfillmentType === 'readyStock' ? '#2563EB' : '#6B7280', letterSpacing: 0.2 }}>
+            {t(product.fulfillmentType === 'readyStock' ? 'productGrid.readyStock' : 'productGrid.madeToOrder')}
+          </div>
+        )}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4, flexWrap: 'wrap' as const }}>
           <div>
             {hasDiscount && minOld !== null && (
@@ -305,14 +310,6 @@ const Card: React.FC<CardProps> = ({
             </span>
           </div>
 
-          {product.variants && product.variants.length > 1 && (
-            <span style={{
-              fontSize: 11, color: '#6B6B6B',
-              background: C.bg, borderRadius: 6,
-              padding: '3px 6px', fontWeight: 500,
-              fontFamily: F.sans, flexShrink: 0,
-            }}>{product.variants.length} {t('productGrid.variantsShort')}</span>
-          )}
         </div>
 
         <div style={{
