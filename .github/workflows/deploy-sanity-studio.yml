@@ -2,6 +2,14 @@ name: Deploy Ravio Sanity Studio
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "schemas/**"
+      - "sanity.config.ts"
+      - "sanity.cli.js"
+      - ".github/workflows/deploy-sanity-studio.yml"
 
 permissions:
   contents: read
