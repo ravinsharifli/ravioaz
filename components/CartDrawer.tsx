@@ -7,7 +7,7 @@ import { WHATSAPP_NUMBER } from '../constants/contact';
 import { FONT_STYLES } from '../constants/defaults';
 import { toWebP } from '../lib/image';
 import { getMaxQuantityForItem } from '../lib/cartPricing';
-import { getEffectiveUnitPrice } from '../lib/orderPricing.js';
+import { calculateDeposit, getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { hasMixedColors, colorSummary } from '../lib/unitColors';
 import { getUtm } from '../lib/utm';
 import { useTranslation } from 'react-i18next';
@@ -299,7 +299,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   const baseTotal = items.reduce((sum, item) => sum + getItemSubtotal(item), 0);
   const deliveryFee = isExpressDelivery && delivery !== 'post' ? 9.9 : 0;
   const grandTotal = baseTotal + deliveryFee;
-  const deposit = Math.ceil(grandTotal * 0.5);
+  const deposit = calculateDeposit(grandTotal);
   const remaining = grandTotal - deposit;
 
   // Endirim xülasəsi üçün hesablamalar
