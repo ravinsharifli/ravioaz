@@ -70,9 +70,9 @@ Material: metal aksesuarlar (qolbaq, boyunbağı, brelok, alışqan və s.) pola
 
 Bütün Azərbaycana çatdırılma ödənişsizdir. Bakı və ətraf ərazilərə kuryer və metro ilə, rayonlara Azərpoçt və ya Expargo kargo ilə göndəriş edilir.
 
-- **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta gündüz marşrutu üzrə çatdırılır; alıcı ünvanda olmadıqda çatdırılma növbəti günə keçə bilər
+- **Kuryer (ödənişsiz):** Bakı, ətraf qəsəbələr, Masazır, Xırdalan və Sumqayıta çatdırılma edilir; dəqiq gün və vaxt sifariş zamanı razılaşdırılır. Alıcı ünvanda olmadıqda çatdırılma növbəti günə keçirilə bilər
 - **Metro görüşü (ödənişsiz):** Bakı metrosunda əvvəlcədən razılaşdırılmış stansiya və vaxtda
-- **Bölgələrə çatdırılma:** Azərpoçt və ya Expargo kargo ilə göndəriş edilir. İzləmə kodu müştəriyə təqdim olunur.
+- **Bölgələrə çatdırılma:** Azərpoçt və Expargo daşıyıcıları ilə göndəriş edilir. İzləmə kodu müştəriyə təqdim olunur.
 - Hazırlıq müddəti seçilən məhsula görə dəyişir və sifariş zamanı dəqiqləşdirilir.
 - Sifariş WhatsApp vasitəsilə verilir
 
@@ -105,7 +105,7 @@ Bəzi uyğun məhsullarda foto, loqo, imza və ya QR kod kimi dizaynlar əlavə 
 Minimum 1 ədəd. Toplu sifarişlər üçün endirim var.
 
 **Ödəniş necə aparılır?**
-Ödəniş qaydası sifariş təsdiqlənərkən WhatsApp-da bildirilir. İlkin beh məbləği sifarişə görə dəqiqləşdirilir; qalan hissə məhsul təhvil verilərkən razılaşdırılmış qaydada ödənilir.
+Bütün fərdi və korporativ sifarişlərdə 50% beh ödənilir. Qalan 50% məhsul təhvil verilərkən karta və ya kuryerə nağd ödənilir.
 
 **Məhsulu geri qaytarmaq olarmı?**
 Fərdiləşdirilmiş məhsulların qaytarılması və dəyişdirilməsi məhsulun xüsusiyyətləri və tətbiq olunan istehlakçı hüquqları nəzərə alınmaqla qiymətləndirilir. Ravio səhvi, zədə və ya qüsur olarsa, foto ilə WhatsApp vasitəsilə müraciət edin; təsdiqləndikdə məhsul yenisi ilə əvəz olunur. Müştərinin qanunla müəyyən edilmiş hüquqları qüvvədə qalır. Ətraflı: https://ravio.az/qaydalar
