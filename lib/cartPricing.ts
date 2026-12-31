@@ -1,6 +1,6 @@
 import { Product, CartItem, Coupon } from '../types';
 import { BULK_DISCOUNT_PER_UNIT } from '../constants/defaults';
-import { computeLine, getEffectiveUnitPrice } from './orderPricing.js';
+import { calculateDeposit, computeLine, getEffectiveUnitPrice } from './orderPricing.js';
 import { resizeUnits } from './unitColors';
 
 /**
@@ -40,7 +40,7 @@ export function recalcCartItemForQuantity(
     customerDiscount: line.customerDisc > 0 ? line.customerDisc : undefined,
     couponDiscount: line.couponDiscount > 0 ? line.couponDiscount : undefined,
     finalTotal: line.finalPrice,
-    behAmount: Math.ceil(line.finalPrice * 0.5),
+    behAmount: calculateDeposit(line.finalPrice),
   };
 }
 
