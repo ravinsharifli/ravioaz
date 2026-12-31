@@ -60,4 +60,9 @@ assert.ok(read('components/Navbar.tsx').includes('getEffectiveUnitPrice'));
 assert.ok(read('components/CartDrawer.tsx').includes('getEffectiveUnitPrice'));
 
 
-console.log('PASS security/SEO: 20 checks');
+const packageManifest = JSON.parse(read('package.json'));
+const packageLock = JSON.parse(read('package-lock.json'));
+assert.equal(packageManifest.overrides.ws, '8.23.4', 'ws override must remain on the patched release');
+assert.equal(packageLock.packages['node_modules/ws']?.version, '8.23.4', 'package-lock must match the patched ws override');
+
+console.log('PASS security/SEO: 22 checks');
