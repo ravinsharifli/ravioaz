@@ -181,6 +181,15 @@ export default function BlogPostPage() {
     publisher: { '@type': 'Organization', name: 'Ravio', logo: { '@type': 'ImageObject', url: OG_IMAGE } },
     mainEntityOfPage: canonicalUrl,
   };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Ana səhifə', item: `${SITE_URL}${withLangPrefix('/', lang)}` },
+      { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Blog' : 'Blog', item: `${SITE_URL}${withLangPrefix('/blog', lang)}` },
+      { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
+    ],
+  };
 
   // EN nüsxə AZ yazının dublikatıdır (canonical AZ-ə baxır) — yalnız o indekslənmir.
   // AZ yazılar MÜTLƏQ indekslənməlidir (əvvəl noindex bütün yazılara şərtsiz qoyulmuşdu).
@@ -198,6 +207,7 @@ export default function BlogPostPage() {
         <meta property="og:description" content={metaDescription} />
         {post.coverImageUrl && <meta property="og:image" content={post.coverImageUrl} />}
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '32px 24px 64px' }}>

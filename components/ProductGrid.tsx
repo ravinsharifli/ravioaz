@@ -49,16 +49,19 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, onAddToCart, onView
         .ravio-product-grid {
           display: grid;
           gap: 16px;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
         }
         @media (max-width: 1200px) {
-          .ravio-product-grid { grid-template-columns: repeat(3, 1fr); }
+          .ravio-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (max-width: 900px) {
-          .ravio-product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+          .ravio-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         }
         @media (max-width: 400px) {
-          .ravio-product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+          .ravio-product-grid { gap: 8px; }
+        }
+        @media (max-width: 640px) {
+          .card-quick-add { opacity: 1 !important; transform: translateY(0) !important; }
         }
       `}</style>
       <div className="ravio-product-grid">
@@ -166,7 +169,7 @@ const Card: React.FC<CardProps> = ({
            height={480}
            sizes="(max-width: 400px) 45vw, (max-width: 900px) 45vw, (max-width: 1200px) 30vw, 25vw"
            alt={`${displayName} — ${t('productGrid.altSuffix')} | Ravio`}
-           loading={cardIndex < 4 ? 'eager' : 'lazy'}
+           loading={cardIndex < 2 ? 'eager' : 'lazy'}
            fetchPriority={cardIndex === 0 ? 'high' : 'auto'}
            decoding="async"
            style={{
@@ -322,14 +325,6 @@ const Card: React.FC<CardProps> = ({
         </div>
       </div>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .card-quick-add {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-          }
-        }
-      `}</style>
     </a>
   );
 };

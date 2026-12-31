@@ -49,12 +49,49 @@ export default function BlogListPage() {
     };
   }, []);
 
+  const blogListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: lang === 'en' ? 'Ravio Blog' : 'Ravio blog — hədiyyə ideyaları',
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${SITE_URL}${withLangPrefix(`/blog/${post.slug}`, lang)}`,
+      name: lang === 'en' && post.titleEn ? post.titleEn : post.title,
+    })),
+  };
+
   return (
     <>
+      <style>{`
+        .ravio-blog-card {
+          border: 1px solid ${C.border};
+          border-radius: ${R.lg};
+          overflow: hidden;
+          background: ${C.white};
+          transition: border-color .2s, box-shadow .2s, transform .2s;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .ravio-blog-card:hover {
+            border-color: ${C.primary};
+            box-shadow: 0 10px 30px rgba(0,0,0,.1);
+            transform: translateY(-2px);
+          }
+        }
+        .ravio-blog-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+          gap: 24px;
+        }
+      `}</style>
       <Helmet>
         <title>{t('blogListPage.meta.title')}</title>
         <meta name="description" content={t('blogListPage.meta.description')} />
         <link rel="canonical" href={`${SITE_URL}${withLangPrefix('/blog', lang)}`} />
+        {posts.length > 0 && <script type="application/ld+json">{JSON.stringify(blogListSchema)}</script>}
       </Helmet>
 
       <div style={{ padding: '32px 24px 0', maxWidth: 1120, margin: '0 auto' }}>
@@ -71,13 +108,7 @@ export default function BlogListPage() {
         ) : posts.length === 0 ? (
           <p style={{ color: C.textSec, fontSize: 14, padding: '32px 0' }}>{t('blogListPage.empty')}</p>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: 24,
-            }}
-          >
+          <div className="ravio-blog-grid">
             {posts.map((post, index) => {
               const title = lang === 'en' && post.titleEn ? post.titleEn : post.title;
               const excerpt = lang === 'en' && post.excerptEn ? post.excerptEn : post.excerpt;
@@ -120,24 +151,8 @@ function BlogCard({
   readMoreText: string;
   priority: boolean;
 }) {
-  const [hovered, setHovered] = useState(false);
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        border: `1px solid ${hovered ? C.primary : C.border}`,
-        borderRadius: R.lg,
-        overflow: 'hidden',
-        background: C.white,
-        transition: 'border-color 0.2s, box-shadow 0.2s, transform 0.2s',
-        boxShadow: hovered ? '0 10px 30px rgba(0,0,0,0.1)' : '0 1px 4px rgba(0,0,0,0.04)',
-        transform: hovered ? 'translateY(-2px)' : 'none',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+    <div className="ravio-blog-card">
       <div style={{ aspectRatio: '16/10', background: C.bg, overflow: 'hidden' }}>
         {imageUrl && (
           <img
