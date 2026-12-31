@@ -39,8 +39,8 @@ export const CATEGORY_PAGES = [
   },
   {
     slug: 'dest-hediyyeler',
-    title: 'Hədiyyə Dəstləri — Kişi və Qadın üçün Hazır Hədiyyələr | Ravio',
-    desc: 'Kişi və qadınlar üçün hazır hədiyyə dəstləri: saat, pulqabı, Zipo alışqan, Swan boyunbağı və fincan kombinasiyaları. Fərdiləşdirmə seçilmiş modellərdə mümkündür.',
+    title: 'Hədiyyə Dəstləri — Hazır Hədiyyələr | Ravio',
+    desc: 'Kişi və qadınlar üçün hazır hədiyyə dəstləri: saat, pulqabı, Zipo alışqan, Swan boyunbağı və fincan kombinasiyaları. Fərdiləşdirmə seçilmiş modellərdə var.',
     h1: 'Kişi və Qadın üçün Hədiyyə Dəstləri',
     intro: "Ravio-da hədiyyə dəstləri bir neçə uyğun məhsulu bir seçimdə birləşdirir. Kişilər üçün Kasio saat və pulqabı, saat və Zipo alışqan, pulqabı və fincan, pulqabı və kəmər kimi kombinasiyalar; qadınlar üçün Swan boyunbağı, saat, güzgü, üzük və fincan dəstləri mövcuddur. Dəstin tərkibi və cari qiyməti məhsul səhifəsində göstərilir. Fərdiləşdirmə yalnız bu imkan göstərilən modellərdə mümkündür; yazı əlavə etmək istədikdə konkret dəstin təsvirini yoxlayın. Ad günü, ildönümü, Yeni il və digər xüsusi günlər üçün alıcının zövqünə və büdcənizə uyğun dəst seçin. Standart çatdırılma 3 gün ərzində ödənişsizdir.",
   },
