@@ -285,9 +285,11 @@ const Card: React.FC<CardProps> = ({
           overflow: 'hidden',
         }}>{displayName}</h3>
 
-        <div style={{ margin: '0 0 7px', fontSize: 10, fontWeight: 700, color: product.fulfillmentType === 'readyStock' ? '#2563EB' : '#6B7280', letterSpacing: 0.2 }}>
-          {t(product.fulfillmentType === 'readyStock' ? 'productGrid.readyStock' : 'productGrid.madeToOrder')}
-        </div>
+        {!outOfStock && (
+          <div style={{ margin: '0 0 7px', fontSize: 10, fontWeight: 700, color: product.fulfillmentType === 'readyStock' ? '#2563EB' : '#6B7280', letterSpacing: 0.2 }}>
+            {t(product.fulfillmentType === 'readyStock' ? 'productGrid.readyStock' : 'productGrid.madeToOrder')}
+          </div>
+        )}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4, flexWrap: 'wrap' as const }}>
           <div>
             {hasDiscount && minOld !== null && (
