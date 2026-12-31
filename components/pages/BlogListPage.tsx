@@ -100,6 +100,10 @@ export default function BlogListPage() {
         </h1>
         <p style={{ fontSize: 15, lineHeight: 1.8, color: '#555', maxWidth: 850, margin: '0 0 10px' }}>{t('blogListPage.intro1')}</p>
         <p style={{ fontSize: 15, lineHeight: 1.8, color: '#555', maxWidth: 850, margin: 0 }}>{t('blogListPage.intro2')}</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
+          <Link to={withLangPrefix('/mehsullar', lang)} style={{ padding: '9px 13px', border: `1px solid ${C.border}`, borderRadius: R.md, color: C.primary, fontSize: 14, fontWeight: 700, textDecoration: 'none' }}>{lang === 'en' ? 'All gifts' : 'Bütün hədiyyələr'}</Link>
+          <Link to={withLangPrefix('/catdirilma', lang)} style={{ padding: '9px 13px', border: `1px solid ${C.border}`, borderRadius: R.md, color: C.primary, fontSize: 14, fontWeight: 700, textDecoration: 'none' }}>{lang === 'en' ? 'Delivery' : 'Çatdırılma'}</Link>
+        </div>
       </div>
 
       <div style={{ padding: '24px 24px 56px', maxWidth: 1120, margin: '0 auto', minHeight: '100vh' }}>
