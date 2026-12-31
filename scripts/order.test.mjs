@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
+import { calculateDeposit, computeLine, getEffectiveDiscountPrice, getEffectiveUnitPrice } from '../lib/orderPricing.js';
 import { reconcileCartItem } from '../lib/cartReconciliation.mjs';
 import { buildProductSchema } from '../lib/productSchema.mjs';
 
@@ -9,6 +9,9 @@ assert.equal(getEffectiveDiscountPrice(25, 25.49), undefined);
 assert.equal(getEffectiveDiscountPrice(25, 0), undefined);
 assert.equal(getEffectiveDiscountPrice(0, 1), undefined);
 assert.equal(getEffectiveUnitPrice(25, 25.49), 25);
+assert.equal(calculateDeposit(51.98), 25.99);
+assert.equal(calculateDeposit(36), 18);
+assert.equal(calculateDeposit(0), 0);
 
 const line = computeLine({ baseUnit: getEffectiveUnitPrice(25, 25.49), quantity: 1 });
 assert.equal(line.finalPrice, 25);
