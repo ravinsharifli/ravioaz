@@ -127,5 +127,6 @@ ok('Feed: uzun təsvir 5000 simvola kəsilir', buildMerchantFeed([{ name: 'A', s
   ok('SEO delivery: köhnə 3 günlük iddia yoxdur, Azərpoçt və Expargo ilə izləmə kodu qeyd olunur', !/3 gün ərzində/.test(sources) && /Azərpoçt/.test(sources) && /Expargo/.test(sources) && /İzləmə kodu/.test(sources));
   ok('SEO delivery: təcili çatdırılma (48 saat, 9,90 ₼, rayonlara yox) göstərilir', /48 saat ərzində/.test(sources) && /9,90 ₼/.test(sources) && /Rayonlara təcili çatdırılma yoxdur/.test(sources));
   ok('SEO delivery: bütün Azərbaycan üzrə ödənişsiz çatdırılma qeyd olunur', /Bütün Azərbaycana ödənişsiz çatdırılma|Bütün Azərbaycana çatdırılma ödənişsizdir/.test(sources));
+  ok('Blog prerender: kataloq və çatdırılma keçidləri əlavə olunub', /href: '\/mehsullar', label: 'Bütün hədiyyələr'/.test(read('inject-seo.mjs')) && /href: '\/catdirilma', label: 'Çatdırılma'/.test(read('inject-seo.mjs')));
 }
 console.log(`\n✅ seo.test.mjs: ${pass} yoxlama keçdi`);
