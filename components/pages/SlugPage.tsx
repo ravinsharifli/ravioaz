@@ -46,7 +46,18 @@ export default function SlugPage({
   const rawNavigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
-  const editItem = (location.state as { editItem?: CartItem } | null)?.editItem;
+  const routeEditItem = (location.state as { editItem?: CartItem } | null)?.editItem;
+  const editItem = routeEditItem ?? (() => {
+    try {
+      const stored = window.sessionStorage.getItem('ravio_cart_edit_item');
+      const parsed: unknown = stored ? JSON.parse(stored) : null;
+      return parsed && typeof parsed === 'object' && 'productId' in parsed
+        ? parsed as CartItem
+        : undefined;
+    } catch {
+      return undefined;
+    }
+  })();
 
   const [fetchedProduct, setFetchedProduct] = useState<Product | null>(null);
   const [fetchingProduct, setFetchingProduct] = useState(false);
@@ -223,7 +234,7 @@ export default function SlugPage({
 
       <Suspense fallback={<LoadingGrid />}>
         <ProductPage
-          key={`${currentProduct.id}:${location.key}`}
+          key={`${currentProduct.id}:${location.key}:${editItem?.cartId ?? ''}`}
           product={currentProduct}
           initialData={editItem?.productId === currentProduct.id ? editItem : undefined}
           coupons={currentProduct.coupons || []}
