@@ -154,6 +154,12 @@ const ProductPage: React.FC<ProductPageProps> = ({
   // Cüt sifariş (say = 2): 2-ci ədədin rəngi (variant indeksi) — 1-ci ədədin rəngindən TAM MÜSTƏQİLDİR.
   const [secondIdx, setSecondIdx] = useState<number | null>(initialData?.units?.[1]?.variantIndex ?? null);
 
+  useEffect(() => {
+    try {
+      window.sessionStorage.removeItem('ravio_cart_edit_item');
+    } catch {}
+  }, []);
+
   // view_item — məhsul səhifəsi açıldıqda GA4 + Meta-ya göndər
   // NOT: Bu useEffect mütləq conditional return-dan ƏVVƏL gəlməlidir (React Hooks qaydası)
   useEffect(() => {
@@ -1259,12 +1265,6 @@ const ProductPage: React.FC<ProductPageProps> = ({
                     ? t('productPage.uploadingShort')
                     : t('productPage.addToCartButton')}
               </button>
-              <p style={{ fontSize: 12, color: C.grayLt, textAlign: 'center' as const, lineHeight: 1.5, margin: '10px 0 0' }}>
-                {t('productPage.returnNote')}{' '}
-                <a href={lang === 'en' ? '/en/qaydalar' : '/qaydalar'} target="_blank" rel="noopener noreferrer" style={{ color: C.orange, fontWeight: 600, textDecoration: 'underline' }}>
-                  {t('productPage.returnLink')}
-                </a>
-              </p>
             </div>
 
           </div>{/* /detail col */}
