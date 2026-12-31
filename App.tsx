@@ -215,6 +215,9 @@ function AppShell() {
   const handleEdit = (item: CartItem) => {
     const p = products.find((prod) => prod.id === item.productId);
     if (p?.slug) {
+      try {
+        window.sessionStorage.setItem('ravio_cart_edit_item', JSON.stringify(item));
+      } catch {}
       setCartOpen(false);
       navigate(`/mehsullar/${p.slug}`, { state: { editItem: item } });
     }
