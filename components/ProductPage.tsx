@@ -643,6 +643,9 @@ const ProductPage: React.FC<ProductPageProps> = ({
               <h1 style={{ margin: '0 0 8px', fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, color: C.black, lineHeight: 1.25, letterSpacing: '-0.3px' }}>
                 {getProductH1(product, lang)}
               </h1>
+              <p style={{ margin: '0 0 12px', fontSize: 12, fontWeight: 700, color: product.fulfillmentType === 'readyStock' ? '#2563EB' : C.gray, letterSpacing: 0.1 }}>
+                {t(product.fulfillmentType === 'readyStock' ? 'productGrid.readyStock' : 'productGrid.madeToOrder')}
+              </p>
             </div>
 
             {(displayDescription || product.material || product.giftOccasion?.length) && (
